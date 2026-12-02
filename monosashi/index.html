@@ -480,6 +480,7 @@
       padding:var(--sp-4) var(--sp-5); margin-bottom:var(--section-gap); }
     .ev-notice__label { font-size:12px; font-weight:700; letter-spacing:.1em; color:#8a6408; margin-bottom:2px; }
     .ev-notice__msg { display:none; }
+    .ev-insta { color:#6b4f08; font-weight:700; text-decoration:underline; text-underline-offset:3px; margin:0 2px; }
     .ev-notice__main { font-size:15px; font-weight:700; color:#6b4f08; line-height:1.8; }
     .ev-notice__sub { font-size:13.5px; color:#7d6d60; line-height:1.9; margin-top:2px; }
     .ev-notice[data-status="yotei"]  .ev-notice__msg--yotei,
@@ -786,6 +787,7 @@
 </nav>
 
 
+<!-- このページには右下の「体験・お問い合わせ」の丸ボタンを置かない。来るのは近所の家族が中心で、療育の案内を前に出すとイベントの趣旨（説明ではなく体で感じてもらう日）とずれるため（2026-12-02 43さん了承）-->
 <!-- 最初の画面：題と日時＋消防車の札。スマホでも1画面目に「消防車がやってくる！」と時間が入るようにしている -->
 <section class="ev-hero">
   <div>
@@ -826,7 +828,7 @@
     <p class="ev-notice__label">当日の開催について</p>
     <div class="ev-notice__msg ev-notice__msg--yotei">
       <p class="ev-notice__main">雨の場合は中止し、<span class="nb">12月26日（土）に</span><span class="nb">振り替えます。</span></p>
-      <p class="ev-notice__sub">当日の開催のお知らせは、<span class="nb">決まりしだい、</span><span class="nb">この欄に出します。</span></p>
+      <p class="ev-notice__sub">当日の開催のお知らせは、<span class="nb">決まりしだい、</span><span class="nb">この欄と</span><a class="ev-insta" href="https://www.instagram.com/blue_mouse_okayama/" target="_blank" rel="noopener">Instagram</a><span class="nb">に出します。</span></p>
     </div>
     <div class="ev-notice__msg ev-notice__msg--kaisai">
       <p class="ev-notice__main">本日12月12日（土）は、<span class="nb">予定どおり開催します。</span></p>
@@ -1063,145 +1065,6 @@
     window.addEventListener('resize', onScroll);
     sweep();
   }
-})();
-</script>
-<style>
-  @keyframes ctaPulse {
-    0%   { transform: scale(.92); opacity: .55; }
-    100% { transform: scale(1.28); opacity: 0; }
-  }
-  .floating-cta {
-    position: fixed;
-    bottom: 24px;
-    right: 24px;
-    z-index: 150;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 2px;
-    width: 92px;
-    height: 92px;
-    border-radius: 50%;
-    background: linear-gradient(155deg, var(--coral), #e8785a);
-    color: #fff;
-    font-family: "Zen Maru Gothic", "Zen Kaku Gothic New", sans-serif;
-    text-align: center;
-    text-decoration: none;
-    box-shadow: 0 10px 26px rgba(242,144,108,.45);
-    transition: transform .25s cubic-bezier(.34,1.56,.64,1), box-shadow .25s, opacity .5s ease;
-  }
-  .cta-dock {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 92px;
-    margin: 28px 0 4px;
-  }
-  .floating-cta.is-docked {
-    /* static にすると ::before のパルス輪の包含ブロックが祖先まで抜け、
-       ページ全体を覆う巨大な楕円として描画されてしまう。
-       relative なら配置は静的のまま、輪の基準はボタン自身に留まる */
-    position: relative;
-    bottom: auto;
-    right: auto;
-    margin: 0 auto;
-  }
-  .floating-cta::before {
-    content: '';
-    position: absolute;
-    inset: -6px;
-    border-radius: 50%;
-    border: 2px solid var(--coral);
-    animation: ctaPulse 2.4s ease-out infinite;
-    pointer-events: none;
-  }
-  .floating-cta__icon {
-    width: 16px; height: 16px;
-    margin-top: 3px;
-  }
-  .floating-cta__main { font-size: 14px; font-weight: 700; letter-spacing: .03em; line-height: 1.15; }
-  .floating-cta__sub { font-size: 11px; font-weight: 600; letter-spacing: .01em; opacity: .95; line-height: 1.2; }
-  .floating-cta:hover { transform: translateY(-4px) scale(1.06); box-shadow: 0 14px 34px rgba(242,144,108,.55); }
-  @media (max-width: 780px) {
-    .floating-cta { bottom: 16px; right: 16px; width: 78px; height: 78px; }
-    .floating-cta__icon { width: 13px; height: 13px; }
-    .floating-cta__main { font-size: 12px; }
-    .floating-cta__sub { font-size: 9.5px; }
-    .cta-dock { min-height: 78px; }
-  }
-</style>
-<a href="../contact.html" class="floating-cta">
-  <span class="floating-cta__main">体験</span>
-  <span class="floating-cta__sub">お問い合わせ</span>
-  <svg class="floating-cta__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-</a>
-<script>
-(function () {
-  var btn = document.querySelector('.floating-cta');
-  var dock = document.getElementById('ctaDock');
-  if (!btn || !dock || !window.IntersectionObserver) return;
-
-  var anchor = document.createComment('floating-cta-anchor');
-  btn.parentNode.insertBefore(anchor, btn);
-
-  var docked = false;
-  var busy = false;
-  var pending = null;
-
-  function move(intoDock) {
-    if (busy) {
-      pending = intoDock;
-      return;
-    }
-    busy = true;
-
-    var startRect = btn.getBoundingClientRect();
-
-    if (intoDock) {
-      dock.appendChild(btn);
-      btn.classList.add('is-docked');
-    } else {
-      anchor.parentNode.insertBefore(btn, anchor);
-      btn.classList.remove('is-docked');
-    }
-
-    var endRect = btn.getBoundingClientRect();
-    var dx = startRect.left - endRect.left;
-    var dy = startRect.top - endRect.top;
-
-    btn.style.transition = 'none';
-    btn.style.transform = 'translate(' + dx + 'px, ' + dy + 'px)';
-    btn.offsetHeight; /* force reflow */
-
-    requestAnimationFrame(function () {
-      btn.style.transition = 'transform 1.3s cubic-bezier(.22,1,.36,1)';
-      btn.style.transform = '';
-      setTimeout(function () {
-        btn.style.transition = '';
-        busy = false;
-        if (pending !== null) {
-          var next = pending;
-          pending = null;
-          move(next);
-        }
-      }, 1320);
-    });
-  }
-
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-      if (entry.isIntersecting && !docked) {
-        docked = true;
-        move(true);
-      } else if (!entry.isIntersecting && docked) {
-        docked = false;
-        move(false);
-      }
-    });
-  }, { threshold: 0.5 });
-
-  io.observe(dock);
 })();
 </script>
 <script>
