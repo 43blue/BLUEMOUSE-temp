@@ -78,6 +78,8 @@
   <meta name="twitter:title" content="ものさしマルシェ 12.12（土）｜ブルーマウス（リトル）辰巳 1周年記念" />
   <meta name="twitter:description" content="消防車がやってくる！ 12月12日（土）13:30–16:30、ブルーマウス（リトル）辰巳の駐車場で。どなたでも、お気軽にお越しください。" />
   <meta name="twitter:image" content="https://bluemouse.blue/monosashi/img/og.jpg" />
+  <!-- 副題だけ明朝（チラシと同じ Zen Old Mincho）。使う字だけを読み込む -->
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@500&display=swap&text=%E5%A4%A7%E4%BA%BA%E3%81%AE%E3%80%8C%E3%82%82%E3%81%AE%E3%81%95%E3%81%97%E3%80%8D%E3%82%92%E3%80%81%E3%81%9D%E3%81%A3%E3%81%A8%E7%BD%AE%E3%81%84%E3%81%A6%E3%80%82" rel="stylesheet" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@300;400;500;700&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet" />
@@ -442,113 +444,127 @@
 
     /* =========================================================
        ものさしマルシェ（2026-12-12）特設ページだけの部品
-       土台は児童発達支援のページ（child.html）と同じ。辰巳＝児童発達支援なので、色の担当はイエロー。
-       中身はチラシ「ものさしマルシェ v113」（2026-12-02）と同じ言葉
+       土台（色・メニュー・見出し・表・フッター）は児童発達支援のページ（child.html）と同じ。辰巳＝児童発達支援なので色の担当はイエロー。
+       そのうえで、イベントの個性はチラシ「ものさしマルシェ v113」から残す：
+         題＝細い字を広く空けた Zen Kaku Gothic New 300／副題＝Zen Old Mincho／「消防車がやってくる！」＝チラシの手書き書体（画像）
        ========================================================= */
-    /* 画像に width・height を書いているので（読み込み中に場所を確保するため）、高さは中身の縦横比に合わせる */
-    .pg-content img { height:auto; }
-    /* 表の見出しは1行で。短い言葉しか入らないので、児童発達支援のページの 8em 固定にはしない */
-    .ev-table th { width:auto; white-space:nowrap; }
     .nb { display:inline-block; text-indent:0; } /* 言葉の切れ目でだけ折り返す。箇条書きのぶら下げを中に持ち込まない */
+    /* 画像に width・height を書いているので（読み込み中に場所を確保するため）、高さは中身の縦横比に合わせる */
+    .ev-hero img, .pg-content img { height:auto; }
 
-    /* 冒頭の絵：写真の代わりに、淡い黄色の地に消防士のブルを置く（枠・角丸・影は写真のページと同じ） */
-    .pg-hero__img-wrap.ev-hero-art { display:flex; align-items:center; justify-content:center;
-      background:radial-gradient(circle at 62% 38%, #fff 0%, #fef9e7 52%, #fbefc4 100%); }
-    .pg-hero__img-wrap.ev-hero-art img { width:auto; height:88%; object-fit:contain; }
-    .pg-hero__sub.ev-hero-lead { font-size:16px; font-weight:700; color:var(--ink); letter-spacing:.04em; margin-top:4px; }
-    /* 日時：数字はサイトの数字と同じ Inter */
-    .pg-hero__sub.ev-when { margin-top:var(--sp-5); color:var(--ink); line-height:1.3; }
-    .ev-when__day { font-family:"Inter",sans-serif; font-size:clamp(40px,10vw,52px); font-weight:600; letter-spacing:-.01em; font-variant-numeric:tabular-nums; }
-    .ev-when__dow { font-size:17px; font-weight:700; margin-left:2px; }
-    .ev-when__time { display:block; margin-top:6px; font-family:"Inter",sans-serif; font-size:clamp(22px,5.6vw,26px); font-weight:600; font-variant-numeric:tabular-nums; }
-    .ev-when__place { display:block; margin-top:10px; font-size:14px; font-weight:500; color:#7d6d60; }
+    /* ---------- 最初の画面：題と日時（左）＋消防車の札（右・スマホでは下） ---------- */
+    .ev-hero { max-width:1100px; margin:0 auto; padding:84px var(--gutter) var(--sp-6); display:grid; gap:var(--sp-5); align-items:center; }
+    .ev-hero__kicker { font-size:12.5px; font-weight:700; letter-spacing:.12em; color:#8a6408; }
+    .ev-hero__title { font-family:"Zen Kaku Gothic New","Zen Maru Gothic",sans-serif; font-weight:300; color:var(--ink);
+      font-size:clamp(27px,8.2vw,46px); letter-spacing:.2em; margin-right:-.2em; line-height:1.3; margin-top:6px; white-space:nowrap; }
+    .ev-hero__sub { font-family:"Zen Old Mincho",serif; font-weight:500; color:var(--ink); font-size:clamp(17px,4.8vw,22px); line-height:1.65; letter-spacing:.04em; margin-top:var(--sp-3); }
+    .ev-when { margin-top:var(--sp-4); display:flex; flex-wrap:wrap; align-items:baseline; column-gap:12px; color:var(--ink); line-height:1.15; }
+    .ev-when__day { font-family:"Inter",sans-serif; font-size:clamp(44px,12.4vw,60px); font-weight:600; letter-spacing:-.02em; font-variant-numeric:tabular-nums; }
+    .ev-when__dow { font-size:17px; font-weight:700; margin-left:-6px; }
+    .ev-when__time { font-family:"Inter",sans-serif; font-size:clamp(22px,6.2vw,28px); font-weight:600; font-variant-numeric:tabular-nums; }
+    .ev-when__place { margin-top:var(--sp-2); font-size:14px; font-weight:500; color:#7d6d60; line-height:1.7; }
 
-    /* 当日の開催のお知らせ：チラシ用ページ（flyer260805）の冒頭のお知らせと同じ箱 */
+    /* 消防車の札：淡い黄色の地（児童発達支援の色）に、チラシの題・消防車・消防士のブル・大きな時間 */
+    .ev-fire { position:relative; background:radial-gradient(circle at 78% 30%, #fff 0%, #fef9e7 55%, #fbefc4 100%);
+      border-radius:24px; padding:var(--sp-5) var(--sp-5) var(--sp-4); box-shadow:0 12px 40px rgba(0,0,0,.06); }
+    .ev-fire__title { width:100%; max-width:440px; }
+    .ev-fire__art { display:grid; grid-template-columns:1.45fr 1fr; align-items:end; gap:4px; margin-top:var(--sp-3); }
+    .ev-fire__art img:last-child { margin-left:-8%; width:108%; max-width:none; }
+    .ev-times { margin-top:var(--sp-3); display:grid; grid-template-columns:max-content 1fr; column-gap:14px; row-gap:2px; align-items:baseline; }
+    .ev-times dt { font-size:13.5px; font-weight:700; color:#6b5a4c; }
+    .ev-times dd { font-family:"Inter",sans-serif; font-size:clamp(20px,5.6vw,24px); font-weight:600; color:var(--ink); font-variant-numeric:tabular-nums; }
+    .ev-fire__note { margin-top:var(--sp-2); font-size:12px; color:#7d6d60; line-height:1.7; }
+
+    /* ---------- 当日の開催のお知らせ：チラシ用ページ（flyer260805）の冒頭のお知らせと同じ箱 ---------- */
     .ev-notice { background:#fef9e7; border:1px solid rgba(245,210,74,.55); border-radius:14px;
       padding:var(--sp-4) var(--sp-5); margin-bottom:var(--section-gap); }
-    .ev-notice__label { font-family:"Inter",sans-serif; font-size:11px; font-weight:600; letter-spacing:.2em; text-transform:uppercase; color:#8a6408; margin-bottom:4px; }
+    .ev-notice__label { font-size:12px; font-weight:700; letter-spacing:.1em; color:#8a6408; margin-bottom:2px; }
     .ev-notice__msg { display:none; }
     .ev-notice__main { font-size:15px; font-weight:700; color:#6b4f08; line-height:1.8; }
-    .ev-notice__sub { font-size:13.5px; color:#7d6d60; line-height:1.9; margin-top:4px; }
+    .ev-notice__sub { font-size:13.5px; color:#7d6d60; line-height:1.9; margin-top:2px; }
     .ev-notice[data-status="yotei"]  .ev-notice__msg--yotei,
     .ev-notice[data-status="kaisai"] .ev-notice__msg--kaisai,
     .ev-notice[data-status="chushi"] .ev-notice__msg--chushi,
     .ev-notice[data-status="shuryo"] .ev-notice__msg--shuryo { display:block; }
 
-    /* 本文の一言（サイトの em と同じ、ティールの下線） */
-    .ev-lead { font-size:clamp(1.05rem,2vw,1.25rem); font-weight:700; color:var(--ink); line-height:1.6; margin-bottom:var(--sp-4); }
-    .ev-lead em { font-style:normal; background:linear-gradient(transparent 84%, rgba(95,193,199,.85) 84%);
-      background-repeat:no-repeat; -webkit-box-decoration-break:clone; box-decoration-break:clone; }
-    .js-ready .ev-lead em { background-size:0 100%; transition:background-size 1.5s cubic-bezier(.45,.25,.4,1) .9s; }
-    .is-visible .ev-lead em { background-size:100% 100%; }
-    .ev-text { font-size:15px; color:#6b5a4c; line-height:2; }
-
-    /* 写真・地図の枠（ヒーローの写真と同じ角丸と影） */
-    .ev-photo { background:#fff; border:1px solid rgba(0,0,0,.06); border-radius:20px; overflow:hidden;
-      box-shadow:0 12px 40px rgba(0,0,0,.06); margin-bottom:var(--sp-4); }
-    .ev-photo--truck { padding:var(--sp-5) var(--sp-5) var(--sp-4); }
-    .ev-photo--truck img { width:min(100%,520px); margin:0 auto; }
-    .ev-note { display:block; margin-top:var(--sp-3); font-size:12.5px; color:#7d6d60; line-height:1.75; }
-
-    /* あそび：白いカード（1日の流れの表と同じ地・枠・角丸） */
-    .ev-cards { display:grid; grid-template-columns:1fr; gap:var(--sp-4); margin-top:var(--sp-4); }
-    .ev-card { background:#fff; border:1px solid rgba(0,0,0,.06); border-radius:16px; padding:var(--sp-5);
-      display:grid; grid-template-columns:96px 1fr; column-gap:var(--sp-4); align-items:start; align-content:start;
-      box-shadow:0 8px 22px rgba(120,102,82,.06); }
-    .ev-card__img { grid-row:span 2; width:96px; height:96px; object-fit:contain; }
-    .ev-card__name { font-size:17px; font-weight:700; color:var(--ink); line-height:1.5; }
-    .ev-card__name span { display:inline-block; }
-    .ev-card__price { margin-top:6px; display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px; font-size:13px; color:#7d6d60; }
+    /* ---------- あそび：チラシの表面と同じく、絵・名前・値段だけを2列で。説明は下にまとめる ---------- */
+    .ev-tiles { display:grid; grid-template-columns:1fr 1fr; gap:var(--sp-3); margin-top:var(--sp-4); }
+    .ev-tile { background:#fff; border:1px solid rgba(0,0,0,.06); border-radius:16px; padding:var(--sp-4) var(--sp-3);
+      text-align:center; box-shadow:0 8px 22px rgba(120,102,82,.06); }
+    .ev-tile img { width:88px; height:88px; object-fit:contain; margin:0 auto var(--sp-2); }
+    .ev-tile__name { font-size:15px; font-weight:700; color:var(--ink); line-height:1.45; }
+    .ev-tile__name span { display:inline-block; }
+    .ev-tile__price { margin-top:6px; }
     /* 値段の札は、1日の流れの「1部・2部」と同じ黄色の札 */
     .ev-price { display:inline-block; font-size:13px; font-weight:700; letter-spacing:.04em; color:#6b4f08; background:var(--yellow);
       padding:2px 11px; border-radius:100px; white-space:nowrap; font-variant-numeric:tabular-nums; }
-    .ev-card__txt { grid-column:1 / -1; margin-top:var(--sp-4); list-style:none; font-size:14px; color:#6b5a4c; line-height:1.9; }
-    .ev-card__txt li { padding-left:1em; text-indent:-1em; }
-    .ev-card__txt li::before { content:'・'; }
+    .ev-tile__where { display:block; margin-top:4px; font-size:12px; color:#7d6d60; }
+    .ev-details { margin-top:var(--sp-5); display:grid; gap:var(--sp-4); }
+    .ev-details h3 { font-size:14.5px; font-weight:700; color:var(--ink); }
+    .ev-details ul { list-style:none; margin-top:2px; font-size:14px; color:#6b5a4c; line-height:1.9; }
+    .ev-details li { padding-left:1em; text-indent:-1em; }
+    .ev-details li::before { content:'・'; }
 
-    /* たべもの */
-    .ev-food { background:#fff; border:1px solid rgba(0,0,0,.06); border-radius:20px; padding:var(--sp-5);
-      box-shadow:0 8px 22px rgba(120,102,82,.06); display:grid; gap:var(--sp-4); align-items:center; margin-top:var(--sp-4); }
-    .ev-food__car { width:min(100%,460px); }
-    .ev-food__items { display:flex; align-items:flex-end; gap:4%; margin-top:var(--sp-2); }
-    .ev-food__items img { width:24%; }
-    .ev-food__items img.is-crepe { width:32%; }
+    /* ---------- たべもの：箱に入れず、文字と小さめの絵だけ ---------- */
+    .ev-food { display:grid; gap:var(--sp-3); margin-top:var(--sp-3); }
     .ev-food__list { list-style:none; font-size:16px; font-weight:700; color:var(--ink); line-height:2; }
     .ev-food__list small { font-size:13px; font-weight:500; color:#7d6d60; }
+    /* 4つの幅＋すき間3つで、ちょうど100%（はみ出さない） */
+    .ev-food__art { display:flex; align-items:flex-end; gap:3%; }
+    .ev-food__art img { width:13%; min-width:0; }
+    .ev-food__art img.is-car { width:45%; }
+    .ev-food__art img.is-crepe { width:20%; }
+    .ev-food__art img.is-chowder { width:13%; }
 
-    /* ぬりえ */
-    .ev-nurie { display:grid; grid-template-columns:repeat(3,1fr); gap:var(--sp-3); margin-top:var(--sp-5); }
-    .ev-nurie a { display:block; text-align:center; }
-    .ev-nurie img { width:100%; aspect-ratio:210 / 297; object-fit:cover; background:#fff; border:1px solid rgba(0,0,0,.06); border-radius:10px;
+    /* ---------- ぬりえ：スマホは横に送って見る（次の1枚が少しのぞく）。広い画面は5枚を1列に ---------- */
+    .ev-text { font-size:15px; color:#6b5a4c; line-height:2; }
+    .ev-note { display:block; margin-top:var(--sp-2); font-size:12.5px; color:#7d6d60; line-height:1.75; }
+    .ev-nurie { display:grid; grid-auto-flow:column; grid-auto-columns:34%; gap:var(--sp-3); overflow-x:auto; scroll-snap-type:x mandatory;
+      margin:var(--sp-4) calc(var(--gutter) * -1) 0; padding:4px var(--gutter) var(--sp-3); scroll-padding-inline:var(--gutter); -webkit-overflow-scrolling:touch; }
+    .ev-nurie a { display:block; text-align:center; scroll-snap-align:start; }
+    .ev-nurie img { width:100%; height:auto; aspect-ratio:210 / 297; object-fit:cover; background:#fff; border:1px solid rgba(0,0,0,.06); border-radius:10px;
       box-shadow:0 6px 18px rgba(120,102,82,.08); transition:transform .25s var(--ease-out), box-shadow .25s; }
     .ev-nurie a:hover img { transform:translateY(-3px); box-shadow:0 10px 24px rgba(120,102,82,.14); }
     .ev-nurie span { display:inline-block; margin-top:6px; font-size:13px; font-weight:600; color:var(--ink);
       background:linear-gradient(transparent 86%, rgba(95,193,199,.85) 86%); }
 
-    /* 会場 */
-    .ev-map { margin-bottom:var(--sp-4); }
+    /* ---------- 会場 ---------- */
+    .ev-map { background:#fff; border:1px solid rgba(0,0,0,.06); border-radius:16px; overflow:hidden; margin-bottom:var(--sp-4); }
+    .ev-table th { width:auto; white-space:nowrap; } /* 短い言葉しか入らないので、8em 固定にはしない */
     .ev-map-btn { margin-top:var(--sp-5); text-align:center; }
 
-    .ev-photo-note { text-align:center; font-size:12px; color:#7d6d60; margin-top:calc(var(--section-gap) * -0.5); margin-bottom:var(--section-gap); }
+    /* ---------- 結び：押す物のない箱は置かず、文字だけ ---------- */
+    .ev-closing { text-align:center; margin-bottom:var(--sp-6); }
+    .ev-closing__msg { font-size:clamp(17px,4.6vw,20px); font-weight:700; color:var(--ink); line-height:1.8; }
+    .ev-closing__note { margin-top:var(--sp-3); font-size:12px; color:#7d6d60; }
+
+    /* 「動きを減らす」設定のとき、見出しの黄色い縦線が縮んだまま止まらないように（サイト共通の書き方の穴をこのページでは埋める） */
+    @media (prefers-reduced-motion:reduce) {
+      .js-ready .pg-info__title::before { transform:none !important; }
+    }
 
     @media (max-width:374px) {
-      .ev-card { grid-template-columns:76px 1fr; padding:var(--sp-4); column-gap:var(--sp-3); }
-      .ev-card__img { width:76px; height:76px; }
-      .ev-card__name { font-size:16px; }
+      .ev-fire { padding:var(--sp-4) var(--sp-4) var(--sp-3); }
+      .ev-tile img { width:72px; height:72px; }
+      .ev-tile__name { font-size:14px; }
       .ev-notice { padding:var(--sp-4); }
-      .pg-cta { padding:var(--sp-6) var(--sp-4); } /* 320px で「お気軽にお越しください。」を1行に収める */
     }
     @media (min-width:600px) {
-      .ev-cards { grid-template-columns:1fr 1fr; }
-      .ev-card { grid-template-columns:1fr; text-align:center; }
-      .ev-card__img { grid-row:auto; width:130px; height:130px; margin:0 auto var(--sp-3); }
-      .ev-card__price { justify-content:center; }
-      .ev-card__txt { text-align:left; }
-      .ev-nurie { grid-template-columns:repeat(5,1fr); }
-      .ev-food { grid-template-columns:1.2fr .8fr; }
+      .ev-tiles { grid-template-columns:repeat(4,1fr); }
+      .ev-details { grid-template-columns:1fr 1fr; column-gap:var(--sp-6); }
+      .ev-food { grid-template-columns:1fr 1.3fr; align-items:center; }
+      .ev-nurie { grid-auto-flow:row; grid-template-columns:repeat(5,1fr); overflow:visible; margin:var(--sp-4) 0 0; padding:0; }
+      .ev-map { max-width:560px; margin-inline:auto; }
+      .ev-table { max-width:560px; margin-inline:auto; }
     }
-    @media (prefers-reduced-motion:reduce) {
-      .js-ready .ev-lead em { background-size:100% 100% !important; transition:none !important; }
+    /* タブレット（1列のまま広い幅）では、消防車の札が画面いっぱいに大きくならないよう幅を抑える */
+    @media (min-width:600px) and (max-width:780px) {
+      .ev-fire { max-width:520px; }
+    }
+    @media (min-width:781px) {
+      .ev-hero { grid-template-columns:.95fr 1.05fr; gap:var(--sp-7); padding-top:120px; padding-bottom:var(--sp-7); }
+      .ev-hero__title { font-size:clamp(32px,3.9vw,46px); }
+      .ev-fire { padding:var(--sp-6) var(--sp-6) var(--sp-5); }
     }
   </style>
   <!-- 検索結果にイベントとして出すための情報。雨で 12/26 に振り替えたら startDate・endDate と eventStatus（EventRescheduled）も書き換える -->
@@ -770,23 +786,26 @@
 </nav>
 
 
-<!-- Page Hero -->
-<section class="pg-hero">
-  <div class="pg-hero__text">
-    <p class="pg-hero__tag">1st Anniversary</p>
-    <h1 class="pg-hero__title">ものさしマルシェ</h1>
-    <p class="pg-hero__sub">ブルーマウス（リトル）辰巳　<span class="nb">1周年記念</span></p>
-    <p class="pg-hero__sub ev-hero-lead">大人の「ものさし」を、<br>そっと置いて。</p>
-    <p class="pg-hero__sub ev-when">
-      <span class="ev-when__day">12.12</span><span class="ev-when__dow">（土）</span>
-      <span class="ev-when__time">13:30–16:30</span>
-      <span class="ev-when__place">会場　<span class="nb">ブルーマウス（リトル）辰巳</span>　<span class="nb">駐車場</span></span>
-    </p>
+<!-- 最初の画面：題と日時＋消防車の札。スマホでも1画面目に「消防車がやってくる！」と時間が入るようにしている -->
+<section class="ev-hero">
+  <div>
+    <p class="ev-hero__kicker">ブルーマウス（リトル）辰巳　<span class="nb">1周年記念</span></p>
+    <h1 class="ev-hero__title">ものさしマルシェ</h1>
+    <p class="ev-hero__sub">大人の「ものさし」を、<br>そっと置いて。</p>
+    <p class="ev-when"><span class="ev-when__day">12.12</span><span class="ev-when__dow">（土）</span><span class="ev-when__time">13:30–16:30</span></p>
+    <p class="ev-when__place">会場　<span class="nb">ブルーマウス（リトル）辰巳</span>　<span class="nb">駐車場</span></p>
   </div>
-  <div class="pg-hero__visual">
-    <div class="pg-hero__img-wrap ev-hero-art">
+  <div class="ev-fire">
+    <h2><img class="ev-fire__title" src="./img/title_shobosha.webp" width="1200" height="290" alt="消防車がやってくる！ 水消火器で消火体験ができる！" /></h2>
+    <div class="ev-fire__art">
+      <img src="./img/truck.webp" width="941" height="583" alt="赤い消防車（写真はイメージです）" />
       <img src="./img/shobo.webp" width="900" height="849" alt="消防士の服を着て、ホースで水をかけるブルーマウス" />
     </div>
+    <dl class="ev-times">
+      <dt>消防車の展示</dt><dd>14:30–16:00</dd>
+      <dt>水消火器体験</dt><dd>14:45–15:45</dd>
+    </dl>
+    <p class="ev-fire__note">※消防車は出動により、<span class="nb">来られない場合があります</span></p>
   </div>
 </section>
 
@@ -801,9 +820,10 @@
          shuryo ＝ 終わった
        12/12 16:30 を過ぎて kaisai のまま、または 12/26 16:30 を過ぎたら、下のスクリプトが自動で shuryo の文に切り替える。
        雨で振り替えたときは、<head> の検索用の情報（startDate・endDate・eventStatus）も直す。
+       雨の扱いはここ1か所にだけ書く（会場の表には重ねて書かない）。
        fade-in を付けないのは、いちばん先に読んでほしい内容で、スクロールを待たせたくないため（flyer260805 のお知らせと同じ） -->
   <div class="ev-notice" id="notice" data-status="yotei" role="status">
-    <p class="ev-notice__label">Information</p>
+    <p class="ev-notice__label">当日の開催について</p>
     <div class="ev-notice__msg ev-notice__msg--yotei">
       <p class="ev-notice__main">雨の場合は中止し、<span class="nb">12月26日（土）に</span><span class="nb">振り替えます。</span></p>
       <p class="ev-notice__sub">当日の開催のお知らせは、<span class="nb">決まりしだい、</span><span class="nb">この欄に出します。</span></p>
@@ -822,57 +842,60 @@
     </div>
   </div>
 
-  <!-- 消防車 -->
-  <div class="pg-info fade-in">
-    <h2 class="pg-info__title">消防車がやってくる！</h2>
-    <p class="ev-lead"><em>水消火器で消火体験</em>ができる！</p>
-    <div class="ev-photo ev-photo--truck">
-      <img src="./img/truck.webp" width="941" height="583" alt="赤い消防車（写真はイメージです）" loading="lazy" />
-    </div>
-    <table class="pg-table ev-table">
-      <tr><th>消防車の展示</th><td>14:30–16:00</td></tr>
-      <tr><th>水消火器体験</th><td>14:45–15:45</td></tr>
-    </table>
-    <span class="ev-note">※消防車は出動により、<span class="nb">来られない場合があります</span></span>
-  </div>
-
-  <!-- あそび -->
+  <!-- あそび：チラシの表面と同じく、絵・名前・値段だけを並べ、説明は下にまとめる（同じ注意を2回書かない） -->
   <div class="pg-info fade-in">
     <h2 class="pg-info__title">あそび</h2>
-    <div class="ev-cards">
-      <article class="ev-card">
-        <img class="ev-card__img" src="./img/superball.webp" width="600" height="597" alt="" loading="lazy" />
-        <h3 class="ev-card__name"><span>スーパーボール</span><span>すくい</span></h3>
-        <p class="ev-card__price"><span class="ev-price">1回 100円</span></p>
-        <ul class="ev-card__txt"><li>すくったボールは、<span class="nb">5個まで持ち帰れます</span></li></ul>
-      </article>
-      <article class="ev-card">
-        <img class="ev-card__img" src="./img/yoyo.webp" width="600" height="656" alt="" loading="lazy" />
-        <h3 class="ev-card__name">ヨーヨー釣り</h3>
-        <p class="ev-card__price"><span class="ev-price">1回 100円</span></p>
-        <ul class="ev-card__txt"><li>釣ったヨーヨーは、<span class="nb">2個まで持ち帰れます</span></li></ul>
-      </article>
-      <article class="ev-card">
-        <img class="ev-card__img" src="./img/tent.webp" width="600" height="506" alt="" loading="lazy" />
-        <h3 class="ev-card__name"><span>透明テント</span><span>お絵描き</span></h3>
-        <p class="ev-card__price"><span class="ev-price">無料</span></p>
-        <ul class="ev-card__txt">
+    <div class="ev-tiles">
+      <div class="ev-tile">
+        <img src="./img/superball.webp" width="600" height="597" alt="" loading="lazy" />
+        <h3 class="ev-tile__name"><span>スーパーボール</span><span>すくい</span></h3>
+        <p class="ev-tile__price"><span class="ev-price">1回 100円</span></p>
+      </div>
+      <div class="ev-tile">
+        <img src="./img/yoyo.webp" width="600" height="656" alt="" loading="lazy" />
+        <h3 class="ev-tile__name">ヨーヨー釣り</h3>
+        <p class="ev-tile__price"><span class="ev-price">1回 100円</span></p>
+      </div>
+      <div class="ev-tile">
+        <img src="./img/tent.webp" width="600" height="506" alt="" loading="lazy" />
+        <h3 class="ev-tile__name"><span>透明テント</span><span>お絵描き</span></h3>
+        <p class="ev-tile__price"><span class="ev-price">無料</span></p>
+      </div>
+      <div class="ev-tile">
+        <img src="./img/slime.webp" width="600" height="593" alt="" loading="lazy" />
+        <h3 class="ev-tile__name"><span>スライムスクイーズ</span><span>作り</span></h3>
+        <p class="ev-tile__price"><span class="ev-price">200円</span><span class="ev-tile__where">2階の教室で</span></p>
+      </div>
+    </div>
+    <div class="ev-details">
+      <div>
+        <h3>スーパーボールすくい・ヨーヨー釣り</h3>
+        <ul>
+          <li>すくったボールは、<span class="nb">5個まで持ち帰れます</span></li>
+          <li>釣ったヨーヨーは、<span class="nb">2個まで持ち帰れます</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>透明テントお絵描き</h3>
+        <ul>
           <li>筆と絵の具で、<span class="nb">透明な幕に自由に描けます</span></li>
           <li>お題もお手本もありません</li>
           <li>消しても、<span class="nb">描き終わらなくても</span><span class="nb">大丈夫です</span></li>
-          <li>汚れてもよい服装で<span class="nb">お越しください</span></li>
         </ul>
-      </article>
-      <article class="ev-card">
-        <img class="ev-card__img" src="./img/slime.webp" width="600" height="593" alt="" loading="lazy" />
-        <h3 class="ev-card__name"><span>スライムスクイーズ</span><span>作り</span></h3>
-        <p class="ev-card__price"><span class="ev-price">200円</span><span>2階の教室で</span></p>
-        <ul class="ev-card__txt">
+      </div>
+      <div>
+        <h3>スライムスクイーズ作り</h3>
+        <ul>
           <li>色もラメも、<span class="nb">自分で選べます</span></li>
           <li>つくったものは、<span class="nb">持ち帰れます</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>お絵描きとスライム</h3>
+        <ul>
           <li>汚れてもよい服装で<span class="nb">お越しください</span></li>
         </ul>
-      </article>
+      </div>
     </div>
   </div>
 
@@ -880,19 +903,17 @@
   <div class="pg-info fade-in">
     <h2 class="pg-info__title">たべもの</h2>
     <div class="ev-food">
-      <div>
-        <img class="ev-food__car" src="./img/kitchencar.webp" width="1000" height="623" alt="紺色のキッチンカー（写真はイメージです）" loading="lazy" />
-        <div class="ev-food__items">
-          <img src="./img/wata.webp" width="360" height="565" alt="綿菓子" loading="lazy" />
-          <img class="is-crepe" src="./img/crepe.webp" width="480" height="451" alt="クレープ" loading="lazy" />
-          <img src="./img/chowder.webp" width="360" height="416" alt="クラムチャウダー" loading="lazy" />
-        </div>
-      </div>
       <ul class="ev-food__list">
         <li>キッチンカー</li>
         <li>クレープ <small>（ocean）</small></li>
         <li>クラムチャウダー・綿菓子</li>
       </ul>
+      <div class="ev-food__art">
+        <img class="is-car" src="./img/kitchencar.webp" width="1000" height="623" alt="紺色のキッチンカー（写真はイメージです）" loading="lazy" />
+        <img class="is-crepe" src="./img/crepe.webp" width="480" height="451" alt="クレープ" loading="lazy" />
+        <img class="is-chowder" src="./img/chowder.webp" width="360" height="416" alt="クラムチャウダー" loading="lazy" />
+        <img src="./img/wata.webp" width="360" height="565" alt="綿菓子" loading="lazy" />
+      </div>
     </div>
   </div>
 
@@ -900,36 +921,34 @@
   <div class="pg-info fade-in">
     <h2 class="pg-info__title"><span><span class="nb">ぬりえを ぬって</span> <span class="nb">もってきてね</span></span></h2>
     <p class="ev-text">もってきた ぬりえは、<span class="nb">12月25日まで</span><br>2階の窓に <span class="nb">外向きに飾ります。</span></p>
-    <span class="ev-note">ぬれなかったときは、<span class="nb">当日 会場でも ぬれます。</span>絵をおすと、<span class="nb">印刷用の紙（A4）が</span><span class="nb">ひらきます。</span></span>
+    <span class="ev-note">ぬれなかったときは、<span class="nb">当日 会場でも ぬれます。</span></span>
+    <span class="ev-note">絵をおすと、<span class="nb">印刷用の紙（A4・PDF）が</span><span class="nb">ひらきます。</span></span>
     <div class="ev-nurie">
-      <a href="./nurie/nurie1.pdf" target="_blank" rel="noopener"><img src="./nurie/nurie1_s.webp" width="420" height="594" alt="ぬりえ1：プレゼントの箱にもたれるブルーマウス" loading="lazy" /><span>1 をひらく</span></a>
-      <a href="./nurie/nurie2.pdf" target="_blank" rel="noopener"><img src="./nurie/nurie2_s.webp" width="420" height="594" alt="ぬりえ2：マフラーをまいたブルーマウス" loading="lazy" /><span>2 をひらく</span></a>
-      <a href="./nurie/nurie3.pdf" target="_blank" rel="noopener"><img src="./nurie/nurie3_s.webp" width="420" height="594" alt="ぬりえ3：くつしたとブルーマウス" loading="lazy" /><span>3 をひらく</span></a>
-      <a href="./nurie/nurie4.pdf" target="_blank" rel="noopener"><img src="./nurie/nurie4_s.webp" width="420" height="594" alt="ぬりえ4：サンタの帽子をかぶったブルーマウス" loading="lazy" /><span>4 をひらく</span></a>
-      <a href="./nurie/nurie5.pdf" target="_blank" rel="noopener"><img src="./nurie/nurie5_s.webp" width="420" height="594" alt="ぬりえ5：ほしにすわるブルーマウス" loading="lazy" /><span>5 をひらく</span></a>
+      <a href="./nurie/nurie1.pdf" target="_blank" rel="noopener"><img src="./nurie/nurie1_s.webp" width="420" height="594" alt="ぬりえ1：プレゼントの箱にもたれるブルーマウス" loading="lazy" /><span>ぬりえ 1</span></a>
+      <a href="./nurie/nurie2.pdf" target="_blank" rel="noopener"><img src="./nurie/nurie2_s.webp" width="420" height="594" alt="ぬりえ2：マフラーをまいたブルーマウス" loading="lazy" /><span>ぬりえ 2</span></a>
+      <a href="./nurie/nurie3.pdf" target="_blank" rel="noopener"><img src="./nurie/nurie3_s.webp" width="420" height="594" alt="ぬりえ3：くつしたとブルーマウス" loading="lazy" /><span>ぬりえ 3</span></a>
+      <a href="./nurie/nurie4.pdf" target="_blank" rel="noopener"><img src="./nurie/nurie4_s.webp" width="420" height="594" alt="ぬりえ4：サンタの帽子をかぶったブルーマウス" loading="lazy" /><span>ぬりえ 4</span></a>
+      <a href="./nurie/nurie5.pdf" target="_blank" rel="noopener"><img src="./nurie/nurie5_s.webp" width="420" height="594" alt="ぬりえ5：ほしにすわるブルーマウス" loading="lazy" /><span>ぬりえ 5</span></a>
     </div>
   </div>
 
   <!-- 会場 -->
   <div class="pg-info fade-in">
     <h2 class="pg-info__title">会場</h2>
-    <div class="ev-photo ev-map"><img src="./img/map.webp" width="1105" height="683" alt="会場の地図。西バイパスの東、辰巳公園の近く。北に西小学校、東に問屋町。近くにファミリーマートとセブン-イレブン" loading="lazy" /></div>
+    <div class="ev-map"><img src="./img/map.webp" width="1105" height="683" alt="会場の地図。西バイパスの東、辰巳公園の近く。北に西小学校、東に問屋町。近くにファミリーマートとセブン-イレブン" loading="lazy" /></div>
     <table class="pg-table ev-table">
       <tr><th>会場</th><td><span class="nb">ブルーマウス（リトル）辰巳</span>　<span class="nb">駐車場</span></td></tr>
       <tr><th>住所</th><td>〒700-0976<br>岡山市北区辰巳26-102</td></tr>
       <tr><th>目印</th><td><span class="nb">カーブス辰巳の2階</span>　<span class="nb">問屋町から徒歩2分</span></td></tr>
       <tr><th>駐車場</th><td>8台です。<span class="nb">できるだけ徒歩・自転車で</span><span class="nb">お越しください</span><span class="pg-table__note">近くのコインパーキングも<span class="nb">ご利用いただけます</span></span></td></tr>
-      <tr><th>雨の場合</th><td>中止し、<span class="nb">12月26日（土）に</span><span class="nb">振り替えます</span></td></tr>
     </table>
-    <span class="ev-note">※消防車は出動により、<span class="nb">来られない場合があります</span></span>
     <p class="ev-map-btn"><a class="pg-cta__btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%96%E3%83%AB%E3%83%BC%E3%83%9E%E3%82%A6%E3%82%B9%EF%BC%88%E3%83%AA%E3%83%88%E3%83%AB%EF%BC%89%E8%BE%B0%E5%B7%B3" target="_blank" rel="noopener">Google マップでひらく ›</a></p>
   </div>
 
-  <div class="pg-cta fade-in">
-    <h2 class="pg-cta__title"><span class="nb">どなたでも、</span><span class="nb">お気軽にお越しください。</span></h2>
-    <p class="pg-cta__sub">12.12（土）13:30–16:30<br><span class="nb">ブルーマウス（リトル）辰巳</span>　<span class="nb">駐車場</span></p>
+  <div class="ev-closing fade-in">
+    <p class="ev-closing__msg"><span class="nb">どなたでも、</span><span class="nb">お気軽にお越しください。</span></p>
+    <p class="ev-closing__note">写真はイメージです</p>
   </div>
-  <p class="ev-photo-note">写真はイメージです</p>
 
 </div>
 
