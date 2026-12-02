@@ -1310,6 +1310,45 @@
   </div>
 </section>
 
+<!-- ===== おしらせ：ものさしマルシェ（2026-12-12）=====
+     特設ページ /monosashi/ への入口。12/26（雨の振替日）16:30 を過ぎたら、下のスクリプトが自動で消す。
+     イベントが終わって不要になったら、この塊（style・a・script）をまるごと消してよい -->
+<style>
+  .ev-banner { display: block; max-width: 1100px; margin: 0 auto; padding: 0 var(--gutter); text-decoration: none; color: var(--ink); }
+  .ev-banner__in { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 16px; background: #fdf7e8; border-radius: 20px; padding: 20px 20px 20px 24px; transition: transform .2s, box-shadow .2s; }
+  .ev-banner:hover .ev-banner__in { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(51,37,26,.10); }
+  .ev-banner__pill { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .14em; color: #fff; background: #6b5a4c; border-radius: 99px; padding: 1px 10px 1px 12px; margin-bottom: 6px; }
+  .ev-banner__tag { font-size: 12px; font-weight: 700; letter-spacing: .08em; color: #6b5a4c; line-height: 1.6; }
+  .ev-banner__tag span { display: inline-block; } /* 言葉の切れ目でだけ折り返す */
+  .ev-banner__name { font-family: "Zen Kaku Gothic New", "Zen Maru Gothic", sans-serif; font-weight: 500; font-size: clamp(17px, 4.6vw, 26px); letter-spacing: .08em; line-height: 1.4; margin-top: 2px; white-space: nowrap; }
+  .ev-banner__date { font-family: "Zen Kaku Gothic New", "Zen Maru Gothic", sans-serif; font-weight: 500; font-size: 15px; margin-top: 4px; }
+  .ev-banner__lead { font-size: 14px; font-weight: 700; color: #9c2d1e; margin-top: 6px; }
+  .ev-banner__more { display: inline-block; margin-top: 8px; font-size: 13px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+  .ev-banner__img { width: 104px; height: auto; }
+  @media (max-width: 780px) { .ev-banner__img { width: 88px; } }
+  @media (max-width: 374px) { .ev-banner__img { width: 72px; } .ev-banner__tag { font-size: 11px; letter-spacing: .02em; } .ev-banner__in { padding: 18px 14px 18px 18px; gap: 10px; } }
+  @media (min-width: 781px) { .ev-banner__in { padding: 24px 40px; } .ev-banner__img { width: 140px; } .ev-banner__date { font-size: 17px; } }
+</style>
+<a class="ev-banner" id="evBanner" href="./monosashi/">
+  <div class="ev-banner__in">
+    <div>
+      <p class="ev-banner__pill">おしらせ</p>
+      <p class="ev-banner__tag"><span>ブルーマウス（リトル）辰巳</span>　<span>1周年記念</span></p>
+      <p class="ev-banner__name">ものさしマルシェ</p>
+      <p class="ev-banner__date">12.12（土）13:30–16:30</p>
+      <p class="ev-banner__lead">消防車がやってくる！</p>
+      <span class="ev-banner__more">くわしく見る ›</span>
+    </div>
+    <img class="ev-banner__img" src="./monosashi/img/shobo.webp" width="900" height="849" alt="" loading="lazy" />
+  </div>
+</a>
+<script>
+  (function () {
+    var el = document.getElementById('evBanner');
+    if (el && Date.now() > Date.parse('2026-12-26T16:30:00+09:00')) el.parentNode.removeChild(el);
+  })();
+</script>
+
 <!-- ===== Services ===== -->
 <section class="services" id="services">
   <div class="section-header fade-in">
