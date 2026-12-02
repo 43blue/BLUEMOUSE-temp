@@ -10,10 +10,14 @@
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     // 本番ドメイン以外（localhost・GitHub Pages既定ドメイン・検証環境）からは計測しない。
+    // 動作確認のたびにテスト送信が本番データへ混ざるのを防ぐ。
+    // サブドメインも許可しているので、将来 www を使い始めても計測は止まらない
     if (!/(^|\.)bluemouse\.blue$/.test(location.hostname)) {
       window['ga-disable-G-3GLCNC8RL4'] = true;
     }
-    // スタッフ端末の除外：一度 ?noga=1 付きでアクセスすると、その端末は以後カウントしない。解除は ?noga=0
+    // スタッフ端末の除外：一度 ?noga=1 付きでアクセスすると、その端末は以後カウントしない。
+    // 事業所のIPフィルタだけでは、スタッフがスマホ回線で見た分が数字に混ざるため併用する。
+    // 解除は ?noga=0。localStorageが使えない環境では素通りする（計測は通常どおり）
     try {
       var q = location.search;
       if (q.indexOf('noga=1') !== -1) localStorage.setItem('bm_noga', '1');
@@ -22,13 +26,44 @@
     } catch (e) {}
     gtag('js', new Date());
     gtag('config', 'G-3GLCNC8RL4');
+
+    // 広告の流入元を、ページ移動をまたいで保持する。
+    // 広告は child.html に着地し、送信は contact.html で行われるため、
+    // URLのパラメータだけでは送信時に失われてしまう。
+    // 保存するのは広告の識別名のみ。個人情報は含まない。
+    try {
+      var bmq = new URLSearchParams(location.search);
+      if (bmq.get('utm_source')) {
+        sessionStorage.setItem('bm_utm', JSON.stringify({
+          source: bmq.get('utm_source') || '',
+          medium: bmq.get('utm_medium') || '',
+          campaign: bmq.get('utm_campaign') || '',
+          content: bmq.get('utm_content') || ''
+        }));
+      }
+    } catch (e) {}
+
+    // 電話クリックの計測。tel:リンクはサイト全体で31箇所あるため、個別のonclickではなく
+    // documentへの委譲1つで受ける（リンクを追加しても改修が要らない）
+    document.addEventListener('click', function (e) {
+      var t = e.target;
+      if (!t || typeof t.closest !== 'function') return;
+      var a = t.closest('a[href^="tel:"]');
+      if (!a || typeof gtag !== 'function') return;
+      gtag('event', 'tel_click', {
+        phone_number: a.getAttribute('href').replace('tel:', ''),
+        page_location: location.href,
+        page_title: document.title
+      });
+    });
   </script>
   <meta name="theme-color" content="#FFFEFB" />
+  <!-- Favicon（BLUE MOUSE ロゴキット 04_favicon。ファイルはサイトのルートに置く）
+       theme-color はキット側が #5FC1C7 だが、ページの地色が生成りのため既存の #FFFEFB を維持する -->
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-
   <title>ものさしマルシェ 12.12（土）｜ブルーマウス（リトル）辰巳 1周年記念（岡山市北区）</title>
   <meta name="description" content="2026年12月12日（土）13:30–16:30、ブルーマウス（リトル）辰巳の駐車場で「ものさしマルシェ」を開きます。消防車の展示と水消火器の体験、スーパーボールすくい、ヨーヨー釣り、透明テントのお絵描き、スライム作り、キッチンカー。どなたでも、お気軽にお越しください。" />
   <link rel="canonical" href="https://bluemouse.blue/monosashi/" />
@@ -40,14 +75,482 @@
   <meta property="og:site_name" content="BLUE MOUSE" />
   <meta property="og:locale" content="ja_JP" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ものさしマルシェ 12.12（土）｜ブルーマウス（リトル）辰巳 1周年記念" />
+  <meta name="twitter:description" content="消防車がやってくる！ 12月12日（土）13:30–16:30、ブルーマウス（リトル）辰巳の駐車場で。どなたでも、お気軽にお越しください。" />
   <meta name="twitter:image" content="https://bluemouse.blue/monosashi/img/og.jpg" />
-
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@300;500&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet" />
-  <!-- 副題だけ明朝（チラシと同じ Zen Old Mincho）。使う字だけを読み込む -->
-  <link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@500&display=swap&text=%E5%A4%A7%E4%BA%BA%E3%81%AE%E3%80%8C%E3%82%82%E3%81%AE%E3%81%95%E3%81%97%E3%80%8D%E3%82%92%E3%80%81%E3%81%9D%E3%81%A3%E3%81%A8%E7%BD%AE%E3%81%84%E3%81%A6%E3%80%82" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@300;400;500;700&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: "Zen Maru Gothic", sans-serif; background: #FFFEFB; color: #33251a; line-height: 1.75; -webkit-font-smoothing: antialiased; }
+    a { text-decoration: none; color: inherit; }
+    img { display: block; max-width: 100%; }
+    /* 児発ページでは濃いティール(#3a9095=放デイのカラー)は使わない。ティールはロゴと同じ --teal:#5fc1c7 のみ。
+       ただし #5fc1c7 は白背景でコントラスト2.1:1のため文字色には使わず、下線などのアクセントとして使う */
+    :root { --coral:#f2906c; --coral-light:#fdf0eb; --teal:#5fc1c7; --teal-light:#e8f6f7; --yellow:#f5d24a; --yellow-dark:#d9a520; --yellow-light:#fef9e7; --ink:#33251a; --green:#3a6b5e; --bg:#faf8f5;
+      /* 余白スケール（4px基準）。セクション間とカード内側はこの2つが唯一の基準値 */
+      --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:24px; --sp-6:32px; --sp-7:48px; --sp-8:64px;
+      --gutter:32px;   /* 本文の左右余白。帯を画面端まで伸ばす計算にも使う */
+      /* イージングはこの2種類だけを使い回す */
+      --ease-out:cubic-bezier(.22,1,.36,1); --ease-io:cubic-bezier(.65,0,.35,1);
+      --section-gap:var(--sp-8); --card-pad:var(--sp-6); }
 
+    /* Header */
+    .header { position: fixed; top:0; left:0; right:0; z-index:100; display:flex; align-items:center; justify-content:space-between; padding:0 32px; height:60px; background: transparent; backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border-bottom:1px solid rgba(0,0,0,.05); }
+    .header__logo img { height:32px; width:auto; }
+    .header__nav { display:flex; align-items:center; gap:28px; }
+    .header__link { font-size:13px; font-weight:500; letter-spacing:.06em; color:#7d6d60; transition:color .2s; }
+    .header__link:hover { color:var(--yellow); }
+        .header__cta { display:inline-flex; align-items:center; padding:8px 20px; background:var(--coral); color:#fff; font-size:13px; font-weight:600; border-radius:100px; transition:background .2s; cursor:pointer; }
+    .header__cta:hover { background:#e87e59; }
+    .header__cta-wrap { position:relative; }
+    .header__cta-drop { display:none; position:absolute; top:100%; right:0; background:transparent; padding-top:10px; min-width:210px; z-index:200; flex-direction:column; gap:2px; }
+    .header__cta-drop::before { content:''; position:absolute; top:10px; left:0; right:0; bottom:0; background:#fff; border-radius:14px; box-shadow:0 8px 32px rgba(0,0,0,.12); z-index:-1; }
+    .header__cta-wrap:hover .header__cta-drop { display:flex; }
+    .header__cta-drop a { padding:10px 14px; font-size:13px; font-weight:600; border-radius:8px; color:var(--ink); white-space:nowrap; transition:background .15s; }
+    .header__cta-drop a:nth-child(1):hover { background:#e8f0ee; color:#3a6b5e; }
+    .header__cta-drop a:nth-child(2):hover { background:#fef9e7; color:#6b4f08; }
+    .header__cta-drop a:nth-child(3):hover { background:#e8f6f7; color:#2f767a; }
+    /* 4つ目＝保育所等訪問支援。--yellow を持たないページがあるので直値で指定する */
+    .header__cta-drop a:nth-child(4):hover { background:#f2ebe0; color:#8a6408; }
+    .header__burger { display:none; flex-direction:column; gap:5px; background:none; border:none; cursor:pointer; padding:8px; }
+    .header__burger span { display:block; width:20px; height:1.5px; background:var(--ink); border-radius:2px; transition:transform .3s, opacity .3s; }
+    .header__burger.is-open span:nth-child(1) { transform:translateY(6.5px) rotate(45deg); }
+    .header__burger.is-open span:nth-child(2) { opacity:0; }
+    .header__burger.is-open span:nth-child(3) { transform:translateY(-6.5px) rotate(-45deg); }
+    .mobile-nav { display:flex; position:fixed; top:60px; left:0; right:0; bottom:0; background:rgba(255,254,251,.98); backdrop-filter:blur(16px); z-index:200; flex-direction:column; align-items:center; justify-content:center; gap:24px; opacity:0; visibility:hidden; transform:translateY(-8px); pointer-events:none; transition:opacity .4s ease, transform .4s ease, visibility 0s linear .4s; }
+    .mobile-nav.is-open { opacity:1; visibility:visible; transform:translateY(0); pointer-events:auto; transition:opacity .4s ease, transform .4s ease, visibility 0s linear 0s; }
+    .mobile-nav a { font-size:17px; color:#8a7a6e; letter-spacing:.08em; }
+    /* 期間限定の相談会LP。イエロー＝情報ラベル（コーラルはお問い合わせ＝行動色なので使わない）。
+       放デイ・プライバシーのページには --yellow を持たせていないため、ここは直値で指定する */
+    .mobile-nav a.mn-link--campaign { position:relative; display:inline-flex; align-items:center; color:#33251a; font-weight:600; }
+    /* バッジは絶対配置で流れから外す。インラインだとバッジ幅ぶんラベルが右へ38.6pxずれ、
+       他のメニュー項目（中心187.5px）と縦のラインが揃わないため */
+    .mobile-nav a.mn-link--campaign .mn-badge {
+      position:absolute; right:100%; margin-right:9px; top:50%; transform:translateY(-50%); }
+    .mn-badge { font-size:10.5px; font-weight:700; letter-spacing:.06em; line-height:1.5;
+      color:#6b4f08; background:#f5d24a; padding:3px 9px; border-radius:100px; white-space:nowrap; }
+    .mn-accordion { width: 100%; text-align: center; }
+    .mn-accordion__toggle { background: none; border: none; cursor: pointer; font-family: inherit; font-size: 17px; color: #8a7a6e; letter-spacing: .08em; display: inline-flex; align-items: center; gap: 8px; padding: 0; }
+    .mn-accordion__toggle:hover { color: var(--yellow); }
+    .mn-caret { font-size: 10px; display: inline-block; transition: transform .25s ease; }
+    .mn-accordion.is-open .mn-caret { transform: rotate(90deg); }
+    .mn-accordion__panel { max-height: 0; overflow: hidden; transition: max-height .3s ease; display: flex; flex-direction: column; gap: 14px; align-items: center; }
+    .mn-accordion.is-open .mn-accordion__panel { max-height: 160px; margin-top: 14px; }
+    .mobile-nav a.mn-sublink { font-size: 14px; color: #a89583; }
+    .mn-insta { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1.5px solid rgba(0,0,0,.15); border-radius: 12px; color: var(--ink); margin-top: 8px; }
+    .mn-insta:hover { border-color: var(--yellow); color: var(--yellow); }
+
+    /* Page hero (split text + image, matches homepage hero format) */
+    .pg-hero { padding:100px 32px var(--section-gap); max-width:1240px; margin:0 auto; display:grid; grid-template-columns:0.9fr 1.2fr; gap:var(--sp-7); align-items:center; }
+    .pg-hero__text { order:1; }
+    /* 文字は #d9a520 だと地の生成りに2.23:1で読めないため、焦がした金 #8a6408（5.3:1）。
+       下の飾り線は装飾なので --yellow-dark のままでよい */
+    .pg-hero__tag { display:inline-flex; align-items:center; gap:6px; font-family:"Inter",sans-serif; font-size:11px; font-weight:600; letter-spacing:.2em; text-transform:uppercase; color:#8a6408; margin-bottom:10px; }
+    .pg-hero__tag::before { content:''; width:20px; height:1px; background:var(--yellow-dark); opacity:.5; }
+    .pg-hero__title { font-family:"Zen Maru Gothic",sans-serif; font-size:clamp(1.8rem,3.5vw,2.6rem); font-weight:700; line-height:1.35; color:var(--ink); margin-bottom:12px;  text-wrap:balance;}
+    .pg-hero__sub { font-size:15px; color:#8a7a6e; line-height:1.9; }
+    .pg-hero__visual { order:2; position:relative; }
+    .pg-hero__img-wrap { position:relative; border-radius:24px; overflow:hidden; aspect-ratio:16/11; box-shadow:0 12px 40px rgba(0,0,0,.08); }
+    .pg-hero__img-wrap img { width:100%; height:100%; object-fit:cover; }
+
+    /* Content */
+    .pg-content { max-width:820px; margin:0 auto; padding:0 var(--gutter) 80px; }
+
+    /* Info table */
+    .pg-info { margin-bottom:var(--section-gap); }
+    .pg-info__title { font-size:21px; font-weight:700; color:var(--ink); margin-bottom:var(--sp-4); display:flex; align-items:center; gap:var(--sp-3); letter-spacing:.02em; }
+    .pg-info__title::before { content:''; width:4px; height:24px; background:var(--yellow); border-radius:2px; flex-shrink:0; }
+    .pg-table { width:100%; border-collapse:collapse; background:#fff; border-radius:12px; overflow:hidden; border:1px solid rgba(0,0,0,.06); }
+    .pg-table th, .pg-table td { padding:var(--sp-4); text-align:left; border-bottom:1px solid rgba(0,0,0,.05); font-size:14px; }
+    .pg-table th { background:var(--bg); color:#7d6d60; font-weight:500; width:8em; }
+    .pg-table td { color:#6b5a4c; line-height:1.7; }
+    .pg-table tr:last-child th, .pg-table tr:last-child td { border-bottom:none; }
+    /* 制度上の対象と、新規受付の目安は別物なので行内で書き分ける。
+       #8a7a6e は白地4.0:1で基準に届かないため、補助文でも #7d6d60（4.9:1）を使う */
+    .pg-table__note { display:block; margin-top:6px; font-size:12.5px; color:#7d6d60; line-height:1.75; }
+    /* 電話番号のタップ領域を44pxへ。負のマージンで引き戻すため行の高さは変わらない */
+    .pg-table a[href^="tel:"] { display:inline-block; padding:12px 8px; margin:-12px -8px; }
+
+    /* CTA */
+    .pg-cta { text-align:center; padding:var(--sp-7) var(--sp-6); background:linear-gradient(135deg, var(--yellow-light) 0%, var(--coral-light) 100%); border-radius:24px; margin-bottom:var(--section-gap); }
+    .pg-cta__title { font-size:clamp(1.2rem,2.2vw,1.5rem); font-weight:700; color:var(--ink); margin-bottom:8px; }
+    .pg-cta__sub { font-size:14px; color:#7d6d60; margin-bottom:var(--sp-5);  text-wrap:balance;}
+    .pg-cta__phone { margin-top:var(--sp-5); font-size:13px; color:#7d6d60; }
+    .pg-cta__phone strong { font-size:22px; font-weight:700; color:var(--ink); letter-spacing:.02em; }
+    /* 発信リンクはインラインのままだとタップ領域が高さ18.5pxしかなく、
+       WCAG 2.2 AAの最小24pxもAppleの推奨44pxも下回る。
+       inline-block にして上下パディングで44pxを確保する（見た目の文字は変わらない） */
+    .pg-cta__phone a { display:inline-block; padding:6px 10px; }
+    .pg-cta__btn { display:inline-flex; align-items:center; gap:6px; padding:12px 32px; background:var(--coral); color:#fff; font-size:14px; font-weight:600; border-radius:100px; transition:transform .2s, box-shadow .2s; }
+    .pg-cta__btn:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(242,144,108,.3); }
+    .pg-cta__btns { display:flex; flex-wrap:wrap; justify-content:center; gap:12px; }
+    .pg-cta__btn--teal { background:var(--teal); }
+    .pg-cta__btn--teal:hover { box-shadow:0 8px 24px rgba(95,193,199,.35); }
+    .pg-cta__btn--green { background:var(--green); }
+    .pg-cta__btn--green:hover { box-shadow:0 8px 24px rgba(58,107,94,.3); }
+
+    /* Footer */
+    .footer { background: #1e2a2c; color: #aaa; padding: 44px 32px 20px; }
+    .footer__inner { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: 1.5fr 1fr 1.2fr; gap: 32px; padding-bottom: 28px; border-bottom: 1px solid rgba(255,255,255,.08); }
+    .footer__logo img { width: 120px; margin-bottom: 12px; }
+    .footer__tagline { font-size: 13px; color: #9ba7a9; line-height: 1.9; }
+    .footer__insta { display: inline-flex; align-items: center; gap: 6px; margin-top: 14px; font-size: 13px; color: #9ba7a9; transition: color .2s; }
+    .footer__insta:hover { color: var(--teal); }
+    .footer__col-title { font-family: "Inter", sans-serif; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--teal); margin-bottom: 14px; font-weight: 600; }
+    .footer__nav { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer__nav a { font-size: 13px; color: #9ba7a9; transition: color .15s; }
+    .footer__nav a:hover { color: var(--teal); }
+    .footer__fac-name { font-size: 13px; font-weight: 500; color: #ccc; margin-bottom: 2px; }
+    .footer__fac-info { font-size: 12px; color: #8d9c9e; line-height: 1.8; }
+    /* 番号をタップ領域44pxぶんのinline-blockにしつつ、同量の負のマージンで引き戻す。
+       こうすると当たり判定だけが広がり、フッターの行間・高さは1pxも動かない。
+       周囲に他のリンクがないので、はみ出した判定が競合することもない */
+    .footer__fac-info a { display:inline-block; padding:12px 8px; margin:-12px -8px; }
+    .footer__fac + .footer__fac { margin-top: 16px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.06); }
+    .footer__bottom { max-width: 1000px; margin: 0 auto; text-align: center; padding-top: 16px; font-family: "Inter", sans-serif; font-size: 11px; color: #809396; }
+
+    /* =========================================================
+       Motion
+       設計方針：
+       - イージングは2種類に絞る（--ease-out=減速 / --ease-io=溜めて放つ）
+       - 移動距離は要素の大きさに比例させる（小さい要素ほど動かさない）
+       - 並んだ要素は必ず stagger で順に読ませる
+       - 「大胆に」動かすのは ヒーロー / こだわり番号 / CTA の3箇所のみ。
+         他を抑えるほど、この3つが効く
+       ========================================================= */
+
+    /* ---- 基本のスクロール登場 ---- */
+    .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden;
+      clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+    .js-ready .fade-in { opacity:0; transform:translateY(28px); transition:opacity .85s ease, transform .85s var(--ease-out); }
+    .fade-in.is-visible { opacity:1; transform:none; }
+    /* 個別アニメを持つ要素では、fade-in は「発火のきっかけ」専用にして動きを二重化させない */
+    .js-ready .pg-kodawari-item.fade-in,
+    .js-ready .pg-flow.fade-in,
+    .js-ready .pg-future-item.fade-in { transition:none; }
+
+    /* ---- ① ヒーロー（大胆）：画像を下から拭い上げ、文字が順に立ち上がる ---- */
+    .js-ready .pg-hero__img-wrap { clip-path:inset(0 0 100% 0); }
+    .js-ready .pg-hero__img-wrap img { transform:scale(1.14); }
+    .bm-ready .pg-hero__img-wrap { animation:heroWipe 1.15s var(--ease-io) .1s forwards; }
+    .bm-ready .pg-hero__img-wrap img { animation:heroSettle 1.6s var(--ease-out) .1s forwards; }
+    @keyframes heroWipe   { to { clip-path:inset(0 0 0 0); } }
+    @keyframes heroSettle { to { transform:scale(1); } }
+
+    .js-ready .pg-hero__tag,
+    .js-ready .pg-hero__title,
+    .js-ready .pg-hero__sub { opacity:0; transform:translateY(20px); }
+    .bm-ready .pg-hero__tag   { animation:heroRise .85s var(--ease-out) .34s forwards; }
+    .bm-ready .pg-hero__title { animation:heroRise .85s var(--ease-out) .44s forwards; }
+    .bm-ready .pg-hero__sub   { animation:heroRise .85s var(--ease-out) .56s forwards; }
+    @keyframes heroRise { to { opacity:1; transform:none; } }
+    .js-ready .pg-hero__tag::before { transform:scaleX(0); transform-origin:left center; }
+    .bm-ready .pg-hero__tag::before { animation:tagLine .7s var(--ease-io) .5s forwards; }
+    @keyframes tagLine { to { transform:scaleX(1); } }
+
+    /* ---- ② 見出しの共通シグネチャ：縦バーが引かれてから文字が寄る ---- */
+    .js-ready .pg-info__title::before { transform:scaleY(0); transform-origin:top center; }
+    .js-ready .pg-info__title { opacity:0; transform:translateX(-8px); }
+    .is-visible .pg-info__title { animation:titleIn .6s var(--ease-out) .1s forwards; }
+    .is-visible .pg-info__title::before { animation:barDraw .5s var(--ease-io) forwards; }
+    @keyframes titleIn { to { opacity:1; transform:none; } }
+    @keyframes barDraw { to { transform:scaleY(1); } }
+
+    /* ---- ③ こだわり01/02/03（大胆）：番号が弾んで出て、本文が続く ---- */
+    .js-ready .pg-kodawari-num { opacity:0; transform:scale(.4) rotate(-12deg); }
+    .js-ready .pg-kodawari-item__head h3,
+    .js-ready .pg-kodawari-body { opacity:0; transform:translateY(14px); }
+    .pg-kodawari-item.is-visible .pg-kodawari-num { animation:numPop .7s cubic-bezier(.34,1.56,.64,1) forwards; }
+    .pg-kodawari-item.is-visible .pg-kodawari-item__head h3 { animation:softRise .65s var(--ease-out) .10s forwards; }
+    .pg-kodawari-item.is-visible .pg-kodawari-body { animation:softRise .65s var(--ease-out) .18s forwards; }
+    .is-visible .pg-kodawari-item:nth-child(1) .pg-kodawari-num { animation-delay:.15s; }
+    .is-visible .pg-kodawari-item:nth-child(2) .pg-kodawari-num { animation-delay:.30s; }
+    .is-visible .pg-kodawari-item:nth-child(3) .pg-kodawari-num { animation-delay:.45s; }
+    .is-visible .pg-kodawari-item:nth-child(1) .pg-kodawari-item__head h3 { animation-delay:.26s; }
+    .is-visible .pg-kodawari-item:nth-child(2) .pg-kodawari-item__head h3 { animation-delay:.41s; }
+    .is-visible .pg-kodawari-item:nth-child(3) .pg-kodawari-item__head h3 { animation-delay:.56s; }
+    .is-visible .pg-kodawari-item:nth-child(1) .pg-kodawari-body { animation-delay:.34s; }
+    .is-visible .pg-kodawari-item:nth-child(2) .pg-kodawari-body { animation-delay:.49s; }
+    .is-visible .pg-kodawari-item:nth-child(3) .pg-kodawari-body { animation-delay:.64s; }
+    @keyframes numPop   { to { opacity:1; transform:scale(1) rotate(0); } }
+    @keyframes softRise { to { opacity:1; transform:none; } }
+
+    /* ---- ④ 1日の流れ：表が起き、行が上から順に流れる ---- */
+    .js-ready .pg-flow { opacity:0; transform:translateY(18px); }
+    .pg-flow.is-visible { animation:softRise .7s var(--ease-out) forwards; }
+    .js-ready .pg-flow tbody tr { opacity:0; transform:translateX(-10px); }
+    .pg-flow.is-visible tbody tr { animation:rowIn .5s var(--ease-out) forwards; }
+    .pg-flow.is-visible tbody tr:nth-child(1) { animation-delay:0.12s; }
+    .pg-flow.is-visible tbody tr:nth-child(2) { animation-delay:0.18s; }
+    .pg-flow.is-visible tbody tr:nth-child(3) { animation-delay:0.24s; }
+    .pg-flow.is-visible tbody tr:nth-child(4) { animation-delay:0.30s; }
+    .pg-flow.is-visible tbody tr:nth-child(5) { animation-delay:0.36s; }
+    .pg-flow.is-visible tbody tr:nth-child(6) { animation-delay:0.42s; }
+    .pg-flow.is-visible tbody tr:nth-child(7) { animation-delay:0.48s; }
+    .pg-flow.is-visible tbody tr:nth-child(8) { animation-delay:0.54s; }
+    @keyframes rowIn { to { opacity:1; transform:none; } }
+
+    /* ---- ⑤ 療育の先にある未来（強調）：菱形→見出し→本文の順に静かに現れる ---- */
+    .js-ready .pg-future-item::before { opacity:0; transform:rotate(45deg) scale(.35); }
+    .js-ready .pg-future-item__body h3,
+    .js-ready .pg-future-item__body p { opacity:0; transform:translateY(16px); }
+    .pg-future-item.is-visible::before { animation:diamondIn .6s cubic-bezier(.34,1.56,.64,1) .05s forwards; }
+    .pg-future-item.is-visible .pg-future-item__body h3 { animation:softRise .8s var(--ease-out) .16s forwards; }
+    .pg-future-item.is-visible .pg-future-item__body p  { animation:softRise .8s var(--ease-out) .28s forwards; }
+    @keyframes diamondIn { to { opacity:1; transform:rotate(45deg) scale(1); } }
+    /* 区切りの罫は、その項目が現れるのに合わせて静かに濃くなる */
+    .js-ready .pg-future-item + .pg-future-item { border-top-color:transparent; transition:border-top-color 1s ease .1s; }
+    .js-ready .pg-future-item.is-visible { border-top-color:rgba(51,37,26,.10); }
+
+    /* ---- スタンス：区切りの罫線が静かに濃くなる ---- */
+    .js-ready .pg-stance { border-top-color:transparent; border-bottom-color:transparent;
+      transition:border-top-color 1s ease .15s, border-bottom-color 1s ease .15s; }
+    .js-ready .pg-stance.is-visible { border-top-color:rgba(51,37,26,.14); border-bottom-color:rgba(51,37,26,.14); }
+
+    /* ---- ⑥ 締めの一行：1文字ずつピントが合うように現れる ----
+       ローディングのロゴと同じ“焦点が合う”動きを、文字単位まで細かくしたもの。
+       装飾を足さずに「時間」で特別さを出す */
+    .js-ready .pg-quote__lead { opacity:0; transform:translateY(10px); }
+    .is-visible .pg-quote__lead { animation:softRise .9s var(--ease-out) .2s forwards; }
+    /* 1文字ずつ包めた場合のみ隠す（JSが動かなければ通常表示のまま） */
+    .js-ready .pg-quote__char { opacity:0; filter:blur(8px); transform:translateY(14px); }
+    .is-visible .pg-quote__char { animation:focusIn 1.2s var(--ease-out) forwards; }
+    @keyframes focusIn { to { opacity:1; filter:blur(0); transform:none; } }
+
+    /* ---- ⑦ 概要テーブル：行が順に現れる ---- */
+    .js-ready .pg-table tr { opacity:0; transform:translateY(8px); }
+    .is-visible .pg-table tr { animation:softRise .5s var(--ease-out) forwards; }
+    .is-visible .pg-table tr:nth-child(1) { animation-delay:.10s; }
+    .is-visible .pg-table tr:nth-child(2) { animation-delay:.16s; }
+    .is-visible .pg-table tr:nth-child(3) { animation-delay:.22s; }
+    .is-visible .pg-table tr:nth-child(4) { animation-delay:.28s; }
+    .is-visible .pg-table tr:nth-child(5) { animation-delay:.34s; }
+    .is-visible .pg-table tr:nth-child(6) { animation-delay:.40s; }
+    .is-visible .pg-table tr:nth-child(7) { animation-delay:.46s; }
+    .is-visible .pg-table tr:nth-child(8) { animation-delay:.52s; }
+
+    /* ---- ⑧ CTA（大胆）：わずかに迫り出して“目的地”を主張する ---- */
+    .js-ready .pg-cta.fade-in { transform:translateY(28px) scale(.96); }
+    .pg-cta.fade-in.is-visible { transition:opacity .8s ease, transform .9s var(--ease-out); transform:none; }
+
+
+    /* ---- ⑨ マーカー：文字が着地してから、少し遅れて線を引く ----
+       行をまたぐ場合も各行が同じ長さ比で引かれるよう box-decoration-break:clone を指定 */
+    .pg-intro__lead em, .pg-worry__body em, .pg-worry__body strong,
+    .pg-stance__body em, .pg-stance__body strong,
+    .pg-future__intro em {
+      background-repeat:no-repeat;
+      -webkit-box-decoration-break:clone; box-decoration-break:clone;
+    }
+    .js-ready .pg-intro__lead em, .js-ready .pg-worry__body em, .js-ready .pg-worry__body strong,
+    .js-ready .pg-stance__body em, .js-ready .pg-stance__body strong,
+    .js-ready .pg-future__intro em {
+      background-size:0 100%;
+      /* --ease-out は序盤で一気に伸びる曲線（20%の時間で67%描画）で「速い」と感じるため、
+         ペンで引くような等速寄りの曲線に変更。遅延はショートハンドに含める
+         （別指定すると shorthand に 0s へ戻される） */
+      transition:background-size 1.5s cubic-bezier(.45,.25,.4,1) 1.15s;
+    }
+    /* .pg-worry__body は自前の fade-in を持つので「自分自身が is-visible」で発火させる。
+       祖先(.pg-worry)で発火させると、431px 上のバブル群が見えた時点で線が引き終わってしまう */
+    .js-ready .pg-worry__body.is-visible em,
+    .js-ready .pg-worry__body.is-visible strong,
+    .is-visible .pg-intro__lead em,
+    .is-visible .pg-stance__body em, .is-visible .pg-stance__body strong,
+    .js-ready .pg-future__intro.is-visible em {
+      background-size:100% 100%;
+    }
+    /* 同じ段落内で em → strong の順に引かれるよう、strong だけ少し後ろにずらす */
+    .js-ready .pg-worry__body strong, .js-ready .pg-stance__body strong { transition-delay:1.7s; }
+    @media (prefers-reduced-motion:reduce) {
+      .js-ready .pg-intro__lead em, .js-ready .pg-worry__body em, .js-ready .pg-worry__body strong,
+      .js-ready .pg-stance__body em, .js-ready .pg-stance__body strong,
+      .js-ready .pg-future__intro em {
+        background-size:100% 100% !important; transition:none !important;
+      }
+    }
+
+    /* ---- 動きを減らす設定では、すべて静止した完成形で見せる ---- */
+    @media (prefers-reduced-motion:reduce) {
+      .js-ready .fade-in, .js-ready .pg-hero__tag, .js-ready .pg-hero__title, .js-ready .pg-hero__sub,
+      .js-ready .pg-kodawari-num, .js-ready .pg-kodawari-item__head h3, .js-ready .pg-kodawari-body,
+      .js-ready .pg-flow, .js-ready .pg-flow tbody tr,
+      .js-ready .pg-future-item__body h3, .js-ready .pg-future-item__body p, .js-ready .pg-future-item::before,
+      .js-ready .pg-quote__lead, .js-ready .pg-quote__char, .js-ready .pg-table tr, .js-ready .pg-cta.fade-in, .js-ready .pg-info__title {
+        opacity:1 !important; transform:none !important; filter:none !important;
+      }
+      .js-ready .pg-hero__img-wrap { clip-path:none !important; }
+      .js-ready .pg-hero__img-wrap img { transform:none !important; }
+      .js-ready .pg-info__title::before, .js-ready .pg-hero__tag::before,
+
+      .bm-ready .pg-hero__img-wrap, .bm-ready .pg-hero__img-wrap img,
+      .bm-ready .pg-hero__tag, .bm-ready .pg-hero__title, .bm-ready .pg-hero__sub,
+      .is-visible .pg-info__title, .is-visible .pg-kodawari-num, .pg-flow.is-visible,
+      .pg-flow.is-visible tbody tr, .pg-future-item.is-visible .pg-future-item__body h3,
+      .pg-future-item.is-visible .pg-future-item__body p, .pg-future-item.is-visible::before,
+      .is-visible .pg-quote__lead, .is-visible .pg-quote__char,
+      .pg-quote::before, .is-visible .pg-table tr { animation:none !important; }
+    }
+
+    @media (max-width:780px) {
+      .header { padding:0 16px; height:56px; }
+      .header__nav { display:none; }
+      .header__burger { display:flex; }
+      .mobile-nav { top:56px; }
+      :root { --section-gap:var(--sp-7); --card-pad:var(--sp-5); }
+      .pg-hero { grid-template-columns:1fr; padding:84px 20px var(--section-gap); gap:var(--sp-5); }
+      .pg-hero__text { order:2; text-align:center; }
+      .pg-hero__tag { justify-content:center; }
+      .pg-hero__visual { order:1; }
+      .pg-hero__title { font-size:clamp(1.5rem,6vw,2rem); }
+      :root { --gutter:20px; }
+      .pg-content { padding:0 var(--gutter) 60px; }
+      .pg-promo { flex-wrap:wrap; padding:var(--sp-5); }
+      .pg-future-item { gap:16px; padding:var(--sp-5) 0; }
+      .pg-future-item::before { margin-top:13px; }
+      .pg-future-item__body h3 { font-size:19px; }
+      .pg-worry-list li { max-width:90%; }
+      .pg-worry-bubble { padding:12px 20px; font-size:14.5px; }
+      .pg-promo__cta { width:100%; justify-content:center; margin-top:4px; }
+      .pg-promo::after { right:-30px; width:150px; height:150px; }
+      .footer { padding: 32px 16px 16px; }
+      .footer__inner { grid-template-columns: 1fr; gap: 20px; }
+    }
+
+    /* ===== PC専用の調整。781px以上でのみ適用され、スマホ表示には一切影響しない ===== */
+    @media (min-width: 781px) {
+      /* ヘッダーのナビは何文字でも折り返させない */
+      .header__link, .header__cta { white-space: nowrap; }
+      /* 広い画面ではセクション間の「間」を1.5倍に。締めの一行（pg-quote）の前後は
+         この2倍が効くので、ページ内で一番深い呼吸になる */
+      :root { --section-gap: 96px; }
+      .pg-hero { padding-top: 120px; }
+      /* 「未来」の2項目：縦積みから左右対称の2カラムへ。
+         仕切りも横罫から中央の縦罫1本に置き換える */
+      .pg-future-list { display: grid; grid-template-columns: 1fr 1fr; }
+      .pg-future-item:first-child { padding-right: 44px; }
+      .pg-future-item + .pg-future-item { border-top: none; border-left: 1px solid rgba(51,37,26,.10); padding-left: 44px; }
+    }
+    @media (min-width: 781px) and (max-width: 1024px) {
+      /* 狭いPC・タブレット横ではヘッダーの間隔を詰めて1行を保証する */
+      .header { padding: 0 20px; }
+      .header__nav { gap: 18px; }
+    }
+
+    /* =========================================================
+       ものさしマルシェ（2026-12-12）特設ページだけの部品
+       土台は児童発達支援のページ（child.html）と同じ。辰巳＝児童発達支援なので、色の担当はイエロー。
+       中身はチラシ「ものさしマルシェ v113」（2026-12-02）と同じ言葉
+       ========================================================= */
+    /* 画像に width・height を書いているので（読み込み中に場所を確保するため）、高さは中身の縦横比に合わせる */
+    .pg-content img { height:auto; }
+    /* 表の見出しは1行で。短い言葉しか入らないので、児童発達支援のページの 8em 固定にはしない */
+    .ev-table th { width:auto; white-space:nowrap; }
+    .nb { display:inline-block; text-indent:0; } /* 言葉の切れ目でだけ折り返す。箇条書きのぶら下げを中に持ち込まない */
+
+    /* 冒頭の絵：写真の代わりに、淡い黄色の地に消防士のブルを置く（枠・角丸・影は写真のページと同じ） */
+    .pg-hero__img-wrap.ev-hero-art { display:flex; align-items:center; justify-content:center;
+      background:radial-gradient(circle at 62% 38%, #fff 0%, #fef9e7 52%, #fbefc4 100%); }
+    .pg-hero__img-wrap.ev-hero-art img { width:auto; height:88%; object-fit:contain; }
+    .pg-hero__sub.ev-hero-lead { font-size:16px; font-weight:700; color:var(--ink); letter-spacing:.04em; margin-top:4px; }
+    /* 日時：数字はサイトの数字と同じ Inter */
+    .pg-hero__sub.ev-when { margin-top:var(--sp-5); color:var(--ink); line-height:1.3; }
+    .ev-when__day { font-family:"Inter",sans-serif; font-size:clamp(40px,10vw,52px); font-weight:600; letter-spacing:-.01em; font-variant-numeric:tabular-nums; }
+    .ev-when__dow { font-size:17px; font-weight:700; margin-left:2px; }
+    .ev-when__time { display:block; margin-top:6px; font-family:"Inter",sans-serif; font-size:clamp(22px,5.6vw,26px); font-weight:600; font-variant-numeric:tabular-nums; }
+    .ev-when__place { display:block; margin-top:10px; font-size:14px; font-weight:500; color:#7d6d60; }
+
+    /* 当日の開催のお知らせ：チラシ用ページ（flyer260805）の冒頭のお知らせと同じ箱 */
+    .ev-notice { background:#fef9e7; border:1px solid rgba(245,210,74,.55); border-radius:14px;
+      padding:var(--sp-4) var(--sp-5); margin-bottom:var(--section-gap); }
+    .ev-notice__label { font-family:"Inter",sans-serif; font-size:11px; font-weight:600; letter-spacing:.2em; text-transform:uppercase; color:#8a6408; margin-bottom:4px; }
+    .ev-notice__msg { display:none; }
+    .ev-notice__main { font-size:15px; font-weight:700; color:#6b4f08; line-height:1.8; }
+    .ev-notice__sub { font-size:13.5px; color:#7d6d60; line-height:1.9; margin-top:4px; }
+    .ev-notice[data-status="yotei"]  .ev-notice__msg--yotei,
+    .ev-notice[data-status="kaisai"] .ev-notice__msg--kaisai,
+    .ev-notice[data-status="chushi"] .ev-notice__msg--chushi,
+    .ev-notice[data-status="shuryo"] .ev-notice__msg--shuryo { display:block; }
+
+    /* 本文の一言（サイトの em と同じ、ティールの下線） */
+    .ev-lead { font-size:clamp(1.05rem,2vw,1.25rem); font-weight:700; color:var(--ink); line-height:1.6; margin-bottom:var(--sp-4); }
+    .ev-lead em { font-style:normal; background:linear-gradient(transparent 84%, rgba(95,193,199,.85) 84%);
+      background-repeat:no-repeat; -webkit-box-decoration-break:clone; box-decoration-break:clone; }
+    .js-ready .ev-lead em { background-size:0 100%; transition:background-size 1.5s cubic-bezier(.45,.25,.4,1) .9s; }
+    .is-visible .ev-lead em { background-size:100% 100%; }
+    .ev-text { font-size:15px; color:#6b5a4c; line-height:2; }
+
+    /* 写真・地図の枠（ヒーローの写真と同じ角丸と影） */
+    .ev-photo { background:#fff; border:1px solid rgba(0,0,0,.06); border-radius:20px; overflow:hidden;
+      box-shadow:0 12px 40px rgba(0,0,0,.06); margin-bottom:var(--sp-4); }
+    .ev-photo--truck { padding:var(--sp-5) var(--sp-5) var(--sp-4); }
+    .ev-photo--truck img { width:min(100%,520px); margin:0 auto; }
+    .ev-note { display:block; margin-top:var(--sp-3); font-size:12.5px; color:#7d6d60; line-height:1.75; }
+
+    /* あそび：白いカード（1日の流れの表と同じ地・枠・角丸） */
+    .ev-cards { display:grid; grid-template-columns:1fr; gap:var(--sp-4); margin-top:var(--sp-4); }
+    .ev-card { background:#fff; border:1px solid rgba(0,0,0,.06); border-radius:16px; padding:var(--sp-5);
+      display:grid; grid-template-columns:96px 1fr; column-gap:var(--sp-4); align-items:start; align-content:start;
+      box-shadow:0 8px 22px rgba(120,102,82,.06); }
+    .ev-card__img { grid-row:span 2; width:96px; height:96px; object-fit:contain; }
+    .ev-card__name { font-size:17px; font-weight:700; color:var(--ink); line-height:1.5; }
+    .ev-card__name span { display:inline-block; }
+    .ev-card__price { margin-top:6px; display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px; font-size:13px; color:#7d6d60; }
+    /* 値段の札は、1日の流れの「1部・2部」と同じ黄色の札 */
+    .ev-price { display:inline-block; font-size:13px; font-weight:700; letter-spacing:.04em; color:#6b4f08; background:var(--yellow);
+      padding:2px 11px; border-radius:100px; white-space:nowrap; font-variant-numeric:tabular-nums; }
+    .ev-card__txt { grid-column:1 / -1; margin-top:var(--sp-4); list-style:none; font-size:14px; color:#6b5a4c; line-height:1.9; }
+    .ev-card__txt li { padding-left:1em; text-indent:-1em; }
+    .ev-card__txt li::before { content:'・'; }
+
+    /* たべもの */
+    .ev-food { background:#fff; border:1px solid rgba(0,0,0,.06); border-radius:20px; padding:var(--sp-5);
+      box-shadow:0 8px 22px rgba(120,102,82,.06); display:grid; gap:var(--sp-4); align-items:center; margin-top:var(--sp-4); }
+    .ev-food__car { width:min(100%,460px); }
+    .ev-food__items { display:flex; align-items:flex-end; gap:4%; margin-top:var(--sp-2); }
+    .ev-food__items img { width:24%; }
+    .ev-food__items img.is-crepe { width:32%; }
+    .ev-food__list { list-style:none; font-size:16px; font-weight:700; color:var(--ink); line-height:2; }
+    .ev-food__list small { font-size:13px; font-weight:500; color:#7d6d60; }
+
+    /* ぬりえ */
+    .ev-nurie { display:grid; grid-template-columns:repeat(3,1fr); gap:var(--sp-3); margin-top:var(--sp-5); }
+    .ev-nurie a { display:block; text-align:center; }
+    .ev-nurie img { width:100%; aspect-ratio:210 / 297; object-fit:cover; background:#fff; border:1px solid rgba(0,0,0,.06); border-radius:10px;
+      box-shadow:0 6px 18px rgba(120,102,82,.08); transition:transform .25s var(--ease-out), box-shadow .25s; }
+    .ev-nurie a:hover img { transform:translateY(-3px); box-shadow:0 10px 24px rgba(120,102,82,.14); }
+    .ev-nurie span { display:inline-block; margin-top:6px; font-size:13px; font-weight:600; color:var(--ink);
+      background:linear-gradient(transparent 86%, rgba(95,193,199,.85) 86%); }
+
+    /* 会場 */
+    .ev-map { margin-bottom:var(--sp-4); }
+    .ev-map-btn { margin-top:var(--sp-5); text-align:center; }
+
+    .ev-photo-note { text-align:center; font-size:12px; color:#7d6d60; margin-top:calc(var(--section-gap) * -0.5); margin-bottom:var(--section-gap); }
+
+    @media (max-width:374px) {
+      .ev-card { grid-template-columns:76px 1fr; padding:var(--sp-4); column-gap:var(--sp-3); }
+      .ev-card__img { width:76px; height:76px; }
+      .ev-card__name { font-size:16px; }
+      .ev-notice { padding:var(--sp-4); }
+      .pg-cta { padding:var(--sp-6) var(--sp-4); } /* 320px で「お気軽にお越しください。」を1行に収める */
+    }
+    @media (min-width:600px) {
+      .ev-cards { grid-template-columns:1fr 1fr; }
+      .ev-card { grid-template-columns:1fr; text-align:center; }
+      .ev-card__img { grid-row:auto; width:130px; height:130px; margin:0 auto var(--sp-3); }
+      .ev-card__price { justify-content:center; }
+      .ev-card__txt { text-align:left; }
+      .ev-nurie { grid-template-columns:repeat(5,1fr); }
+      .ev-food { grid-template-columns:1.2fr .8fr; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      .js-ready .ev-lead em { background-size:100% 100% !important; transition:none !important; }
+    }
+  </style>
   <!-- 検索結果にイベントとして出すための情報。雨で 12/26 に振り替えたら startDate・endDate と eventStatus（EventRescheduled）も書き換える -->
   <script type="application/ld+json">
   {
@@ -75,157 +578,6 @@
     "organizer": { "@type": "Organization", "name": "BLUE MOUSE", "url": "https://bluemouse.blue/" }
   }
   </script>
-
-  <style>
-    /* ===== ものさしマルシェ（2026-12-12）特設ページ =====
-       中身はチラシ「ものさしマルシェ v113」（2026-12-02）と同じ。
-       色：文字 #33251a（サイト共通）／題の赤 #9c2d1e・クリーム #fdf7e8（どちらもチラシの色）／ロゴのティール #5fc1c7（線と飾りだけ。文字には使わない） */
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root {
-      --ink:#33251a; --muted:#6b5a4c; --red:#9c2d1e; --cream:#fdf7e8; --bg:#FFFEFB;
-      --teal:#5fc1c7; --coral:#f2906c; --line:#e7ddcc;
-      --gut: 20px; --max: 1040px;
-      --kaku: "Zen Kaku Gothic New", "Zen Maru Gothic", sans-serif;
-    }
-    html { -webkit-text-size-adjust: 100%; }
-    body { font-family: "Zen Maru Gothic", "Zen Kaku Gothic New", sans-serif; background: var(--bg); color: var(--ink); line-height: 1.75; -webkit-font-smoothing: antialiased; }
-    a { color: inherit; }
-    img { display: block; max-width: 100%; height: auto; }
-
-    .header { position: sticky; top: 0; z-index: 100; display: flex; align-items: center; justify-content: center; height: 56px; background: rgba(255,254,251,.86); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid rgba(0,0,0,.05); }
-    .header__logo img { height: 28px; width: auto; }
-
-    .wrap { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 var(--gut); }
-    .sec { padding: 56px 0; }
-    .sec--cream { background: var(--cream); }
-    .h2 { font-size: 22px; font-weight: 700; letter-spacing: .06em; margin-bottom: 24px; display: flex; align-items: center; gap: 12px; }
-    .h2::before { content: ''; width: 22px; height: 3px; border-radius: 3px; background: var(--teal); flex: none; }
-    .nb { display: inline-block; text-indent: 0; } /* 言葉の切れ目でだけ折り返す。箇条書きのぶら下げ（text-indent）を中に持ち込まない */
-    .note { font-size: 13px; color: var(--muted); line-height: 1.8; }
-
-    /* ---------- 冒頭 ---------- */
-    .hero { padding: 36px 0 8px; overflow: hidden; }
-    .hero__grid { display: grid; gap: 8px; }
-    .hero__kicker { font-family: var(--kaku); font-weight: 500; font-size: 13px; color: var(--muted); letter-spacing: .08em; }
-    .hero__title { font-family: var(--kaku); font-weight: 300; font-size: clamp(28px, 8.4vw, 54px); line-height: 1.3; letter-spacing: .22em; margin: 6px -.22em 14px 0; white-space: nowrap; }
-    .hero__sub { font-family: "Zen Old Mincho", serif; font-weight: 500; font-size: clamp(20px, 6.2vw, 30px); line-height: 1.6; letter-spacing: .04em; }
-    .hero__date { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 14px; margin-top: 26px; font-family: var(--kaku); font-weight: 500; line-height: 1; }
-    .hero__day { font-size: clamp(60px, 19vw, 108px); letter-spacing: -.01em; }
-    .hero__dow { font-size: clamp(22px, 6.4vw, 34px); margin-left: -6px; }
-    .hero__time { flex-basis: 100%; margin-top: 12px; font-size: clamp(30px, 9.6vw, 52px); letter-spacing: .01em; }
-    .hero__place { margin-top: 18px; font-size: 15px; font-weight: 500; line-height: 1.7; }
-    .hero__place span { display: inline-block; }
-    .hero__open { margin-top: 18px; font-size: 15px; }
-    .hero__bull { width: min(78%, 420px); margin: 12px 0 0 auto; }
-
-    /* ---------- 当日のお知らせ ---------- */
-    .notice { margin: 28px 0 0; border: 2px solid var(--teal); border-radius: 18px; padding: 18px 20px; background: #fff; }
-    .notice__label { font-size: 12px; font-weight: 700; letter-spacing: .14em; color: var(--muted); margin-bottom: 6px; }
-    .notice__msg { display: none; font-size: 16px; font-weight: 500; line-height: 1.8; }
-    .notice__msg strong { font-weight: 700; }
-    .notice[data-status="yotei"]   .notice__msg--yotei,
-    .notice[data-status="kaisai"]  .notice__msg--kaisai,
-    .notice[data-status="chushi"]  .notice__msg--chushi,
-    .notice[data-status="shuryo"]  .notice__msg--shuryo { display: block; }
-    .notice[data-status="chushi"] { border-color: var(--red); }
-
-    /* ---------- 消防車 ---------- */
-    .fire__title { width: min(100%, 640px); }
-    .fire__truck { width: min(100%, 560px); margin: 18px auto 0; }
-    .times { margin-top: 20px; display: grid; grid-template-columns: max-content 1fr; column-gap: 16px; row-gap: 6px; font-size: 16px; font-weight: 500; }
-    .times dd { font-family: var(--kaku); font-weight: 500; letter-spacing: .02em; }
-    .fire .note { margin-top: 10px; }
-
-    /* ---------- あそび ---------- */
-    .play { display: grid; grid-template-columns: 1fr; gap: 16px; }
-    .card { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 20px 20px 22px; display: grid; grid-template-columns: 112px 1fr; column-gap: 16px; align-items: start; align-content: start; }
-    .card__img { grid-row: span 3; width: 112px; height: 112px; object-fit: contain; }
-    .card__name { font-size: 18px; font-weight: 700; line-height: 1.5; }
-    .card__name span { display: inline-block; } /* 言葉の切れ目でだけ折り返す */
-    .card__price { margin-top: 4px; font-size: 15px; font-weight: 500; }
-    .card__price b { font-family: var(--kaku); font-weight: 500; font-size: 18px; }
-    .card__where { display: inline-block; font-size: 13px; color: var(--muted); margin-right: 8px; }
-    .card__txt { grid-column: 1 / -1; margin-top: 12px; font-size: 14px; line-height: 1.85; }
-    .card__txt li { list-style: none; padding-left: 1em; text-indent: -1em; }
-    .card__txt li::before { content: '・'; }
-
-    /* ---------- たべもの ---------- */
-    .food { display: grid; gap: 20px; align-items: center; }
-    .food__car { width: min(100%, 520px); }
-    .food__items { display: flex; align-items: flex-end; gap: 4%; margin-top: 8px; }
-    .food__items img { width: 26%; }
-    .food__items img.is-crepe { width: 34%; }
-    .food__list { font-size: 17px; font-weight: 500; line-height: 2; }
-    .food__list small { font-size: 14px; color: var(--muted); font-weight: 400; }
-
-    /* ---------- ぬりえ ---------- */
-    .nurie__lead { font-size: 22px; font-weight: 700; line-height: 1.6; letter-spacing: .04em; }
-    .nurie__txt { margin-top: 12px; font-size: 15px; line-height: 1.9; }
-    .nurie__how { margin-top: 18px; font-size: 14px; }
-    .nurie__grid { margin-top: 16px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-    .nurie__item { display: block; text-decoration: none; text-align: center; }
-    .nurie__item img { width: 100%; aspect-ratio: 210 / 297; object-fit: cover; border: 1px solid var(--line); border-radius: 8px; background: #fff; transition: transform .2s, box-shadow .2s; }
-    .nurie__item:hover img { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(51,37,26,.12); }
-    .nurie__item span { display: block; margin-top: 6px; font-size: 13px; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
-
-    /* ---------- 会場 ---------- */
-    .access { display: grid; gap: 22px; }
-    .access__map { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: #fff; }
-    .access__dl { display: grid; grid-template-columns: max-content 1fr; column-gap: 14px; row-gap: 8px; font-size: 15px; }
-    .access__dl dt { font-weight: 700; }
-    .access__dl dd span { display: inline-block; }
-    .access__notes { margin-top: 14px; font-size: 14px; line-height: 1.9; }
-    .access__notes li { list-style: none; padding-left: 1em; text-indent: -1em; }
-    .access__notes li::before { content: '・'; }
-    .btn { display: inline-flex; align-items: center; gap: 6px; margin-top: 20px; padding: 12px 28px; background: var(--coral); color: #fff; font-size: 15px; font-weight: 700; border-radius: 100px; text-decoration: none; box-shadow: 0 4px 14px rgba(242,144,108,.28); transition: transform .2s, box-shadow .2s; }
-    .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(242,144,108,.42); }
-
-    .closing { text-align: center; padding: 48px 0 56px; }
-    .closing__msg { font-size: 18px; font-weight: 500; line-height: 1.9; }
-    .closing__photo { margin-top: 18px; font-size: 12px; color: var(--muted); }
-    .closing__home { display: inline-block; margin-top: 22px; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
-
-    .pg-footer { text-align: center; padding: 24px 16px; font-size: 11px; color: #8a7a6c; border-top: 1px solid rgba(0,0,0,.05); }
-
-    /* ---------- 幅ごとの調整 ---------- */
-    @media (max-width: 374px) {
-      :root { --gut: 16px; }
-      .card { grid-template-columns: 88px 1fr; padding: 18px 16px 20px; column-gap: 12px; }
-      .card__img { width: 88px; height: 88px; }
-      .card__name { font-size: 17px; }
-      .times { font-size: 15px; column-gap: 12px; }
-    }
-    @media (min-width: 600px) {
-      .play { grid-template-columns: 1fr 1fr; }
-      .card { grid-template-columns: 1fr; text-align: center; }
-      .card__img { grid-row: auto; width: 150px; height: 150px; margin: 0 auto 12px; }
-      .card__txt { text-align: left; }
-      .nurie__grid { grid-template-columns: repeat(5, 1fr); }
-    }
-    @media (min-width: 781px) {
-      :root { --gut: 32px; }
-      .sec { padding: 80px 0; }
-      .h2 { font-size: 26px; margin-bottom: 32px; }
-      .hero { padding: 64px 0 24px; }
-      .hero__grid { grid-template-columns: 1.1fr .9fr; align-items: center; gap: 32px; }
-      .hero__title { font-size: clamp(30px, 4.6vw, 54px); } /* 題は字間を広げて1行。左の列を押し広げてブルが小さくならないよう、幅に合わせて縮める */
-      .hero__bull { width: 100%; margin: 0; }
-      .notice { margin-top: 36px; padding: 22px 28px; }
-      .fire__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
-      .fire__truck { margin: 0; }
-      .food { grid-template-columns: 1fr 1fr; gap: 40px; }
-      .nurie__box { display: grid; grid-template-columns: .8fr 1.2fr; gap: 40px; align-items: start; }
-      .nurie__grid { margin-top: 0; grid-template-columns: repeat(3, 1fr); }
-      .access { grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: start; }
-    }
-    @media (min-width: 1000px) {
-      .play { grid-template-columns: repeat(4, 1fr); }
-      .card { padding: 20px 16px 22px; }
-      .card__txt { font-size: 13px; }
-      .nurie__grid { grid-template-columns: repeat(5, 1fr); }
-      .nurie__box { grid-template-columns: 1fr; gap: 24px; }
-    }
-  </style>
 </head>
 <body>
 
@@ -321,6 +673,7 @@
 
   if (reduce || isInternalNav) {
     if (el.parentNode) el.parentNode.removeChild(el);
+    root.classList.add('bm-ready'); // ローダーを出さない場合はすぐヒーローを動かす
     return;
   }
   root.classList.add('bm-loading');
@@ -331,6 +684,8 @@
     removed = true;
     el.classList.add('is-done');
     root.classList.remove('bm-loading');
+    // 幕が引ききる前にヒーローを動かし始め、ローダーから流れるように繋ぐ
+    setTimeout(function () { root.classList.add('bm-ready'); }, 350);
     setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 900);
   }
   // ---- 幕を上げるタイミング（2026-11-13）----
@@ -383,176 +738,453 @@
 </script>
 
 <header class="header">
-  <a href="/" class="header__logo"><img src="../logo.png" alt="BLUE MOUSE" width="250" height="40" /></a>
+  <a href="/" class="header__logo"><img src="../logo.png" alt="BLUE MOUSE" /></a>
+  <nav class="header__nav">
+    <a href="../child.html" class="header__link">児童発達支援</a>
+    <a href="../afterschool.html" class="header__link">放課後等デイサービス</a>
+    <a href="../visit.html" class="header__link">保育所等訪問支援</a>
+    <a href="../recruit.html" class="header__link">採用情報</a>
+        <div class="header__cta-wrap">
+      <span class="header__cta">お問い合わせ ›</span>
+      <div class="header__cta-drop">
+        <a href="../contact.html">お問い合わせ</a>
+        <a href="../contact.html?type=child">児童発達支援 体験</a>
+        <a href="../contact.html?type=afterschool">放課後等デイサービス 体験</a>
+        <a href="../contact.html?type=visit">保育所等訪問支援 相談</a>
+      </div>
+    </div>
+  </nav>
+  <button class="header__burger" id="burger" aria-label="メニュー"><span></span><span></span><span></span></button>
 </header>
+<nav class="mobile-nav" id="mobile-nav">
+  <a href="/" class="mn-link">Front</a>
+  <a href="../philosophy.html" class="mn-link">BLUE MOUSEの想い</a>
+  <a href="../child.html" class="mn-link">児童発達支援</a>
+  <a href="../afterschool.html" class="mn-link">放課後等デイサービス</a>
+  <a href="../visit.html" class="mn-link">保育所等訪問支援</a>
+  <a href="../recruit.html" class="mn-link">採用情報</a>
+  <a href="../contact.html" class="mn-link" style="color:var(--coral); font-weight:600;">お問い合わせ</a>
+  <a class="mn-insta" href="https://www.instagram.com/blue_mouse_okayama/" target="_blank" rel="noopener" aria-label="Instagram">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg>
+  </a>
+</nav>
 
-<main>
 
-  <!-- ===== 冒頭 ===== -->
-  <section class="hero">
-    <div class="wrap">
-      <div class="hero__grid">
-        <div>
-          <p class="hero__kicker">ブルーマウス（リトル）辰巳　1周年記念</p>
-          <h1 class="hero__title">ものさしマルシェ</h1>
-          <p class="hero__sub">大人の「ものさし」を、<br>そっと置いて。</p>
-          <p class="hero__date">
-            <span class="hero__day">12.12</span><span class="hero__dow">（土）</span>
-            <span class="hero__time">13:30–16:30</span>
-          </p>
-          <p class="hero__place">会場　<span>ブルーマウス（リトル）辰巳</span>　<span>駐車場</span></p>
-          <p class="hero__open">どなたでも、お気軽にお越しください。</p>
-        </div>
-        <img class="hero__bull" src="./img/shobo.webp" width="900" height="849" alt="消防士の服を着て、ホースで水をかけるブルーマウス" />
-      </div>
-
-      <!-- ===== 当日の開催のお知らせ =====
-           当日の切り替えは、下の data-status を書き換えるだけ（文はあらかじめ全部入れてある）。
-             yotei  ＝ まだ決まっていない（いまの状態）
-             kaisai ＝ 予定どおり開催
-             chushi ＝ 雨で中止、12/26（土）に振り替え
-             shuryo ＝ 終わった
-           12/12 16:30 を過ぎて kaisai のまま、または 12/26 16:30 を過ぎたら、下のスクリプトが自動で shuryo の文に切り替える。
-           雨で振り替えたときは、<head> の検索用の情報（startDate・endDate・eventStatus）も直す -->
-      <div class="notice" id="notice" data-status="yotei" role="status">
-        <p class="notice__label">当日の開催について</p>
-        <p class="notice__msg notice__msg--yotei">雨の場合は中止し、<span class="nb"><strong>12月26日（土）</strong>に</span><span class="nb">振り替えます。</span><br>当日の開催のお知らせは、<span class="nb">決まりしだい、</span><span class="nb">この欄に出します。</span></p>
-        <p class="notice__msg notice__msg--kaisai"><strong>本日12月12日（土）は、<span class="nb">予定どおり開催します。</span></strong><br>13:30–16:30、<span class="nb">ブルーマウス（リトル）辰巳の</span><span class="nb">駐車場でお待ちしています。</span></p>
-        <p class="notice__msg notice__msg--chushi"><strong>12月12日（土）は、<span class="nb">雨のため中止します。</span></strong><br>12月26日（土）<span class="nb">13:30–16:30 に</span><span class="nb">振り替えます。</span></p>
-        <p class="notice__msg notice__msg--shuryo">ものさしマルシェは終わりました。<br>お越しくださり、<span class="nb">ありがとうございました。</span></p>
-      </div>
+<!-- Page Hero -->
+<section class="pg-hero">
+  <div class="pg-hero__text">
+    <p class="pg-hero__tag">1st Anniversary</p>
+    <h1 class="pg-hero__title">ものさしマルシェ</h1>
+    <p class="pg-hero__sub">ブルーマウス（リトル）辰巳　<span class="nb">1周年記念</span></p>
+    <p class="pg-hero__sub ev-hero-lead">大人の「ものさし」を、<br>そっと置いて。</p>
+    <p class="pg-hero__sub ev-when">
+      <span class="ev-when__day">12.12</span><span class="ev-when__dow">（土）</span>
+      <span class="ev-when__time">13:30–16:30</span>
+      <span class="ev-when__place">会場　<span class="nb">ブルーマウス（リトル）辰巳</span>　<span class="nb">駐車場</span></span>
+    </p>
+  </div>
+  <div class="pg-hero__visual">
+    <div class="pg-hero__img-wrap ev-hero-art">
+      <img src="./img/shobo.webp" width="900" height="849" alt="消防士の服を着て、ホースで水をかけるブルーマウス" />
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ===== 消防車 ===== -->
-  <section class="sec fire" aria-labelledby="fire-h">
-    <div class="wrap fire__grid">
+<!-- Content -->
+<div class="pg-content">
+
+  <!-- ===== 当日の開催のお知らせ =====
+       当日の切り替えは、下の data-status を書き換えるだけ（文はあらかじめ全部入れてある）。
+         yotei  ＝ まだ決まっていない（いまの状態）
+         kaisai ＝ 予定どおり開催
+         chushi ＝ 雨で中止、12/26（土）に振り替え
+         shuryo ＝ 終わった
+       12/12 16:30 を過ぎて kaisai のまま、または 12/26 16:30 を過ぎたら、下のスクリプトが自動で shuryo の文に切り替える。
+       雨で振り替えたときは、<head> の検索用の情報（startDate・endDate・eventStatus）も直す。
+       fade-in を付けないのは、いちばん先に読んでほしい内容で、スクロールを待たせたくないため（flyer260805 のお知らせと同じ） -->
+  <div class="ev-notice" id="notice" data-status="yotei" role="status">
+    <p class="ev-notice__label">Information</p>
+    <div class="ev-notice__msg ev-notice__msg--yotei">
+      <p class="ev-notice__main">雨の場合は中止し、<span class="nb">12月26日（土）に</span><span class="nb">振り替えます。</span></p>
+      <p class="ev-notice__sub">当日の開催のお知らせは、<span class="nb">決まりしだい、</span><span class="nb">この欄に出します。</span></p>
+    </div>
+    <div class="ev-notice__msg ev-notice__msg--kaisai">
+      <p class="ev-notice__main">本日12月12日（土）は、<span class="nb">予定どおり開催します。</span></p>
+      <p class="ev-notice__sub">13:30–16:30、<span class="nb">ブルーマウス（リトル）辰巳の</span><span class="nb">駐車場でお待ちしています。</span></p>
+    </div>
+    <div class="ev-notice__msg ev-notice__msg--chushi">
+      <p class="ev-notice__main">12月12日（土）は、<span class="nb">雨のため中止します。</span></p>
+      <p class="ev-notice__sub">12月26日（土）<span class="nb">13:30–16:30 に</span><span class="nb">振り替えます。</span></p>
+    </div>
+    <div class="ev-notice__msg ev-notice__msg--shuryo">
+      <p class="ev-notice__main">ものさしマルシェは終わりました。</p>
+      <p class="ev-notice__sub">お越しくださり、<span class="nb">ありがとうございました。</span></p>
+    </div>
+  </div>
+
+  <!-- 消防車 -->
+  <div class="pg-info fade-in">
+    <h2 class="pg-info__title">消防車がやってくる！</h2>
+    <p class="ev-lead"><em>水消火器で消火体験</em>ができる！</p>
+    <div class="ev-photo ev-photo--truck">
+      <img src="./img/truck.webp" width="941" height="583" alt="赤い消防車（写真はイメージです）" loading="lazy" />
+    </div>
+    <table class="pg-table ev-table">
+      <tr><th>消防車の展示</th><td>14:30–16:00</td></tr>
+      <tr><th>水消火器体験</th><td>14:45–15:45</td></tr>
+    </table>
+    <span class="ev-note">※消防車は出動により、<span class="nb">来られない場合があります</span></span>
+  </div>
+
+  <!-- あそび -->
+  <div class="pg-info fade-in">
+    <h2 class="pg-info__title">あそび</h2>
+    <div class="ev-cards">
+      <article class="ev-card">
+        <img class="ev-card__img" src="./img/superball.webp" width="600" height="597" alt="" loading="lazy" />
+        <h3 class="ev-card__name"><span>スーパーボール</span><span>すくい</span></h3>
+        <p class="ev-card__price"><span class="ev-price">1回 100円</span></p>
+        <ul class="ev-card__txt"><li>すくったボールは、<span class="nb">5個まで持ち帰れます</span></li></ul>
+      </article>
+      <article class="ev-card">
+        <img class="ev-card__img" src="./img/yoyo.webp" width="600" height="656" alt="" loading="lazy" />
+        <h3 class="ev-card__name">ヨーヨー釣り</h3>
+        <p class="ev-card__price"><span class="ev-price">1回 100円</span></p>
+        <ul class="ev-card__txt"><li>釣ったヨーヨーは、<span class="nb">2個まで持ち帰れます</span></li></ul>
+      </article>
+      <article class="ev-card">
+        <img class="ev-card__img" src="./img/tent.webp" width="600" height="506" alt="" loading="lazy" />
+        <h3 class="ev-card__name"><span>透明テント</span><span>お絵描き</span></h3>
+        <p class="ev-card__price"><span class="ev-price">無料</span></p>
+        <ul class="ev-card__txt">
+          <li>筆と絵の具で、<span class="nb">透明な幕に自由に描けます</span></li>
+          <li>お題もお手本もありません</li>
+          <li>消しても、<span class="nb">描き終わらなくても</span><span class="nb">大丈夫です</span></li>
+          <li>汚れてもよい服装で<span class="nb">お越しください</span></li>
+        </ul>
+      </article>
+      <article class="ev-card">
+        <img class="ev-card__img" src="./img/slime.webp" width="600" height="593" alt="" loading="lazy" />
+        <h3 class="ev-card__name"><span>スライムスクイーズ</span><span>作り</span></h3>
+        <p class="ev-card__price"><span class="ev-price">200円</span><span>2階の教室で</span></p>
+        <ul class="ev-card__txt">
+          <li>色もラメも、<span class="nb">自分で選べます</span></li>
+          <li>つくったものは、<span class="nb">持ち帰れます</span></li>
+          <li>汚れてもよい服装で<span class="nb">お越しください</span></li>
+        </ul>
+      </article>
+    </div>
+  </div>
+
+  <!-- たべもの -->
+  <div class="pg-info fade-in">
+    <h2 class="pg-info__title">たべもの</h2>
+    <div class="ev-food">
       <div>
-        <h2 id="fire-h"><img class="fire__title" src="./img/title_shobosha.webp" width="1200" height="290" alt="消防車がやってくる！ 水消火器で消火体験ができる！" /></h2>
-        <dl class="times">
-          <dt>消防車の展示</dt><dd>14:30–16:00</dd>
-          <dt>水消火器体験</dt><dd>14:45–15:45</dd>
-        </dl>
-        <p class="note">※消防車は出動により、<span class="nb">来られない場合があります</span></p>
-      </div>
-      <img class="fire__truck" src="./img/truck.webp" width="941" height="583" alt="赤い消防車（写真はイメージです）" loading="lazy" />
-    </div>
-  </section>
-
-  <!-- ===== あそび ===== -->
-  <section class="sec sec--cream" aria-labelledby="play-h">
-    <div class="wrap">
-      <h2 class="h2" id="play-h">あそび</h2>
-      <div class="play">
-        <article class="card">
-          <img class="card__img" src="./img/superball.webp" width="600" height="597" alt="" loading="lazy" />
-          <h3 class="card__name"><span>スーパーボール</span><span>すくい</span></h3>
-          <p class="card__price">1回 <b>100</b>円</p>
-          <ul class="card__txt"><li>すくったボールは、<span class="nb">5個まで持ち帰れます</span></li></ul>
-        </article>
-        <article class="card">
-          <img class="card__img" src="./img/yoyo.webp" width="600" height="656" alt="" loading="lazy" />
-          <h3 class="card__name">ヨーヨー釣り</h3>
-          <p class="card__price">1回 <b>100</b>円</p>
-          <ul class="card__txt"><li>釣ったヨーヨーは、<span class="nb">2個まで持ち帰れます</span></li></ul>
-        </article>
-        <article class="card">
-          <img class="card__img" src="./img/tent.webp" width="600" height="506" alt="" loading="lazy" />
-          <h3 class="card__name"><span>透明テント</span><span>お絵描き</span></h3>
-          <p class="card__price">無料</p>
-          <ul class="card__txt">
-            <li>筆と絵の具で、<span class="nb">透明な幕に自由に描けます</span></li>
-            <li>お題もお手本もありません</li>
-            <li>消しても、<span class="nb">描き終わらなくても</span><span class="nb">大丈夫です</span></li>
-            <li>汚れてもよい服装で<span class="nb">お越しください</span></li>
-          </ul>
-        </article>
-        <article class="card">
-          <img class="card__img" src="./img/slime.webp" width="600" height="593" alt="" loading="lazy" />
-          <h3 class="card__name"><span>スライムスクイーズ</span><span>作り</span></h3>
-          <p class="card__price"><span class="card__where">2階の教室で</span><b>200</b>円</p>
-          <ul class="card__txt">
-            <li>色もラメも、<span class="nb">自分で選べます</span></li>
-            <li>つくったものは、<span class="nb">持ち帰れます</span></li>
-            <li>汚れてもよい服装で<span class="nb">お越しください</span></li>
-          </ul>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== たべもの ===== -->
-  <section class="sec" aria-labelledby="food-h">
-    <div class="wrap">
-      <h2 class="h2" id="food-h">たべもの</h2>
-      <div class="food">
-        <div>
-          <img class="food__car" src="./img/kitchencar.webp" width="1000" height="623" alt="紺色のキッチンカー（写真はイメージです）" loading="lazy" />
-          <div class="food__items">
-            <img src="./img/wata.webp" width="360" height="565" alt="綿菓子" loading="lazy" />
-            <img class="is-crepe" src="./img/crepe.webp" width="480" height="451" alt="クレープ" loading="lazy" />
-            <img src="./img/chowder.webp" width="360" height="416" alt="クラムチャウダー" loading="lazy" />
-          </div>
-        </div>
-        <p class="food__list">キッチンカー<br>クレープ <small>（ocean）</small><br>クラムチャウダー・綿菓子</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== ぬりえ ===== -->
-  <section class="sec sec--cream" aria-labelledby="nurie-h">
-    <div class="wrap nurie__box">
-      <div>
-        <h2 class="nurie__lead" id="nurie-h">ぬりえを ぬって<br>もってきてね</h2>
-        <p class="nurie__txt">もってきた ぬりえは、12月25日まで<br>2階の窓に 外向きに飾ります。</p>
-        <p class="note">ぬれなかったときは、<span class="nb">当日 会場でも ぬれます。</span></p>
-        <p class="nurie__how">絵をおすと、<span class="nb">印刷用の紙（A4）がひらきます。</span></p>
-      </div>
-      <div class="nurie__grid">
-        <a class="nurie__item" href="./nurie/nurie1.pdf" target="_blank" rel="noopener"><img src="./nurie/nurie1_s.webp" width="420" height="594" alt="ぬりえ1：プレゼントの箱にもたれるブルーマウス" loading="lazy" /><span>1 をひらく</span></a>
-        <a class="nurie__item" href="./nurie/nurie2.pdf" target="_blank" rel="noopener"><img src="./nurie/nurie2_s.webp" width="420" height="594" alt="ぬりえ2：マフラーをまいたブルーマウス" loading="lazy" /><span>2 をひらく</span></a>
-        <a class="nurie__item" href="./nurie/nurie3.pdf" target="_blank" rel="noopener"><img src="./nurie/nurie3_s.webp" width="420" height="594" alt="ぬりえ3：くつしたとブルーマウス" loading="lazy" /><span>3 をひらく</span></a>
-        <a class="nurie__item" href="./nurie/nurie4.pdf" target="_blank" rel="noopener"><img src="./nurie/nurie4_s.webp" width="420" height="594" alt="ぬりえ4：サンタの帽子をかぶったブルーマウス" loading="lazy" /><span>4 をひらく</span></a>
-        <a class="nurie__item" href="./nurie/nurie5.pdf" target="_blank" rel="noopener"><img src="./nurie/nurie5_s.webp" width="420" height="594" alt="ぬりえ5：ほしにすわるブルーマウス" loading="lazy" /><span>5 をひらく</span></a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== 会場 ===== -->
-  <section class="sec" aria-labelledby="access-h">
-    <div class="wrap">
-      <h2 class="h2" id="access-h">会場</h2>
-      <div class="access">
-        <div class="access__map"><img src="./img/map.webp" width="1105" height="683" alt="会場の地図。西バイパスの東、辰巳公園の近く。北に西小学校、東に問屋町。近くにファミリーマートとセブン-イレブン" loading="lazy" /></div>
-        <div>
-          <dl class="access__dl">
-            <dt>会場</dt><dd><span>ブルーマウス（リトル）辰巳</span>　<span>駐車場</span></dd>
-            <dt>住所</dt><dd>〒700-0976<br>岡山市北区辰巳26-102</dd>
-            <dt>目印</dt><dd><span>カーブス辰巳の2階</span>　<span>問屋町から徒歩2分</span></dd>
-          </dl>
-          <ul class="access__notes">
-            <li>駐車場は8台です。<span class="nb">できるだけ徒歩・自転車で</span><span class="nb">お越しください</span><span class="nb">（近くのコインパーキングも</span><span class="nb">ご利用いただけます）</span></li>
-            <li>雨の場合は中止し、<span class="nb">12月26日（土）に振り替えます</span></li>
-            <li>消防車は出動により、<span class="nb">来られない場合があります</span></li>
-          </ul>
-          <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%96%E3%83%AB%E3%83%BC%E3%83%9E%E3%82%A6%E3%82%B9%EF%BC%88%E3%83%AA%E3%83%88%E3%83%AB%EF%BC%89%E8%BE%B0%E5%B7%B3" target="_blank" rel="noopener">Google マップでひらく ›</a>
+        <img class="ev-food__car" src="./img/kitchencar.webp" width="1000" height="623" alt="紺色のキッチンカー（写真はイメージです）" loading="lazy" />
+        <div class="ev-food__items">
+          <img src="./img/wata.webp" width="360" height="565" alt="綿菓子" loading="lazy" />
+          <img class="is-crepe" src="./img/crepe.webp" width="480" height="451" alt="クレープ" loading="lazy" />
+          <img src="./img/chowder.webp" width="360" height="416" alt="クラムチャウダー" loading="lazy" />
         </div>
       </div>
+      <ul class="ev-food__list">
+        <li>キッチンカー</li>
+        <li>クレープ <small>（ocean）</small></li>
+        <li>クラムチャウダー・綿菓子</li>
+      </ul>
     </div>
-  </section>
+  </div>
 
-  <section class="closing">
-    <div class="wrap">
-      <p class="closing__msg">どなたでも、<br>お気軽にお越しください。</p>
-      <p class="closing__photo">写真はイメージです</p>
-      <a class="closing__home" href="/">BLUE MOUSE のホームページへ</a>
+  <!-- ぬりえ -->
+  <div class="pg-info fade-in">
+    <h2 class="pg-info__title"><span><span class="nb">ぬりえを ぬって</span> <span class="nb">もってきてね</span></span></h2>
+    <p class="ev-text">もってきた ぬりえは、<span class="nb">12月25日まで</span><br>2階の窓に <span class="nb">外向きに飾ります。</span></p>
+    <span class="ev-note">ぬれなかったときは、<span class="nb">当日 会場でも ぬれます。</span>絵をおすと、<span class="nb">印刷用の紙（A4）が</span><span class="nb">ひらきます。</span></span>
+    <div class="ev-nurie">
+      <a href="./nurie/nurie1.pdf" target="_blank" rel="noopener"><img src="./nurie/nurie1_s.webp" width="420" height="594" alt="ぬりえ1：プレゼントの箱にもたれるブルーマウス" loading="lazy" /><span>1 をひらく</span></a>
+      <a href="./nurie/nurie2.pdf" target="_blank" rel="noopener"><img src="./nurie/nurie2_s.webp" width="420" height="594" alt="ぬりえ2：マフラーをまいたブルーマウス" loading="lazy" /><span>2 をひらく</span></a>
+      <a href="./nurie/nurie3.pdf" target="_blank" rel="noopener"><img src="./nurie/nurie3_s.webp" width="420" height="594" alt="ぬりえ3：くつしたとブルーマウス" loading="lazy" /><span>3 をひらく</span></a>
+      <a href="./nurie/nurie4.pdf" target="_blank" rel="noopener"><img src="./nurie/nurie4_s.webp" width="420" height="594" alt="ぬりえ4：サンタの帽子をかぶったブルーマウス" loading="lazy" /><span>4 をひらく</span></a>
+      <a href="./nurie/nurie5.pdf" target="_blank" rel="noopener"><img src="./nurie/nurie5_s.webp" width="420" height="594" alt="ぬりえ5：ほしにすわるブルーマウス" loading="lazy" /><span>5 をひらく</span></a>
     </div>
-  </section>
+  </div>
 
-</main>
+  <!-- 会場 -->
+  <div class="pg-info fade-in">
+    <h2 class="pg-info__title">会場</h2>
+    <div class="ev-photo ev-map"><img src="./img/map.webp" width="1105" height="683" alt="会場の地図。西バイパスの東、辰巳公園の近く。北に西小学校、東に問屋町。近くにファミリーマートとセブン-イレブン" loading="lazy" /></div>
+    <table class="pg-table ev-table">
+      <tr><th>会場</th><td><span class="nb">ブルーマウス（リトル）辰巳</span>　<span class="nb">駐車場</span></td></tr>
+      <tr><th>住所</th><td>〒700-0976<br>岡山市北区辰巳26-102</td></tr>
+      <tr><th>目印</th><td><span class="nb">カーブス辰巳の2階</span>　<span class="nb">問屋町から徒歩2分</span></td></tr>
+      <tr><th>駐車場</th><td>8台です。<span class="nb">できるだけ徒歩・自転車で</span><span class="nb">お越しください</span><span class="pg-table__note">近くのコインパーキングも<span class="nb">ご利用いただけます</span></span></td></tr>
+      <tr><th>雨の場合</th><td>中止し、<span class="nb">12月26日（土）に</span><span class="nb">振り替えます</span></td></tr>
+    </table>
+    <span class="ev-note">※消防車は出動により、<span class="nb">来られない場合があります</span></span>
+    <p class="ev-map-btn"><a class="pg-cta__btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%96%E3%83%AB%E3%83%BC%E3%83%9E%E3%82%A6%E3%82%B9%EF%BC%88%E3%83%AA%E3%83%88%E3%83%AB%EF%BC%89%E8%BE%B0%E5%B7%B3" target="_blank" rel="noopener">Google マップでひらく ›</a></p>
+  </div>
 
-<div class="pg-footer">© BLUE MOUSE All Rights Reserved.</div>
+  <div class="pg-cta fade-in">
+    <h2 class="pg-cta__title"><span class="nb">どなたでも、</span><span class="nb">お気軽にお越しください。</span></h2>
+    <p class="pg-cta__sub">12.12（土）13:30–16:30<br><span class="nb">ブルーマウス（リトル）辰巳</span>　<span class="nb">駐車場</span></p>
+  </div>
+  <p class="ev-photo-note">写真はイメージです</p>
 
+</div>
+
+
+<footer class="footer">
+  <div class="footer__inner">
+    <div>
+      <a href="/" class="footer__logo"><img src="../logo.png" alt="BLUE MOUSE" /></a>
+      <p class="footer__tagline">主体性療育からIT療育へ。<br>こどもの10年間を見据えた支援。</p>
+      <a class="footer__insta" href="https://www.instagram.com/blue_mouse_okayama/" target="_blank" rel="noopener">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg>
+        Instagram
+      </a>
+    </div>
+    <div>
+      <p class="footer__col-title">Pages</p>
+      <ul class="footer__nav">
+        <li><a href="../child.html">児童発達支援事業</a></li>
+        <li><a href="../afterschool.html">放課後等デイサービス</a></li>
+        <li><a href="../recruit.html">採用情報</a></li>
+        <li><a href="../contact.html">お問い合わせ</a></li>
+        <li><a href="../privacy.html">プライバシーポリシー</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer__col-title">Access</p>
+      <div class="footer__fac">
+        <p class="footer__fac-name">BLUE MOUSE（LITTLE）辰巳</p>
+        <p class="footer__fac-info">岡山市北区辰巳26-102 2F<br>TEL <a href="tel:0862459880">086-245-9880</a></p>
+      </div>
+      <div class="footer__fac">
+        <p class="footer__fac-name">BLUE MOUSE（JUNIOR）徳吉</p>
+        <p class="footer__fac-info">岡山市中区徳吉町2丁目11-25<br>TEL <a href="tel:0862733880">086-273-3880</a></p>
+      </div>
+    </div>
+  </div>
+  <p class="footer__bottom">© BLUE MOUSE All Rights Reserved.</p>
+</footer>
+
+<script>
+(function () {
+  var burger = document.getElementById('burger');
+  var mobileNav = document.getElementById('mobile-nav');
+  burger.addEventListener('click', function () { burger.classList.toggle('is-open'); mobileNav.classList.toggle('is-open'); });
+  document.querySelectorAll('.mn-link').forEach(function (a) { a.addEventListener('click', function () { burger.classList.remove('is-open'); mobileNav.classList.remove('is-open'); }); });
+  document.querySelectorAll('.mn-accordion__toggle').forEach(function (btn) { btn.addEventListener('click', function () { btn.closest('.mn-accordion').classList.toggle('is-open'); }); });
+  document.documentElement.classList.add('js-ready');
+
+  // 締めの一行を1文字ずつに分解する（失敗しても元の文字列がそのまま残る）
+  (function () {
+    var main = document.querySelector('.pg-quote__main');
+    if (!main || !main.textContent) return;
+    var chars = Array.prototype.slice.call(main.textContent);
+    var frag = document.createDocumentFragment();
+    chars.forEach(function (ch, i) {
+      var sp = document.createElement('span');
+      sp.className = 'pg-quote__char';
+      sp.textContent = ch;
+      // 前置き「このこが、」が出たあとから、1文字ずつ間を置いて焦点を結ばせる
+      sp.style.animationDelay = (0.6 + i * 0.11).toFixed(3) + 's';
+      frag.appendChild(sp);
+    });
+    main.textContent = '';
+    main.appendChild(frag);
+  })();
+
+  var els = Array.prototype.slice.call(document.querySelectorAll('.fade-in'));
+  function reveal(el) { el.classList.add('is-visible'); }
+
+  // 発火線＝画面下端から22%上。要素が「読む位置」に入ってから動き出すので、
+  // スクロールしてきた人の視界の中でアニメーションが起きる。
+  // data-reveal="late" の要素は画面中央まで来てから発火させる（見落とさせたくない一行用）
+  var LINE = 0.78, LINE_LATE = 0.55;
+  function lineOf(el) { return el.getAttribute('data-reveal') === 'late' ? LINE_LATE : LINE; }
+
+  if (!('IntersectionObserver' in window)) {
+    els.forEach(reveal);
+  } else {
+    function onIntersect(entries, observer) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { reveal(e.target); observer.unobserve(e.target); }
+      });
+    }
+    var obs = new IntersectionObserver(onIntersect, { threshold: 0, rootMargin: '0px 0px -22% 0px' });
+    var obsLate = new IntersectionObserver(onIntersect, { threshold: 0, rootMargin: '0px 0px -45% 0px' });
+    els.forEach(function (el) {
+      (el.getAttribute('data-reveal') === 'late' ? obsLate : obs).observe(el);
+    });
+
+    // 保険：IOが発火しない状況（裏タブでの読み込み等）でも本文が消えたままにならないよう、
+    // スクロール/リサイズで同じ判定を回す。全部出たら自分でリスナーを外す
+    var ticking = false;
+    function sweep() {
+      var pending = 0;
+      for (var i = 0; i < els.length; i++) {
+        var el = els[i];
+        if (el.classList.contains('is-visible')) continue;
+        if (el.getBoundingClientRect().top < window.innerHeight * lineOf(el)) reveal(el);
+        else pending++;
+      }
+      if (!pending) {
+        window.removeEventListener('scroll', onScroll);
+        window.removeEventListener('resize', onScroll);
+      }
+    }
+    function onScroll() {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () { ticking = false; sweep(); });
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    sweep();
+  }
+})();
+</script>
+<style>
+  @keyframes ctaPulse {
+    0%   { transform: scale(.92); opacity: .55; }
+    100% { transform: scale(1.28); opacity: 0; }
+  }
+  .floating-cta {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 150;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    width: 92px;
+    height: 92px;
+    border-radius: 50%;
+    background: linear-gradient(155deg, var(--coral), #e8785a);
+    color: #fff;
+    font-family: "Zen Maru Gothic", "Zen Kaku Gothic New", sans-serif;
+    text-align: center;
+    text-decoration: none;
+    box-shadow: 0 10px 26px rgba(242,144,108,.45);
+    transition: transform .25s cubic-bezier(.34,1.56,.64,1), box-shadow .25s, opacity .5s ease;
+  }
+  .cta-dock {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 92px;
+    margin: 28px 0 4px;
+  }
+  .floating-cta.is-docked {
+    /* static にすると ::before のパルス輪の包含ブロックが祖先まで抜け、
+       ページ全体を覆う巨大な楕円として描画されてしまう。
+       relative なら配置は静的のまま、輪の基準はボタン自身に留まる */
+    position: relative;
+    bottom: auto;
+    right: auto;
+    margin: 0 auto;
+  }
+  .floating-cta::before {
+    content: '';
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    border: 2px solid var(--coral);
+    animation: ctaPulse 2.4s ease-out infinite;
+    pointer-events: none;
+  }
+  .floating-cta__icon {
+    width: 16px; height: 16px;
+    margin-top: 3px;
+  }
+  .floating-cta__main { font-size: 14px; font-weight: 700; letter-spacing: .03em; line-height: 1.15; }
+  .floating-cta__sub { font-size: 11px; font-weight: 600; letter-spacing: .01em; opacity: .95; line-height: 1.2; }
+  .floating-cta:hover { transform: translateY(-4px) scale(1.06); box-shadow: 0 14px 34px rgba(242,144,108,.55); }
+  @media (max-width: 780px) {
+    .floating-cta { bottom: 16px; right: 16px; width: 78px; height: 78px; }
+    .floating-cta__icon { width: 13px; height: 13px; }
+    .floating-cta__main { font-size: 12px; }
+    .floating-cta__sub { font-size: 9.5px; }
+    .cta-dock { min-height: 78px; }
+  }
+</style>
+<a href="../contact.html" class="floating-cta">
+  <span class="floating-cta__main">体験</span>
+  <span class="floating-cta__sub">お問い合わせ</span>
+  <svg class="floating-cta__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+</a>
+<script>
+(function () {
+  var btn = document.querySelector('.floating-cta');
+  var dock = document.getElementById('ctaDock');
+  if (!btn || !dock || !window.IntersectionObserver) return;
+
+  var anchor = document.createComment('floating-cta-anchor');
+  btn.parentNode.insertBefore(anchor, btn);
+
+  var docked = false;
+  var busy = false;
+  var pending = null;
+
+  function move(intoDock) {
+    if (busy) {
+      pending = intoDock;
+      return;
+    }
+    busy = true;
+
+    var startRect = btn.getBoundingClientRect();
+
+    if (intoDock) {
+      dock.appendChild(btn);
+      btn.classList.add('is-docked');
+    } else {
+      anchor.parentNode.insertBefore(btn, anchor);
+      btn.classList.remove('is-docked');
+    }
+
+    var endRect = btn.getBoundingClientRect();
+    var dx = startRect.left - endRect.left;
+    var dy = startRect.top - endRect.top;
+
+    btn.style.transition = 'none';
+    btn.style.transform = 'translate(' + dx + 'px, ' + dy + 'px)';
+    btn.offsetHeight; /* force reflow */
+
+    requestAnimationFrame(function () {
+      btn.style.transition = 'transform 1.3s cubic-bezier(.22,1,.36,1)';
+      btn.style.transform = '';
+      setTimeout(function () {
+        btn.style.transition = '';
+        busy = false;
+        if (pending !== null) {
+          var next = pending;
+          pending = null;
+          move(next);
+        }
+      }, 1320);
+    });
+  }
+
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting && !docked) {
+        docked = true;
+        move(true);
+      } else if (!entry.isIntersecting && docked) {
+        docked = false;
+        move(false);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  io.observe(dock);
+})();
+</script>
 <script>
 // 当日の開催のお知らせ：時間が過ぎたら「終わりました」に切り替える（日本時間で比べる）
 (function () {
