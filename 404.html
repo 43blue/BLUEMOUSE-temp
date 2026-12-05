@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ページが見つかりません｜BLUE MOUSE</title>
+<script>
+/* QRのURLが小文字（/q/2612c/ など）で開かれたとき、大文字の正しいページ（/Q/2612C/）へ移す */
+(function(){
+  var p=location.pathname.split("/").filter(Boolean);
+  if(p.length>=2 && p[0].toLowerCase()==="q" && (p[0]!=="Q" || p[1]!==p[1].toUpperCase())){
+    location.replace("/Q/"+p[1].toUpperCase()+"/"+location.search);
+  }
+})();
+</script>
+</head>
+<body style="font-family:sans-serif;text-align:center;padding:3em 1em;color:#333">
+<p>ページが見つかりませんでした。</p>
+<p><a href="https://bluemouse.blue/">BLUE MOUSE のトップへ</a></p>
+</body>
+</html>
