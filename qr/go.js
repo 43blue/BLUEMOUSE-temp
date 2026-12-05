@@ -17,8 +17,12 @@
   history.replaceState(null, "", location.pathname + "?" + q.toString());
   var s = document.createElement("script"); s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=" + cfg.GA4_ID; document.head.appendChild(s);
   window.dataLayer = window.dataLayer || []; function gtag(){ dataLayer.push(arguments); }
-  gtag("js", new Date()); gtag("config", cfg.GA4_ID);
+  gtag("js", new Date());
+  gtag("config", cfg.GA4_ID, {send_page_view: false});
   var done = false; function once(){ if (!done) { done = true; go(); } }
-  gtag("event", "qr_scan", {qr_code: code, event_date: row.event_date, event_callback: once});
-  setTimeout(once, 900);   // GA4が止められていても、0.9秒で地図へ移る
+  // page_view を1つだけ送る：UTM（どの刷り物・どの回）と印（qr_code）が入る。送り終えたら地図へ。
+  // 「QRで読まれた数」をGA4のキーイベントにしたいときは、GA4の管理画面で
+  // 「ページの場所に /Q/ を含む page_view」からイベントを作る（コードは変えなくてよい）
+  gtag("event", "page_view", {qr_code: code, event_date: row.event_date, event_callback: once});
+  setTimeout(once, 1200);  // GA4が止められていても、1.2秒で地図へ移る
 })();
