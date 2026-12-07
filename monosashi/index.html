@@ -260,24 +260,57 @@
        土台の絵（*_mv）は、その部分を抜いて後ろを描き足したもの。止まっているときは元の絵とまったく同じに見える。
        ポイはすくって持ち上げる／ヨーヨーは水風船のように上下にはずむ／花は花びらから順に描かれて、しばらくすると消えて描き直す／
        スライムは両手でにぎると上へふくらむ（そのとき「ぎゅっ」の線が出る）／火は小刻みにゆれて、水がかかると小さくなる。
-       消防車とキッチンカーは前から走ってくる。「動きを減らす」設定の端末では、どれも動かさない */
+       12-08 未明 43さん「もう少し動きをたす。少しだけギャグ要素入れれる？」→「6つ全部作る」で足したもの（どれもチラシの絵にある物だけを動かす）：
+       ・スーパーボールのプールのイルカが、ときどき跳び上がって潜り、ボールが跳ねる。イルカのいた所はボールを描き足し、
+         手前のボールとプールのふち（mv_*_dfront）を上に重ねて、イルカがその後ろへ潜れるようにしている
+       ・ヨーヨーが、ときどき「びよ〜ん」と水まで下りてつぶれ、水しぶき（チラシの2つのしずくの写し）が跳ねて水に落ちる
+       ・花を描き終わると、筆の絵の具が飛んで女の子の鼻のあたりに赤い点が付く（花が消えるときに一緒に消える）
+       ・スライムは、2回にぎったあと大きく「むにゅ〜」と伸びて、ぷるんと戻る（縮む向きには動かさない。後ろの穴が見えるため）
+       ・的の火が、水をよけて右へ2回「ひょい」と逃げ、3回目に当たって小さくなり、煙が出る
+       ・上の三角の旗が、風でぱたぱた揺れる（顔・帽子・テントに重なる旗は動かさない）
+       消防車とキッチンカーは前から走ってくる。「動きを減らす」設定の端末では、どれも動かさない（足した物は見せない） */
     .mv { position:relative; line-height:0; }
     .mv > img { width:100%; }
     .mv__p { position:absolute; max-width:none; pointer-events:none; }
     .mv__p img { width:100%; max-width:none; }
+    .mv-db1, .mv-db2, .mv-db3, .mv-drop1, .mv-drop2, .mv-dot, .mv-smoke { opacity:0; }
     @media (prefers-reduced-motion:no-preference) {
       .mv-poi { animation:mv-poi 2.4s ease-in-out infinite; }
-      .mv-yoyo { animation:mv-yoyo 1.8s ease-in-out -.6s infinite; }
-      .mv-f1, .mv-f2, .mv-f3, .mv-f4, .mv-f5, .mv-f6, .mv-f7 { animation:6.4s linear infinite; }
+      .mv-yoyo { transform-origin:50% 100%; animation:mv-yoyo 4.2s ease-in-out infinite; }
+      .mv-drop1, .mv-drop2 { animation:4.2s linear infinite; }
+      .mv-drop1 { animation-name:mv-drop1; } .mv-drop2 { animation-name:mv-drop2; }
+      .mv-dolphin { animation:mv-dolphin 7.2s ease-in-out .8s infinite; }
+      .mv-db1, .mv-db2, .mv-db3 { animation:7.2s ease-out .8s infinite; }
+      .mv-db1 { animation-name:mv-db1; } .mv-db2 { animation-name:mv-db2; } .mv-db3 { animation-name:mv-db3; }
+      .mv-f1, .mv-f2, .mv-f3, .mv-f4, .mv-f5, .mv-f6, .mv-f7, .mv-dot { animation:6.4s linear infinite; }
       .mv-f1 { animation-name:mv-f1; } .mv-f2 { animation-name:mv-f2; } .mv-f3 { animation-name:mv-f3; } .mv-f4 { animation-name:mv-f4; }
-      .mv-f5 { animation-name:mv-f5; } .mv-f6 { animation-name:mv-f6; } .mv-f7 { animation-name:mv-f7; }
-      .mv-slime { animation:mv-slime 1.6s ease-in-out -.3s infinite; }
-      .mv-lines { animation:mv-lines 1.6s linear -.3s infinite; }
-      .mv-flamebox { animation:mv-flamebox 3.2s ease-in-out infinite; }
+      .mv-f5 { animation-name:mv-f5; } .mv-f6 { animation-name:mv-f6; } .mv-f7 { animation-name:mv-f7; } .mv-dot { animation-name:mv-dot; }
+      .mv-slime { animation:mv-slime 2.8s ease-in-out infinite; }
+      .mv-lines { animation:mv-lines 2.8s linear infinite; }
+      .mv-flamebox { animation:mv-flamebox 4.8s ease-in-out infinite; }
+      .mv-smoke { animation:mv-smoke 4.8s ease-out infinite; }
       .mv-flame { animation:mv-flame .6s steps(1,end) infinite; }
+      .mv-flag { animation:mv-flag 2s ease-in-out infinite; }
     }
     @keyframes mv-poi { 0%,100% { transform:rotate(0); } 30% { transform:rotate(-12deg); } 58% { transform:rotate(16deg); } 78% { transform:rotate(5deg); } }
-    @keyframes mv-yoyo { 0%,100% { transform:translateY(0); } 42% { transform:translateY(20%); } 58% { transform:translateY(13%); } 72% { transform:translateY(18%); } }
+    /* ヨーヨー：小さく2回はずんだあと、「びよ〜ん」と水まで下りてつぶれ、勢いよく戻る（上へは元の位置より上がらない） */
+    @keyframes mv-yoyo { 0%,32%,100% { transform:none; } 9% { transform:translateY(20%); } 16% { transform:translateY(12%); } 23% { transform:translateY(18%); }
+      44% { transform:none; animation-timing-function:cubic-bezier(.5,0,.9,.6); } 53% { transform:translateY(40%); animation-timing-function:ease-out; }
+      56% { transform:translateY(40%) scale(1.07,.88); } 59% { transform:translateY(38%); animation-timing-function:cubic-bezier(.2,.8,.3,1); }
+      65% { transform:none; } 70% { transform:translateY(9%); } 75% { transform:none; } }
+    /* 水しぶき：ヨーヨーが水に当たると、その両わきから左右へ弧を描いて飛び、水に落ちて見えなくなる（空中では消さない）。ヨーヨーより奥に置く */
+    @keyframes mv-drop1 { 0%,53.4% { opacity:0; transform:translate(50%,383%) scale(.6); } 53.5% { opacity:1; transform:translate(50%,383%) scale(.6); animation-timing-function:ease-out; }
+      59% { transform:translate(-26%,250%) scale(.9); animation-timing-function:ease-in; } 65% { opacity:1; transform:translate(-47%,393%) scale(.8); } 65.1%,100% { opacity:0; transform:translate(-47%,393%) scale(.8); } }
+    @keyframes mv-drop2 { 0%,53.4% { opacity:0; transform:translate(266%,279%) scaleX(-1) scale(.6); } 53.5% { opacity:1; transform:translate(266%,279%) scaleX(-1) scale(.6); animation-timing-function:ease-out; }
+      59.5% { transform:translate(347%,136%) scaleX(-1) scale(.9); animation-timing-function:ease-in; } 65.5% { opacity:1; transform:translate(395%,279%) scaleX(-1) scale(.8); } 65.6%,100% { opacity:0; transform:translate(395%,279%) scaleX(-1) scale(.8); } }
+    /* イルカ：少し沈んでから跳び上がり（頭が上）、頭から潜って、しばらくしてゆっくり顔を出す */
+    @keyframes mv-dolphin { 0%,52%,96%,100% { transform:none; } 56% { transform:translateY(16%); animation-timing-function:cubic-bezier(.2,.7,.4,1); }
+      62% { transform:translateY(-78%) rotate(14deg); } 66% { transform:translateY(-96%) rotate(2deg); animation-timing-function:cubic-bezier(.5,0,.8,.4); }
+      71% { transform:translateY(-35%) rotate(-16deg); animation-timing-function:ease-in; } 75%,84% { transform:translateY(100%) rotate(-4deg); } }
+    /* イルカが潜ったところで、ボールが3つ跳ねる */
+    @keyframes mv-db1 { 0%,72.9% { opacity:0; transform:translateY(30%); } 73% { opacity:1; transform:translateY(30%); } 77% { transform:translate(35%,-110%); animation-timing-function:ease-in; } 81.5% { opacity:1; transform:translate(60%,75%); } 81.6%,100% { opacity:0; transform:translate(60%,75%); } }
+    @keyframes mv-db2 { 0%,73.4% { opacity:0; transform:translateY(30%); } 73.5% { opacity:1; transform:translateY(30%); } 77.5% { transform:translate(-45%,-95%); animation-timing-function:ease-in; } 82% { opacity:1; transform:translate(-80%,75%); } 82.1%,100% { opacity:0; transform:translate(-80%,75%); } }
+    @keyframes mv-db3 { 0%,73.9% { opacity:0; transform:translateY(30%); } 74% { opacity:1; transform:translateY(30%); } 78% { transform:translate(50%,-80%); animation-timing-function:ease-in; } 82.5% { opacity:1; transform:translate(90%,75%); } 82.6%,100% { opacity:0; transform:translate(90%,75%); } }
     @keyframes mv-f1 { 0%,7.9% { opacity:0; } 8%,93.9% { opacity:1; } 94%,100% { opacity:0; } }
     @keyframes mv-f2 { 0%,15.9% { opacity:0; } 16%,93.9% { opacity:1; } 94%,100% { opacity:0; } }
     @keyframes mv-f3 { 0%,23.9% { opacity:0; } 24%,93.9% { opacity:1; } 94%,100% { opacity:0; } }
@@ -285,10 +318,23 @@
     @keyframes mv-f5 { 0%,39.9% { opacity:0; } 40%,93.9% { opacity:1; } 94%,100% { opacity:0; } }
     @keyframes mv-f6 { 0%,49.9% { opacity:0; } 50%,93.9% { opacity:1; } 94%,100% { opacity:0; } }
     @keyframes mv-f7 { 0%,59.9% { opacity:0; } 60%,93.9% { opacity:1; } 94%,100% { opacity:0; } }
-    @keyframes mv-slime { 0%,100% { transform:scaleY(1); } 40% { transform:scaleY(1.14); } 55% { transform:scaleY(1.09); } 70% { transform:scaleY(1.13); } }
-    @keyframes mv-lines { 0%,24.9% { opacity:0; } 25%,79.9% { opacity:1; } 80%,100% { opacity:0; } }
-    @keyframes mv-flamebox { 0%,100% { transform:scale(1); } 50% { transform:scale(.8); } }
+    /* 絵の具の点：花を描き終わると、筆先から弧を描いて飛び、鼻のあたりに「ぺたっ」と付く。花が消えるときに一緒に消える */
+    @keyframes mv-dot { 0%,61.9% { opacity:0; transform:translate(790%,-230%) scale(.5); } 62% { opacity:1; transform:translate(790%,-230%) scale(.5); }
+      64.5% { transform:translate(410%,-310%) scale(.8); animation-timing-function:ease-in; } 66.5% { transform:none; } 67.5% { transform:scale(1.3,.75); }
+      69%,93.9% { opacity:1; transform:none; } 94%,100% { opacity:0; transform:none; } }
+    /* スライム：2回にぎったあと、大きく「むにゅ〜」と伸びて、ぷるんと戻る */
+    @keyframes mv-slime { 0%,20%,82%,100% { transform:none; } 10%,30% { transform:scale(1.03,1.12); }
+      40% { transform:none; animation-timing-function:cubic-bezier(.3,.9,.4,1); } 54% { transform:scale(1.1,1.36); animation-timing-function:ease-in; }
+      62% { transform:none; } 67% { transform:scale(1.06,1.1); } 72% { transform:scale(1.01,1.02); } 77% { transform:scale(1.03,1.05); } }
+    @keyframes mv-lines { 0%,5% { opacity:0; } 6%,18% { opacity:1; } 19%,25% { opacity:0; } 26%,38% { opacity:1; } 39%,43% { opacity:0; } 44%,60% { opacity:1; } 61%,100% { opacity:0; } }
+    /* 的の火：水をよけて右へ2回「ひょい」と逃げ、3回目に当たって小さくなり、煙が出てから元に戻る */
+    @keyframes mv-flamebox { 0%,14%,26%,100% { transform:none; } 8% { transform:translateX(9%) rotate(10deg); } 20% { transform:translateX(9%) rotate(11deg); }
+      32% { transform:rotate(-4deg); animation-timing-function:ease-in; } 36% { transform:scale(.3); } 58% { transform:scale(.3); animation-timing-function:cubic-bezier(.3,1.4,.5,1); } 70% { transform:none; } }
+    @keyframes mv-smoke { 0%,35.9% { opacity:0; transform:translateY(55%) scale(.4); } 36% { opacity:1; transform:translateY(55%) scale(.4); }
+      52% { opacity:.9; transform:translateY(-30%) scale(1); } 62%,100% { opacity:0; transform:translateY(-70%) scale(1.15); } }
     @keyframes mv-flame { 0% { transform:none; } 25% { transform:scale(1.05,.9) skewX(-5deg); } 50% { transform:scale(.95,1.07) skewX(4deg); } 75% { transform:scale(1.03,.94) skewX(-2deg); } }
+    /* 旗：ひもに付いた上の辺はそのままで、下の先が風で左右に揺れる */
+    @keyframes mv-flag { 0%,100% { transform:none; } 30% { transform:skewX(14deg) scaleY(.92); } 55% { transform:skewX(-3deg); } 80% { transform:skewX(-11deg) scaleY(.95); } }
 
     /* 枠（チラシの白い手描きの線）。見出しは線をまたいで置き、見出しの後ろだけ地の色で線を切る */
     .frame__h { line-height:0; }
@@ -779,7 +825,30 @@
     <h2 class="sr-only" id="play-h">あそび</h2>
     <div class="play__band mv">
         <img src="./img/band_mv.webp" width="1800" height="305" alt="" loading="lazy" />
+          <img class="mv__p mv-flag" src="./img/mv_band_flag1.webp" width="57" height="44" style="left:1.611%;top:3.607%;width:3.167%;transform-origin:46.181% 2.273%;animation-duration:1.7s;animation-delay:-0s" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-flag" src="./img/mv_band_flag3.webp" width="56" height="43" style="left:5.333%;top:6.885%;width:3.111%;transform-origin:45.342% 2.326%;animation-duration:2.1s;animation-delay:-0.53s" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-flag" src="./img/mv_band_flag12.webp" width="57" height="43" style="left:16.222%;top:13.77%;width:3.167%;transform-origin:47.89% 2.326%;animation-duration:1.9s;animation-delay:-1.06s" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-flag" src="./img/mv_band_flag15.webp" width="57" height="42" style="left:19.889%;top:15.41%;width:3.167%;transform-origin:47.917% 2.381%;animation-duration:2.3s;animation-delay:-1.59s" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-flag" src="./img/mv_band_flag16.webp" width="55" height="43" style="left:23.667%;top:16.393%;width:3.056%;transform-origin:45.937% 2.326%;animation-duration:1.7s;animation-delay:-0.42s" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-flag" src="./img/mv_band_flag14.webp" width="58" height="43" style="left:41.778%;top:15.082%;width:3.222%;transform-origin:50.823% 2.326%;animation-duration:2.1s;animation-delay:-0.55s" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-flag" src="./img/mv_band_flag13.webp" width="56" height="43" style="left:45.5%;top:13.77%;width:3.111%;transform-origin:50.927% 2.326%;animation-duration:1.9s;animation-delay:-1.28s" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-flag" src="./img/mv_band_flag10.webp" width="58" height="44" style="left:49.111%;top:11.803%;width:3.222%;transform-origin:50.727% 2.273%;animation-duration:2.3s;animation-delay:-1.41s" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-flag" src="./img/mv_band_flag4.webp" width="55" height="44" style="left:69.667%;top:6.885%;width:3.056%;transform-origin:44.867% 2.273%;animation-duration:1.7s;animation-delay:-0.84s" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-flag" src="./img/mv_band_flag6.webp" width="57" height="43" style="left:73.222%;top:9.18%;width:3.167%;transform-origin:47.329% 2.326%;animation-duration:2.1s;animation-delay:-0.57s" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-flag" src="./img/mv_band_flag8.webp" width="55" height="42" style="left:76.944%;top:10.82%;width:3.056%;transform-origin:47.488% 2.381%;animation-duration:1.9s;animation-delay:-1.5s" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-flag" src="./img/mv_band_flag11.webp" width="55" height="42" style="left:80.556%;top:11.475%;width:3.056%;transform-origin:49.866% 2.381%;animation-duration:2.3s;animation-delay:-1.23s" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-flag" src="./img/mv_band_flag9.webp" width="55" height="42" style="left:84.167%;top:10.82%;width:3.056%;transform-origin:52.3% 2.381%;animation-duration:1.7s;animation-delay:-1.26s" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-flag" src="./img/mv_band_flag7.webp" width="57" height="43" style="left:87.833%;top:9.18%;width:3.167%;transform-origin:50.791% 2.326%;animation-duration:2.1s;animation-delay:-0.59s" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-flag" src="./img/mv_band_flag5.webp" width="55" height="44" style="left:91.5%;top:6.885%;width:3.056%;transform-origin:53.198% 2.273%;animation-duration:1.9s;animation-delay:-1.72s" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-flag" src="./img/mv_band_flag2.webp" width="56" height="45" style="left:95.111%;top:3.607%;width:3.111%;transform-origin:54.399% 2.222%;animation-duration:2.3s;animation-delay:-1.05s" alt="" aria-hidden="true" loading="lazy" />
           <img class="mv__p mv-poi" src="./img/mv_band_poi.webp" width="78" height="72" style="left:4.222%;top:49.508%;width:4.333%;transform-origin:97.436% 45.833%" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-db1" src="./img/mv_band_dball1.webp" width="21" height="20" style="left:10.5%;top:77.049%;width:1.167%" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-db2" src="./img/mv_band_dball2.webp" width="20" height="21" style="left:6.389%;top:77.705%;width:1.111%" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-db3" src="./img/mv_band_dball3.webp" width="20" height="20" style="left:12.278%;top:78.033%;width:1.111%" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-dolphin" src="./img/mv_band_dolphin.webp" width="86" height="45" style="left:7.333%;top:76.393%;width:4.778%;transform-origin:46.333% 57.034%" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-dfront" src="./img/mv_band_dfront.webp" width="106" height="45" style="left:6.778%;top:82.951%;width:5.889%" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-drop1" src="./img/mv_band_drop1.webp" width="29" height="21" style="left:26.167%;top:44.262%;width:1.611%" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-drop2" src="./img/mv_band_drop2.webp" width="31" height="21" style="left:25.667%;top:51.475%;width:1.722%" alt="" aria-hidden="true" loading="lazy" />
           <img class="mv__p mv-yoyo" src="./img/mv_band_yoyo.webp" width="71" height="78" style="left:27.444%;top:46.557%;width:3.944%" alt="" aria-hidden="true" loading="lazy" />
           <img class="mv__p mv-f1" src="./img/mv_band_petal1.webp" width="56" height="48" style="left:60.111%;top:33.443%;width:3.111%" alt="" aria-hidden="true" loading="lazy" />
           <img class="mv__p mv-f2" src="./img/mv_band_petal2.webp" width="52" height="53" style="left:61.889%;top:42.295%;width:2.889%" alt="" aria-hidden="true" loading="lazy" />
@@ -788,6 +857,7 @@
           <img class="mv__p mv-f5" src="./img/mv_band_petal5.webp" width="50" height="53" style="left:58.056%;top:39.672%;width:2.778%" alt="" aria-hidden="true" loading="lazy" />
           <img class="mv__p mv-f6" src="./img/mv_band_center.webp" width="34" height="33" style="left:60.278%;top:47.541%;width:1.889%" alt="" aria-hidden="true" loading="lazy" />
           <img class="mv__p mv-f7" src="./img/mv_band_leaf.webp" width="114" height="73" style="left:58%;top:64.918%;width:6.333%" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-dot" src="./img/mv_band_dot.webp" width="10" height="10" style="left:55.222%;top:60.984%;width:0.556%" alt="" aria-hidden="true" loading="lazy" />
           <img class="mv__p mv-slime" src="./img/mv_band_slime.webp" width="82" height="77" style="left:88.611%;top:62.295%;width:4.556%;transform-origin:45.122% 96.104%" alt="" aria-hidden="true" loading="lazy" />
           <img class="mv__p mv-hands" src="./img/mv_band_hands.webp" width="99" height="55" style="left:88.5%;top:66.885%;width:5.5%" alt="" aria-hidden="true" loading="lazy" />
           <img class="mv__p mv-lines" src="./img/mv_band_lines.webp" width="29" height="41" style="left:87.5%;top:63.607%;width:1.611%" alt="" aria-hidden="true" loading="lazy" />
@@ -795,7 +865,20 @@
     <div class="play__row">
       <div class="play__half play__half--l mv">
         <img src="./img/band_mv_l.webp" width="600" height="229" alt="" loading="lazy" />
+          <img class="mv__p mv-flag" src="./img/mv_bandl_flag1.webp" width="41" height="32" style="left:3.833%;top:3.93%;width:6.833%;transform-origin:44.887% 3.125%;animation-duration:1.7s;animation-delay:-0s" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-flag" src="./img/mv_bandl_flag2.webp" width="42" height="33" style="left:12%;top:6.55%;width:7%;transform-origin:45.108% 3.03%;animation-duration:2.1s;animation-delay:-0.53s" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-flag" src="./img/mv_bandl_flag3.webp" width="42" height="33" style="left:36.667%;top:13.537%;width:7%;transform-origin:46.865% 3.03%;animation-duration:1.9s;animation-delay:-1.06s" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-flag" src="./img/mv_bandl_flag4.webp" width="42" height="32" style="left:44.833%;top:15.284%;width:7%;transform-origin:47.787% 3.125%;animation-duration:2.3s;animation-delay:-1.59s" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-flag" src="./img/mv_bandl_flag6.webp" width="43" height="33" style="left:53%;top:16.157%;width:7.167%;transform-origin:47.491% 3.03%;animation-duration:1.7s;animation-delay:-0.42s" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-flag" src="./img/mv_bandl_flag5.webp" width="35" height="32" style="left:94.167%;top:15.284%;width:5.833%;transform-origin:60.337% 3.125%;animation-duration:2.1s;animation-delay:-0.55s" alt="" aria-hidden="true" loading="lazy" />
           <img class="mv__p mv-poi" src="./img/mv_bandl_poi.webp" width="59" height="55" style="left:9.5%;top:49.345%;width:9.833%;transform-origin:96.821% 45.729%" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-db1" src="./img/mv_bandl_dball1.webp" width="16" height="16" style="left:23.667%;top:76.856%;width:2.667%" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-db2" src="./img/mv_bandl_dball2.webp" width="16" height="16" style="left:14.333%;top:77.729%;width:2.667%" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-db3" src="./img/mv_bandl_dball3.webp" width="17" height="16" style="left:27.5%;top:77.729%;width:2.833%" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-dolphin" src="./img/mv_bandl_dolphin.webp" width="66" height="36" style="left:16.333%;top:75.983%;width:11%;transform-origin:47.097% 57.363%" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-dfront" src="./img/mv_bandl_dfront.webp" width="82" height="33" style="left:15%;top:83.406%;width:13.667%" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-drop1" src="./img/mv_bandl_drop1.webp" width="22" height="16" style="left:59%;top:44.105%;width:3.667%" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-drop2" src="./img/mv_bandl_drop2.webp" width="24" height="16" style="left:57.667%;top:51.528%;width:4%" alt="" aria-hidden="true" loading="lazy" />
           <img class="mv__p mv-yoyo" src="./img/mv_bandl_yoyo.webp" width="55" height="61" style="left:61.667%;top:46.288%;width:9.167%" alt="" aria-hidden="true" loading="lazy" />
       </div>
       <div class="play__items">
@@ -814,6 +897,16 @@
     <div class="play__row">
       <div class="play__half mv">
         <img src="./img/band_mv_r.webp" width="750" height="229" alt="" loading="lazy" />
+          <img class="mv__p mv-flag" src="./img/mv_bandr_flag10.webp" width="42" height="32" style="left:1.867%;top:13.974%;width:5.6%;transform-origin:51.473% 3.125%;animation-duration:1.7s;animation-delay:-0s" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-flag" src="./img/mv_bandr_flag9.webp" width="42" height="33" style="left:8.533%;top:11.79%;width:5.6%;transform-origin:50.628% 3.03%;animation-duration:2.1s;animation-delay:-0.53s" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-flag" src="./img/mv_bandr_flag2.webp" width="42" height="33" style="left:45.333%;top:6.987%;width:5.6%;transform-origin:45.398% 3.03%;animation-duration:1.9s;animation-delay:-1.06s" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-flag" src="./img/mv_bandr_flag4.webp" width="43" height="32" style="left:51.733%;top:9.17%;width:5.733%;transform-origin:47.996% 3.125%;animation-duration:2.3s;animation-delay:-1.59s" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-flag" src="./img/mv_bandr_flag6.webp" width="42" height="31" style="left:58.533%;top:10.917%;width:5.6%;transform-origin:46.307% 3.226%;animation-duration:1.7s;animation-delay:-0.42s" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-flag" src="./img/mv_bandr_flag7.webp" width="41" height="32" style="left:65.067%;top:11.354%;width:5.467%;transform-origin:48.999% 3.125%;animation-duration:2.1s;animation-delay:-0.55s" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-flag" src="./img/mv_bandr_flag8.webp" width="42" height="31" style="left:71.467%;top:10.917%;width:5.6%;transform-origin:51.484% 3.226%;animation-duration:1.9s;animation-delay:-1.28s" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-flag" src="./img/mv_bandr_flag5.webp" width="43" height="32" style="left:78.133%;top:9.17%;width:5.733%;transform-origin:49.711% 3.125%;animation-duration:2.3s;animation-delay:-1.41s" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-flag" src="./img/mv_bandr_flag3.webp" width="41" height="33" style="left:84.8%;top:6.987%;width:5.467%;transform-origin:51.526% 3.03%;animation-duration:1.7s;animation-delay:-0.84s" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-flag" src="./img/mv_bandr_flag1.webp" width="41" height="33" style="left:91.333%;top:3.93%;width:5.467%;transform-origin:53.008% 3.03%;animation-duration:2.1s;animation-delay:-0.57s" alt="" aria-hidden="true" loading="lazy" />
           <img class="mv__p mv-f1" src="./img/mv_bandr_petal1.webp" width="44" height="40" style="left:28.133%;top:32.751%;width:5.867%" alt="" aria-hidden="true" loading="lazy" />
           <img class="mv__p mv-f2" src="./img/mv_bandr_petal2.webp" width="43" height="41" style="left:31.067%;top:41.921%;width:5.733%" alt="" aria-hidden="true" loading="lazy" />
           <img class="mv__p mv-f3" src="./img/mv_bandr_petal3.webp" width="39" height="37" style="left:29.733%;top:54.585%;width:5.2%" alt="" aria-hidden="true" loading="lazy" />
@@ -821,6 +914,7 @@
           <img class="mv__p mv-f5" src="./img/mv_bandr_petal5.webp" width="39" height="42" style="left:24.4%;top:39.301%;width:5.2%" alt="" aria-hidden="true" loading="lazy" />
           <img class="mv__p mv-f6" src="./img/mv_bandr_center.webp" width="27" height="26" style="left:28.4%;top:47.162%;width:3.6%" alt="" aria-hidden="true" loading="lazy" />
           <img class="mv__p mv-f7" src="./img/mv_bandr_leaf.webp" width="88" height="55" style="left:24.267%;top:65.066%;width:11.733%" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-dot" src="./img/mv_bandr_dot.webp" width="8" height="8" style="left:19.333%;top:60.699%;width:1.067%" alt="" aria-hidden="true" loading="lazy" />
           <img class="mv__p mv-slime" src="./img/mv_bandr_slime.webp" width="63" height="59" style="left:79.467%;top:62.009%;width:8.4%;transform-origin:45.527% 95.282%" alt="" aria-hidden="true" loading="lazy" />
           <img class="mv__p mv-hands" src="./img/mv_bandr_hands.webp" width="76" height="42" style="left:79.2%;top:66.812%;width:10.133%" alt="" aria-hidden="true" loading="lazy" />
           <img class="mv__p mv-lines" src="./img/mv_bandr_lines.webp" width="24" height="32" style="left:77.333%;top:63.319%;width:3.2%" alt="" aria-hidden="true" loading="lazy" />
@@ -859,6 +953,7 @@
         <img src="./img/kid_ext_mv.webp" width="498" height="310" alt="水消火器で、火の絵の的に水をかけるこども" loading="lazy" />
           <span class="mv__p mv-flamebox" style="left:73.695%;top:17.742%;width:18.072%;transform-origin:50% 100%" aria-hidden="true"><img class="mv-flame" src="./img/mv_kid_flame.webp" width="90" height="150" alt="" loading="lazy" style="transform-origin:50% 100%" /></span>
           <img class="mv__p mv-splash" src="./img/mv_kid_splash.webp" width="70" height="122" style="left:65.863%;top:27.742%;width:14.056%" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-smoke" src="./img/mv_kid_smoke.webp" width="60" height="46" style="left:77.108%;top:33.871%;width:12.048%" alt="" aria-hidden="true" loading="lazy" />
       </div>
       <h3 class="fire__h1"><img src="./img/h_shouka.webp" width="482" height="67" alt="水消火器で消火体験" /></h3>
       <p class="fire__t1">14:45–15:45</p>
