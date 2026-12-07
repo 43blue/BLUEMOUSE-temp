@@ -672,13 +672,12 @@
 <section class="hero" aria-labelledby="ev-title">
   <h1 class="hero__title" id="ev-title"><img src="./img/t_title.webp" width="125" height="1245" alt="ものさしマルシェ" /></h1>
   <div class="hero__main">
-    <!-- ブルの放水：チラシの水の絵をブルから切り分け、水しぶき全体が動く絵（12コマ、ホースの口を根元に揺れて、しずくが飛ぶ）にした。
-         bull_body は水を抜いたブル。「動きを減らす」設定の端末では、元の水の絵（water_still）をそのまま出す -->
+    <!-- ブルの放水：チラシの水の絵をブルから切り分けて重ねている（bull_body は水を抜いたブル）。
+         いまは止めた絵（water_still）。12-07 の揺れる版は「火が燃えてるみたい」で取りやめ、作り直し中 -->
     <div class="hero__bull">
       <img src="./img/bull_body_760.webp" srcset="./img/bull_body_760.webp 760w, ./img/bull_body_1400.webp 1400w" sizes="(min-width:781px) min(830px, 71vw), 92vw" width="760" height="724" alt="消防士の服を着て、ホースで水をかけるブルーマウス" />
       <picture class="hero__water">
-        <source media="(prefers-reduced-motion: reduce)" srcset="./img/water_still_760.webp 342w, ./img/water_still_1400.webp 630w" sizes="(min-width:781px) min(374px, 32vw), 42vw" />
-        <img src="./img/water_760.webp" srcset="./img/water_760.webp 342w, ./img/water_1400.webp 630w" sizes="(min-width:781px) min(374px, 32vw), 42vw" width="342" height="418" alt="" />
+        <img src="./img/water_still_760.webp" srcset="./img/water_still_760.webp 342w, ./img/water_still_1400.webp 630w" sizes="(min-width:781px) min(374px, 32vw), 42vw" width="342" height="418" alt="" />
       </picture>
     </div>
     <p class="hero__kicker"><span class="nb">ブルーマウス（リトル）辰巳</span>　<span class="nb">1周年記念</span></p>
