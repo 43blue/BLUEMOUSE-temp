@@ -192,8 +192,9 @@
     .hero__bull { width:calc(100% + var(--gutter)); max-width:none; position:relative; }
     .hero__bull img { width:100%; }
     /* ブルの放水：水はブルの絵から切り分けて、動く絵にしてブルの上に重ねる。
-       位置と大きさはブルの絵（760×724）に対する割合：左 0、上 38、幅 342、高さ 684（落ちるしずくのぶん下まで） */
-    .hero__water { display:block; position:absolute; left:0; top:5.2486%; width:45%; pointer-events:none; }
+       位置と大きさはブルの絵（760×724）に対する割合：左 -114、上 38、幅 456、高さ 684
+       （左へ 114 広げたのは、ちぎれたしずくが絵の左の外まで飛ぶため。下は落ちるしずくのぶん） */
+    .hero__water { display:block; position:absolute; left:-15%; top:5.2486%; width:60%; pointer-events:none; }
     .hero__kicker { font-size:13px; font-weight:500; letter-spacing:.08em; line-height:1.6; margin-top:10px; }
     .hero__hook { margin-top:4px; }
     .hero__hook img { width:100%; }
@@ -672,20 +673,22 @@
 <section class="hero" aria-labelledby="ev-title">
   <h1 class="hero__title" id="ev-title"><img src="./img/t_title.webp" width="125" height="1245" alt="ものさしマルシェ" /></h1>
   <div class="hero__main">
-    <!-- ブルの放水：チラシの水の絵をブルから切り分けて、動く絵（30コマ・1.8秒で一周）を重ねている（bull_body は水を抜いたブル）。
+    <!-- ブルの放水：チラシの水の絵をブルから切り分けて、動く絵（32コマ・2.4秒で一周）を重ねている（bull_body は水を抜いたブル）。
          水らしく見せる決まり（12-07 の横に揺れる版は「火が燃えてるみたい」で取りやめ）：
          水の柱は形を保ち、中を水のかたまりと光の筋が根元から先へ流れる。
-         頭（しぶきの先）は毎コマ形が変わる：チラシの舌の形のまま、それぞれが伸びる・重さで垂れる・はね返るをくり返し、
-         上の縁を水のふくらみが先へ流れ、先に水がたまって丸くふくらみ、くびれてちぎれ、しずくになる（1回ごとに形を変える）。
-         しずくは重さで弧を描いて下へ落ちる（空中で消さない）。
-         パソコンの幅（781px 以上）では頭の下に見出しと日付の文字があるので、しずくが文字まで落ちる前に見えなくなる版（water_pc）にする。
-         「動きを減らす」設定の端末では、チラシの水の絵のまま止める（water_still） -->
+         頭（しぶきの先）は 1 周のあいだに形が大きく 4 回変わる（12-07「形が大幅に変わるパターンをあと3つ」）：
+           A チラシの形 → B 扇のように広がって薄く長く伸びる → C 重さで少し垂れた長いひもになり、玉のようにくびれる
+           → ひもの先がしずくに分かれて外へ飛び、重さで落ちる → D 短いかたまりが残り、新しく届いた水でまた A に伸びる。
+         しずくは絵の左の外（題字とのすき間）まで飛んでよい（12-07 決定）。そのため絵は左へ 114（ブルの絵の幅 760 に対して）広げてある。
+         スマホでは題字に届かないよう、水の左の端は -35 まで（題字とのすき間は狭い幅で 37）。
+         パソコンの幅（781px 以上）では頭の下に見出しと日付の文字があるので、しずくが文字まで落ちる前に見えなくなる版（splash_pc）にする。
+         「動きを減らす」設定の端末では、チラシの水の絵のまま止める（splash_still） -->
     <div class="hero__bull">
       <img src="./img/bull_body_760.webp" srcset="./img/bull_body_760.webp 760w, ./img/bull_body_1400.webp 1400w" sizes="(min-width:781px) min(830px, 71vw), 92vw" width="760" height="724" alt="消防士の服を着て、ホースで水をかけるブルーマウス" />
       <picture class="hero__water">
-        <source media="(prefers-reduced-motion: reduce)" srcset="./img/water_still_760.webp 342w, ./img/water_still_1400.webp 630w" sizes="(min-width:781px) min(374px, 32vw), 42vw" />
-        <source media="(min-width:781px)" srcset="./img/water_pc_760.webp 342w, ./img/water_pc_1040.webp 480w, ./img/water_pc_1400.webp 630w" sizes="min(374px, 32vw)" />
-        <img src="./img/water_760.webp" srcset="./img/water_760.webp 342w, ./img/water_1040.webp 480w, ./img/water_1400.webp 630w" sizes="(min-width:781px) min(374px, 32vw), 42vw" width="342" height="684" alt="" />
+        <source media="(prefers-reduced-motion: reduce)" srcset="./img/splash_still_760.webp 456w, ./img/splash_still_1400.webp 840w" sizes="(min-width:781px) min(499px, 43vw), 56vw" />
+        <source media="(min-width:781px)" srcset="./img/splash_pc_760.webp 456w, ./img/splash_pc_1040.webp 640w, ./img/splash_pc_1400.webp 840w" sizes="min(499px, 43vw)" />
+        <img src="./img/splash_760.webp" srcset="./img/splash_760.webp 456w, ./img/splash_1040.webp 640w, ./img/splash_1400.webp 840w" sizes="(min-width:781px) min(499px, 43vw), 56vw" width="456" height="684" alt="" />
       </picture>
     </div>
     <p class="hero__kicker"><span class="nb">ブルーマウス（リトル）辰巳</span>　<span class="nb">1周年記念</span></p>
