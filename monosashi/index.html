@@ -300,8 +300,18 @@
     .nurie__list::-webkit-scrollbar { display:none; }
     .nurie__list a { scroll-snap-align:start; text-align:center; font-size:12px; font-weight:700; letter-spacing:.06em; }
     .nurie__list img { background:#fff; box-shadow:0 2px 8px rgba(0,0,0,.12); margin-bottom:6px; transform:rotate(-2deg); transition:transform .25s; }
-    .nurie__list a:nth-child(even) img { transform:rotate(2deg); }
+    .nurie__list a.r img { transform:rotate(2deg); }
     .nurie__list a:hover img { transform:rotate(0) translateY(-3px); }
+    /* 流す（下のスクリプトが is-flow を付けたときだけ）：右から左へゆっくり動き続ける。
+       5枚の後ろに同じ5枚をつなげ、ちょうど1組ぶん動いたら最初に戻す（継ぎ目は見えない）。
+       指が触れている間（is-held）と、マウスが乗っている間・キーボードで選んでいる間は止める。
+       「動きを減らす」設定の端末では流さず、前と同じ横に並べた形のまま */
+    .nurie__list.is-flow { display:block; overflow:hidden; scroll-snap-type:none; padding:14px 0 10px; margin:4px calc(var(--gutter) * -1) 0; --nw:30cqw; --ng:14px; }
+    .nurie__track { display:flex; width:max-content; animation:nurieFlow 20s linear infinite; }
+    .nurie__track > a { flex:0 0 auto; width:var(--nw); margin-right:var(--ng); }
+    @keyframes nurieFlow { from { transform:translateX(0); } to { transform:translateX(-50%); } }
+    .nurie__list.is-held .nurie__track, .nurie__list:focus-within .nurie__track { animation-play-state:paused; }
+    @media (hover:hover) { .nurie__list:hover .nurie__track { animation-play-state:paused; } }
 
     /* 会場 */
     .venue__dl { display:grid; grid-template-columns:auto 1fr; column-gap:1.2em; row-gap:2px; font-size:14.5px; font-weight:500; letter-spacing:.05em; line-height:1.7; }
@@ -326,6 +336,7 @@
       .header__link, .header__cta { white-space:nowrap; }
       .notice { margin-top:8px; }
       .nurie__list { grid-auto-flow:row; grid-template-columns:repeat(5,1fr); overflow:visible; margin:0; padding:14px 0 0; }
+      .nurie__list.is-flow { margin:4px 0 0; --nw:22cqw; --ng:16px; }
     }
     @media (min-width:781px) and (max-width:1024px) {
       .header { padding:0 20px; }
@@ -381,6 +392,7 @@
       .k-line--r { left:91.241%; top:71.044%; height:25.385%; }
       .k-line--b { left:0.730%; top:96.429%; width:90.876%; }
       .nurie__list { grid-template-columns:repeat(3,1fr); gap:14px 16px; }
+      .nurie__list.is-flow { --nw:40cqw; }
     }
   </style>
   <!-- 検索結果にイベントとして出すための情報。雨で 12/26 に振り替えたら startDate・endDate と eventStatus（EventRescheduled）も書き換える -->
@@ -746,9 +758,9 @@
     <p class="nurie__small">ぬれなかったときは、<span class="nb">当日 会場でも ぬれます</span><br>絵をおすと、<span class="nb">印刷用の紙（A4・PDF）が</span><span class="nb">ひらきます</span></p>
     <div class="nurie__list">
       <a href="./nurie/nurie1.pdf" target="_blank" rel="noopener"><img src="./nurie/nurie1_s.webp" width="420" height="594" alt="ぬりえ1：プレゼントの箱にもたれるブルーマウス" loading="lazy" />ぬりえ 1</a>
-      <a href="./nurie/nurie2.pdf" target="_blank" rel="noopener"><img src="./nurie/nurie2_s.webp" width="420" height="594" alt="ぬりえ2：マフラーをまいたブルーマウス" loading="lazy" />ぬりえ 2</a>
+      <a class="r" href="./nurie/nurie2.pdf" target="_blank" rel="noopener"><img src="./nurie/nurie2_s.webp" width="420" height="594" alt="ぬりえ2：マフラーをまいたブルーマウス" loading="lazy" />ぬりえ 2</a>
       <a href="./nurie/nurie3.pdf" target="_blank" rel="noopener"><img src="./nurie/nurie3_s.webp" width="420" height="594" alt="ぬりえ3：くつしたとブルーマウス" loading="lazy" />ぬりえ 3</a>
-      <a href="./nurie/nurie4.pdf" target="_blank" rel="noopener"><img src="./nurie/nurie4_s.webp" width="420" height="594" alt="ぬりえ4：サンタの帽子をかぶったブルーマウス" loading="lazy" />ぬりえ 4</a>
+      <a class="r" href="./nurie/nurie4.pdf" target="_blank" rel="noopener"><img src="./nurie/nurie4_s.webp" width="420" height="594" alt="ぬりえ4：サンタの帽子をかぶったブルーマウス" loading="lazy" />ぬりえ 4</a>
       <a href="./nurie/nurie5.pdf" target="_blank" rel="noopener"><img src="./nurie/nurie5_s.webp" width="420" height="594" alt="ぬりえ5：ほしにすわるブルーマウス" loading="lazy" />ぬりえ 5</a>
     </div>
   </section>
@@ -895,6 +907,44 @@
   var END_1226 = Date.parse('2026-12-26T16:30:00+09:00');
   var s = box.getAttribute('data-status');
   if ((s === 'kaisai' && now > END_1212) || now > END_1226) box.setAttribute('data-status', 'shuryo');
+})();
+</script>
+<script>
+// ぬりえ：右から左へゆっくり流す。指が触れている間は止め、離すとまた流す（マウスは乗せている間だけ止める）
+// スクリプトが動かない・「動きを減らす」設定の端末では何もしない（横に並べた形のまま、指で送れる）
+(function () {
+  var list = document.querySelector('.nurie__list');
+  if (!list) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var items = Array.prototype.slice.call(list.children);
+  var track = document.createElement('div');
+  track.className = 'nurie__track';
+  items.forEach(function (a) { track.appendChild(a); });
+  // 後ろにつなげる2組目は、読み上げ・キーボードでは飛ばす（同じものが2回読まれないように）
+  items.forEach(function (a) {
+    var c = a.cloneNode(true);
+    c.setAttribute('aria-hidden', 'true');
+    c.setAttribute('tabindex', '-1');
+    track.appendChild(c);
+  });
+  list.appendChild(track);
+  list.classList.add('is-flow');
+
+  // 速さ：1秒に 28px。画面の幅で絵の大きさが変わっても、動く速さは同じにする
+  var SPEED = 28;
+  function setDuration() {
+    var w = track.scrollWidth / 2;
+    if (w > 0) track.style.animationDuration = (w / SPEED).toFixed(1) + 's';
+  }
+  setDuration();
+  var timer;
+  window.addEventListener('resize', function () { clearTimeout(timer); timer = setTimeout(setDuration, 200); });
+
+  function hold() { list.classList.add('is-held'); }
+  function release() { list.classList.remove('is-held'); }
+  list.addEventListener('touchstart', hold, { passive: true });
+  list.addEventListener('touchend', release);
+  list.addEventListener('touchcancel', release);
 })();
 </script>
 </body>
