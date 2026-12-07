@@ -191,16 +191,9 @@
     /* ブルはチラシと同じく右の端まで（右の余白にはみ出させる） */
     .hero__bull { width:calc(100% + var(--gutter)); max-width:none; position:relative; }
     .hero__bull img { width:100%; }
-    /* ブルの放水（絵の水の上に重ねる動き）。「動きを減らす」設定の端末では出さない */
-    .hero__water { position:absolute; inset:0; width:100%; height:100%; overflow:visible; pointer-events:none; }
-    .hero__water .jet { fill:none; stroke:#fff; stroke-linecap:round; stroke-width:7; stroke-dasharray:16 44; animation:jet .62s linear infinite; }
-    .hero__water .jet2 { stroke-width:5; stroke-dasharray:10 50; animation-duration:.7s; animation-delay:-.2s; }
-    .hero__water .jet3 { stroke-width:5; stroke-dasharray:12 48; animation-duration:.66s; animation-delay:-.4s; }
-    .hero__water .jet4 { stroke-width:4; stroke-dasharray:8 52; animation-duration:.58s; animation-delay:-.1s; }
-    .hero__water .drop { fill:#fff; opacity:0; animation:drop 1.2s ease-out infinite; }
-    @keyframes jet { from { stroke-dashoffset:60; } to { stroke-dashoffset:0; } }
-    @keyframes drop { 0% { opacity:0; transform:translate(0,0); } 25% { opacity:.85; } 100% { opacity:0; transform:translate(var(--dx),var(--dy)); } }
-    @media (prefers-reduced-motion:reduce) { .hero__water { display:none; } }
+    /* ブルの放水：水はブルの絵から切り分けて、動く絵（12コマ）にしてブルの上に重ねる。
+       位置と大きさはブルの絵（760×724）に対する割合：左 0、上 38、幅 342、高さ 418 */
+    .hero__water { display:block; position:absolute; left:0; top:5.2486%; width:45%; pointer-events:none; }
     .hero__kicker { font-size:13px; font-weight:500; letter-spacing:.08em; line-height:1.6; margin-top:10px; }
     .hero__hook { margin-top:4px; }
     .hero__hook img { width:100%; }
@@ -301,7 +294,8 @@
     .k-truck { width:52cqw; margin:6cqw 0 -9cqw -6cqw; position:relative; }
 
     /* 消防車とキッチンカーを動かす。
-       ①画面に少し入ったら走ってきて、ゆっくり止まる（止まるとき前に少しつんのめる）。1回だけ。下のスクリプトが is-wait・is-arrive を付ける。
+       ①画面に少し入ったら走ってきて、ゆっくり止まる（止まるとき前に少しつんのめる）。画面の外に出て、また入ってきたら、もう一度走ってくる。
+         下のスクリプトが is-wait・is-arrive を付ける。
          消防車は奥（右上の遠く）から小さく現れて、手前に近づいてくる。キッチンカーは右から走ってくる
        ②止まったあとは、ときどき「ブルン」と小さくゆれる（エンジンがかかっている感じ）
        ③消防車は屋根の赤いランプが左右交互に光る（写真のランプの位置に、赤い光を重ねている）
@@ -678,32 +672,14 @@
 <section class="hero" aria-labelledby="ev-title">
   <h1 class="hero__title" id="ev-title"><img src="./img/t_title.webp" width="125" height="1245" alt="ものさしマルシェ" /></h1>
   <div class="hero__main">
-    <!-- ブルの放水：絵の水の上に、ホースの先から左上へ流れていく水のつぶ（線の点々）と、先で飛び散るしずくを重ねて動かす。
-         画像を足さずに書いているので軽い。座標は bull_760.webp の大きさ（760×724）のまま -->
+    <!-- ブルの放水：チラシの水の絵をブルから切り分け、水しぶき全体が動く絵（12コマ、ホースの口を根元に揺れて、しずくが飛ぶ）にした。
+         bull_body は水を抜いたブル。「動きを減らす」設定の端末では、元の水の絵（water_still）をそのまま出す -->
     <div class="hero__bull">
-      <img src="./img/bull_760.webp" srcset="./img/bull_760.webp 760w, ./img/bull_1400.webp 1400w" sizes="(min-width:781px) min(830px, 71vw), 92vw" width="760" height="724" alt="消防士の服を着て、ホースで水をかけるブルーマウス" />
-      <svg class="hero__water" viewBox="0 0 760 724" aria-hidden="true" focusable="false">
-        <defs>
-          <linearGradient id="waterFade" gradientUnits="userSpaceOnUse" x1="312" y1="445" x2="20" y2="120">
-            <stop offset="0" stop-color="#fff" stop-opacity=".95" />
-            <stop offset=".65" stop-color="#fff" stop-opacity=".85" />
-            <stop offset="1" stop-color="#fff" stop-opacity="0" />
-          </linearGradient>
-          <mask id="waterMask" maskUnits="userSpaceOnUse" x="0" y="0" width="760" height="724"><rect width="760" height="724" fill="url(#waterFade)" /></mask>
-        </defs>
-        <g mask="url(#waterMask)">
-          <path class="jet jet1" d="M312 445 Q232 235 22 140" />
-          <path class="jet jet2" d="M310 442 Q222 205 52 98" />
-          <path class="jet jet3" d="M314 447 Q246 262 18 215" />
-          <path class="jet jet4" d="M311 444 Q238 222 110 112" />
-        </g>
-        <circle class="drop" cx="60" cy="150" r="5" style="--dx:-28px;--dy:-14px" />
-        <circle class="drop" cx="95" cy="120" r="4" style="--dx:-20px;--dy:-26px;animation-delay:-.2s" />
-        <circle class="drop" cx="40" cy="190" r="4.5" style="--dx:-30px;--dy:6px;animation-delay:-.4s" />
-        <circle class="drop" cx="130" cy="140" r="3.5" style="--dx:-18px;--dy:-22px;animation-delay:-.6s" />
-        <circle class="drop" cx="75" cy="222" r="3.5" style="--dx:-24px;--dy:12px;animation-delay:-.8s" />
-        <circle class="drop" cx="30" cy="122" r="4" style="--dx:-22px;--dy:-18px;animation-delay:-1s" />
-      </svg>
+      <img src="./img/bull_body_760.webp" srcset="./img/bull_body_760.webp 760w, ./img/bull_body_1400.webp 1400w" sizes="(min-width:781px) min(830px, 71vw), 92vw" width="760" height="724" alt="消防士の服を着て、ホースで水をかけるブルーマウス" />
+      <picture class="hero__water">
+        <source media="(prefers-reduced-motion: reduce)" srcset="./img/water_still_760.webp 342w, ./img/water_still_1400.webp 630w" sizes="(min-width:781px) min(374px, 32vw), 42vw" />
+        <img src="./img/water_760.webp" srcset="./img/water_760.webp 342w, ./img/water_1400.webp 630w" sizes="(min-width:781px) min(374px, 32vw), 42vw" width="342" height="418" alt="" />
+      </picture>
     </div>
     <p class="hero__kicker"><span class="nb">ブルーマウス（リトル）辰巳</span>　<span class="nb">1周年記念</span></p>
     <h2 class="hero__hook"><img src="./img/t_hook.webp" width="720" height="383" alt="消防車がやってくる！" /></h2>
@@ -1086,7 +1062,9 @@
   requestAnimationFrame(tick);
 })();
 
-// 消防車とキッチンカー：車が画面に1割入ったら動き出し、ゆっくり止まる（1回だけ）。消防車は奥から近づき、キッチンカーは右から走ってくる。
+// 消防車とキッチンカー：車が画面に1割入ったら動き出し、ゆっくり止まる。消防車は奥から近づき、キッチンカーは右から走ってくる。
+// 車がいったん画面の外（上でも下でも）にすっかり出たら元に戻し、また画面に入ってきたら、もう一度走ってくる。
+// 走っている途中は、車の絵が画面の外から来るので「外に出た」と数えない（走り終わったときに外なら戻す）。
 // キッチンカーの走り出す位置は「画面の右の外」。ただし車の幅の1.6倍より遠くからは来ない（PC で画面の端から長く走りすぎないように）。
 // 横のはみ出しを切れない古いブラウザと「動きを減らす」設定では、走らせない（ゆれとランプは CSS だけで動く）
 (function () {
@@ -1094,6 +1072,14 @@
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   if (!(window.CSS && CSS.supports && CSS.supports('overflow-x', 'clip'))) return;
   var cars = Array.prototype.slice.call(document.querySelectorAll('.fire__truck, .k-truck'));
+  function offscreen(car) {
+    var r = car.getBoundingClientRect();
+    return r.bottom <= 0 || r.top >= window.innerHeight;
+  }
+  function reset(car) {
+    if (car.classList.contains('is-wait') || car.classList.contains('is-arrive')) return;
+    car.classList.add('is-wait');
+  }
   function go(car) {
     if (!car.classList.contains('is-wait')) return;
     var r = car.getBoundingClientRect();
@@ -1110,19 +1096,27 @@
   cars.forEach(function (car) {
     car.classList.add('is-wait');
     car.addEventListener('animationend', function (e) {
-      if (e.animationName === 'car-arrive' || e.animationName === 'car-approach') car.classList.remove('is-arrive');
+      if (e.animationName !== 'car-arrive' && e.animationName !== 'car-approach') return;
+      car.classList.remove('is-arrive');
+      if (offscreen(car)) reset(car);
     });
   });
   var io = new IntersectionObserver(function (es) {
-    es.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); go(e.target); } });
-  }, { threshold: 0.1 });
+    es.forEach(function (e) {
+      if (e.isIntersecting && e.intersectionRatio >= 0.1) go(e.target);
+      else if (!e.isIntersecting) reset(e.target);
+    });
+  }, { threshold: [0, 0.1] });
   cars.forEach(function (car) { io.observe(car); });
   // 保険：見張りが知らせてこないとき（裏のタブで開いた等）でも、車が消えたままにならないように
   function sweep() {
     cars.forEach(function (car) {
-      if (!car.classList.contains('is-wait')) return;
       var r = car.getBoundingClientRect();
-      if (r.top < window.innerHeight - r.height * 0.1 && r.bottom > r.height * 0.1) { io.unobserve(car); go(car); }
+      if (car.classList.contains('is-wait')) {
+        if (r.top < window.innerHeight - r.height * 0.1 && r.bottom > r.height * 0.1) go(car);
+      } else if (offscreen(car)) {
+        reset(car);
+      }
     });
   }
   window.addEventListener('scroll', sweep, { passive: true });
