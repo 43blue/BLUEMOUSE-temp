@@ -1310,6 +1310,111 @@
   </div>
 </section>
 
+<!-- ===== おしらせ：ものさしマルシェ（2026-12-12）=====
+     特設ページ /monosashi/ への入口。8月の子育て相談会の特設ページ（flyer260805）へ child.html から案内していた
+     「お知らせカード」（pg-promo）と同じ作り。CSS は child.html の pg-promo をそのまま写した。
+     12/26（雨の振替日）16:30 を過ぎたら、下のスクリプトが自動で消す。
+     イベントが終わって不要になったら、この塊（style・div・script）をまるごと消してよい -->
+<style>
+  /* Campaign promo card */
+    .pg-promo { position:relative; display:flex; align-items:center; gap:20px; padding:var(--sp-5) var(--sp-6); margin-bottom:var(--section-gap); border-radius:20px; overflow:hidden; isolation:isolate;
+      background:linear-gradient(120deg, #fffdf4 0%, #f8fdfd 45%, #fff8f4 100%);
+      box-shadow:0 2px 6px rgba(217,165,32,.07), 0 14px 34px rgba(217,165,32,.10);
+      transition:transform .3s cubic-bezier(.22,1,.36,1), box-shadow .3s; }
+    /* 流れるグラデーションの縁（イエロー→コーラル→ロゴティール） */
+    .pg-promo::before { content:''; position:absolute; inset:0; border-radius:inherit; padding:1.5px; z-index:2; pointer-events:none;
+      background:linear-gradient(90deg, var(--yellow) 0%, var(--coral) 22%, var(--teal) 45%, var(--coral) 68%, var(--yellow) 100%);
+      background-size:300% 100%;
+      -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite:xor; mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite:exclude;
+      animation:promoEdge 9s linear infinite; }
+    /* ゆっくり漂う光のにじみ（右：暖色） */
+    .pg-promo::after { content:''; position:absolute; top:50%; right:4%; width:190px; height:190px; border-radius:50%; pointer-events:none;
+      background:radial-gradient(circle, rgba(245,210,74,.32) 0%, rgba(242,144,108,.15) 45%, rgba(255,255,255,0) 72%);
+      animation:promoOrb 11s linear infinite; }
+    /* 斜めに走る光のスイープ */
+    .pg-promo__shine { position:absolute; inset:0; border-radius:inherit; overflow:hidden; pointer-events:none; }
+    .pg-promo__shine::before { content:''; position:absolute; top:-60%; left:-70%; width:32%; height:220%; transform:rotate(14deg);
+      background:linear-gradient(100deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.9) 50%, rgba(255,255,255,0) 100%);
+      animation:promoShine 6s ease-in-out infinite; }
+    /* 逆回りに漂うティールの光（寒色を足して奥行きを出す） */
+    .pg-promo__shine::after { content:''; position:absolute; top:50%; left:26%; width:210px; height:210px; border-radius:50%;
+      background:radial-gradient(circle, rgba(95,193,199,.20) 0%, rgba(95,193,199,.09) 46%, rgba(255,255,255,0) 74%);
+      animation:promoOrbTeal 13s linear infinite; }
+    .pg-promo:hover { transform:translateY(-3px); box-shadow:0 4px 10px rgba(217,165,32,.10), 0 20px 44px rgba(217,165,32,.18); }
+
+    .pg-promo__body { position:relative; z-index:1; flex:1; min-width:0; }
+    /* 「限定」は情報ラベル＝イエロー */
+    .pg-promo__badge { display:inline-flex; align-items:center; gap:6px; background:linear-gradient(135deg, #f8db63 0%, var(--yellow) 100%); color:#6b4f08; font-size:11px; font-weight:700; letter-spacing:.06em; padding:5px 13px; border-radius:100px; margin-bottom:9px; box-shadow:0 4px 12px rgba(217,165,32,.28); }
+    .pg-promo__dot { width:6px; height:6px; border-radius:50%; background:#8a6408; animation:promoPulse 2s ease-out infinite; }
+    .pg-promo__text { font-size:15px; font-weight:700; color:var(--ink); line-height:1.55; letter-spacing:.01em; }
+    /* アクションボタン＝コーラル。小さく、動きで目を引かせる */
+    .pg-promo__cta { position:relative; z-index:1; flex-shrink:0; display:inline-flex; align-items:center; gap:5px; padding:7px 15px; border-radius:100px;
+      /* 白い筋を走らせず、コーラルの濃淡がゆっくり流れるだけの上品な艶 */
+      background:linear-gradient(112deg, var(--coral) 0%, #f7a482 26%, var(--coral) 50%, #e8825d 74%, var(--coral) 100%);
+      background-size:220% 100%; color:#fff;
+      font-size:12px; line-height:1.5; font-weight:700; letter-spacing:.07em; white-space:nowrap;
+      animation:promoHalo 2.8s ease-out infinite, promoCtaSheen 7s linear infinite;
+      transition:transform .25s cubic-bezier(.22,1,.36,1); }
+    .pg-promo__cta-arrow { width:12px; height:12px; animation:promoArrow 1.8s ease-in-out infinite; }
+    .pg-promo:hover .pg-promo__cta { transform:translateX(3px) scale(1.05); }
+
+    @keyframes promoEdge  { from { background-position:0% 0; } to { background-position:300% 0; } }
+    @keyframes promoShine { 0% { left:-70%; } 45%, 100% { left:135%; } }
+    @keyframes promoCtaSheen { from { background-position:0% 0; } to { background-position:220% 0; } }
+    @keyframes promoHalo {
+      0%   { box-shadow:0 3px 10px rgba(226,120,80,.30), 0 0 0 0 rgba(242,144,108,.6); }
+      70%  { box-shadow:0 3px 10px rgba(226,120,80,.30), 0 0 0 11px rgba(242,144,108,0); }
+      100% { box-shadow:0 3px 10px rgba(226,120,80,.30), 0 0 0 0 rgba(242,144,108,0); }
+    }
+    @keyframes promoOrb {
+      0%   { transform:translate(0, -50%) scale(1); opacity:.85; }
+      33%  { transform:translate(-26px, -56%) scale(1.12); opacity:1; }
+      66%  { transform:translate(14px, -45%) scale(.94); opacity:.9; }
+      100% { transform:translate(0, -50%) scale(1); opacity:.85; }
+    }
+    /* 暖色オーブとは逆回りに漂わせて、常に色が混ざり続けるように */
+    @keyframes promoOrbTeal {
+      0%   { transform:translate(0, -50%) scale(1); opacity:.8; }
+      33%  { transform:translate(30px, -44%) scale(.92); opacity:.95; }
+      66%  { transform:translate(-16px, -57%) scale(1.1); opacity:.85; }
+      100% { transform:translate(0, -50%) scale(1); opacity:.8; }
+    }
+    @keyframes promoPulse { 0% { box-shadow:0 0 0 0 rgba(138,100,8,.6); } 70% { box-shadow:0 0 0 8px rgba(138,100,8,0); } 100% { box-shadow:0 0 0 0 rgba(138,100,8,0); } }
+    @keyframes promoArrow { 0%, 100% { transform:translateX(0); } 50% { transform:translateX(4px); } }
+    @media (prefers-reduced-motion:reduce) {
+      .pg-promo::before, .pg-promo::after, .pg-promo__shine::before, .pg-promo__shine::after, .pg-promo__dot,
+      .pg-promo__cta, .pg-promo__cta-arrow { animation:none; }
+      .pg-promo__cta { box-shadow:0 3px 10px rgba(226,120,80,.30); }
+    }
+  .ev-promo-wrap { max-width:820px; margin:0 auto; padding:0 var(--gutter); }
+  .ev-promo-wrap .pg-promo { margin-bottom:0; }
+  .pg-promo__text .nb { display:inline-block; }
+  @media (max-width:780px) {
+    .pg-promo { flex-wrap:wrap; padding:var(--sp-5); }
+    .pg-promo__cta { width:100%; justify-content:center; margin-top:4px; }
+    .pg-promo::after { right:-30px; width:150px; height:150px; }
+  }
+</style>
+<div class="ev-promo-wrap" id="evBanner">
+  <a href="./monosashi/" class="pg-promo fade-in">
+    <span class="pg-promo__shine"></span>
+    <span class="pg-promo__body">
+      <span class="pg-promo__badge"><i class="pg-promo__dot"></i>12.12（土）13:30–16:30</span>
+      <p class="pg-promo__text"><span class="nb">ブルーマウス（リトル）辰巳</span> <span class="nb">1周年記念</span><br><span class="nb">「ものさしマルシェ」</span><span class="nb">消防車がやってくる！</span></p>
+    </span>
+    <span class="pg-promo__cta">詳しく見る
+      <svg class="pg-promo__cta-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </span>
+  </a>
+</div>
+<script>
+  (function () {
+    var el = document.getElementById('evBanner');
+    if (el && Date.now() > Date.parse('2026-12-26T16:30:00+09:00')) el.parentNode.removeChild(el);
+  })();
+</script>
+
 <!-- ===== Services ===== -->
 <section class="services" id="services">
   <div class="section-header fade-in">
