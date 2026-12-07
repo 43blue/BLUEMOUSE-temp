@@ -256,24 +256,27 @@
     .play__desc { font-size:13px; line-height:1.75; letter-spacing:.02em; }
 
     /* 催し物の絵を少しだけ動かす（12-08 43さん「催し物全部、簡易に動かす」）。
-       絵から動く部分（スーパーボールのポイ・ヨーヨー・テントの花・スライム・的の火）だけを切り出し、元の絵の上の同じ場所に重ねている。
+       絵から動く部分（スーパーボールのポイ・ヨーヨー・テントの花・スライム・消火体験の的）だけを切り出し、元の絵の上の同じ場所に重ねている。
        土台の絵（*_mv）は、その部分を抜いて後ろを描き足したもの。止まっているときは元の絵とまったく同じに見える。
        ポイはすくって持ち上げる／ヨーヨーは水風船のように上下にはずむ／花は花びらから順に描かれて、しばらくすると消えて描き直す／
-       スライムは両手でにぎると上へふくらむ（そのとき「ぎゅっ」の線が出る）／火は小刻みにゆれて、水がかかると小さくなる。
+       スライムは両手でにぎると上へふくらむ（そのとき「ぎゅっ」の線が出る）。
        12-08 未明 43さん「もう少し動きをたす。少しだけギャグ要素入れれる？」→「6つ全部作る」で足したもの（どれもチラシの絵にある物だけを動かす）：
        ・スーパーボールのプールのイルカが、ときどき跳び上がって潜り、ボールが跳ねる。イルカのいた所はボールを描き足し、
          手前のボールとプールのふち（mv_*_dfront）を上に重ねて、イルカがその後ろへ潜れるようにしている
        ・ヨーヨーが、ときどき「びよ〜ん」と水まで下りてつぶれ、水しぶき（チラシの2つのしずくの写し）が跳ねて水に落ちる
        ・花を描き終わると、筆の絵の具が飛んで女の子の鼻のあたりに赤い点が付く（花が消えるときに一緒に消える）
        ・スライムは、2回にぎったあと大きく「むにゅ〜」と伸びて、ぷるんと戻る（縮む向きには動かさない。後ろの穴が見えるため）
-       ・的の火が、水をよけて右へ2回「ひょい」と逃げ、3回目に当たって小さくなり、煙が出る
+       ・消火体験の的は、水の勢いで板が少し押されたあと、大きく「ぐらっ」と後ろへ傾いて戻る。火の絵は動かさない
+         （12-08 43さん「水消火器 火は良くない 代替できる？」→「板がぐらっと揺れる」。前は火が水をよけて逃げ、煙が出ていた）。
+         板と脚（mv_kid_board）は後ろの脚の先を軸に回す。しぶきとしずく（mv_kid_water）は動かさず、板の上に重ねる。
+         しぶきに隠れていた板の所は、近くの白・赤・黄で埋めてある（傾くと、しぶきの右のふちから少し見える）
        ・上の三角の旗が、風でぱたぱた揺れる（顔・帽子・テントに重なる旗は動かさない）
        消防車とキッチンカーは前から走ってくる。「動きを減らす」設定の端末では、どれも動かさない（足した物は見せない） */
     .mv { position:relative; line-height:0; }
     .mv > img { width:100%; }
     .mv__p { position:absolute; max-width:none; pointer-events:none; }
     .mv__p img { width:100%; max-width:none; }
-    .mv-db1, .mv-db2, .mv-db3, .mv-drop1, .mv-drop2, .mv-dot, .mv-smoke { opacity:0; }
+    .mv-db1, .mv-db2, .mv-db3, .mv-drop1, .mv-drop2, .mv-dot { opacity:0; }
     @media (prefers-reduced-motion:no-preference) {
       .mv-poi { animation:mv-poi 2.4s ease-in-out infinite; }
       .mv-yoyo { transform-origin:50% 100%; animation:mv-yoyo 4.2s ease-in-out infinite; }
@@ -287,9 +290,7 @@
       .mv-f5 { animation-name:mv-f5; } .mv-f6 { animation-name:mv-f6; } .mv-f7 { animation-name:mv-f7; } .mv-dot { animation-name:mv-dot; }
       .mv-slime { animation:mv-slime 2.8s ease-in-out infinite; }
       .mv-lines { animation:mv-lines 2.8s linear infinite; }
-      .mv-flamebox { animation:mv-flamebox 4.8s ease-in-out infinite; }
-      .mv-smoke { animation:mv-smoke 4.8s ease-out infinite; }
-      .mv-flame { animation:mv-flame .6s steps(1,end) infinite; }
+      .mv-board { animation:mv-board 4.8s ease-in-out infinite; }
       .mv-flag { animation:mv-flag 2s ease-in-out infinite; }
     }
     @keyframes mv-poi { 0%,100% { transform:rotate(0); } 30% { transform:rotate(-12deg); } 58% { transform:rotate(16deg); } 78% { transform:rotate(5deg); } }
@@ -327,12 +328,10 @@
       40% { transform:none; animation-timing-function:cubic-bezier(.3,.9,.4,1); } 54% { transform:scale(1.1,1.36); animation-timing-function:ease-in; }
       62% { transform:none; } 67% { transform:scale(1.06,1.1); } 72% { transform:scale(1.01,1.02); } 77% { transform:scale(1.03,1.05); } }
     @keyframes mv-lines { 0%,5% { opacity:0; } 6%,18% { opacity:1; } 19%,25% { opacity:0; } 26%,38% { opacity:1; } 39%,43% { opacity:0; } 44%,60% { opacity:1; } 61%,100% { opacity:0; } }
-    /* 的の火：水をよけて右へ2回「ひょい」と逃げ、3回目に当たって小さくなり、煙が出てから元に戻る */
-    @keyframes mv-flamebox { 0%,14%,26%,100% { transform:none; } 8% { transform:translateX(9%) rotate(10deg); } 20% { transform:translateX(9%) rotate(11deg); }
-      32% { transform:rotate(-4deg); animation-timing-function:ease-in; } 36% { transform:scale(.3); } 58% { transform:scale(.3); animation-timing-function:cubic-bezier(.3,1.4,.5,1); } 70% { transform:none; } }
-    @keyframes mv-smoke { 0%,35.9% { opacity:0; transform:translateY(55%) scale(.4); } 36% { opacity:1; transform:translateY(55%) scale(.4); }
-      52% { opacity:.9; transform:translateY(-30%) scale(1); } 62%,100% { opacity:0; transform:translateY(-70%) scale(1.15); } }
-    @keyframes mv-flame { 0% { transform:none; } 25% { transform:scale(1.05,.9) skewX(-5deg); } 50% { transform:scale(.95,1.07) skewX(4deg); } 75% { transform:scale(1.03,.94) skewX(-2deg); } }
+    /* 的の板：水に押されて少し傾き、もう一度押されると大きく「ぐらっ」と後ろへ傾いて、少しぐらぐらしてから戻る（後ろの脚の先が軸） */
+    @keyframes mv-board { 0%,26%,100% { transform:none; } 31% { transform:rotate(2deg); animation-timing-function:ease-in; } 35% { transform:none; }
+      45% { transform:rotate(5deg); } 48.5% { transform:rotate(4.3deg); } 52% { transform:rotate(5.2deg); animation-timing-function:ease-in; }
+      60% { transform:none; } 63% { transform:rotate(1.2deg); animation-timing-function:ease-in; } 66% { transform:none; } 68.5% { transform:rotate(.4deg); animation-timing-function:ease-in; } 71% { transform:none; } }
     /* 旗：ひもに付いた上の辺はそのままで、下の先が風で左右に揺れる */
     @keyframes mv-flag { 0%,100% { transform:none; } 30% { transform:skewX(14deg) scaleY(.92); } 55% { transform:skewX(-3deg); } 80% { transform:skewX(-11deg) scaleY(.95); } }
 
@@ -951,9 +950,8 @@
       <h2 class="frame__h" id="fire-h"><img src="./img/h_fire.webp" width="720" height="106" alt="消防車がやってくる！" /></h2>
       <div class="fire__kid mv">
         <img src="./img/kid_ext_mv.webp" width="498" height="310" alt="水消火器で、火の絵の的に水をかけるこども" loading="lazy" />
-          <span class="mv__p mv-flamebox" style="left:73.695%;top:17.742%;width:18.072%;transform-origin:50% 100%" aria-hidden="true"><img class="mv-flame" src="./img/mv_kid_flame.webp" width="90" height="150" alt="" loading="lazy" style="transform-origin:50% 100%" /></span>
-          <img class="mv__p mv-splash" src="./img/mv_kid_splash.webp" width="70" height="122" style="left:65.863%;top:27.742%;width:14.056%" alt="" aria-hidden="true" loading="lazy" />
-          <img class="mv__p mv-smoke" src="./img/mv_kid_smoke.webp" width="60" height="46" style="left:77.108%;top:33.871%;width:12.048%" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-board" src="./img/mv_kid_board.webp" width="172" height="233" style="left:64.659%;top:13.871%;width:34.538%;transform-origin:94.767% 88.841%" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p" src="./img/mv_kid_water.webp" width="101" height="153" style="left:60.241%;top:19.032%;width:20.281%" alt="" aria-hidden="true" loading="lazy" />
       </div>
       <h3 class="fire__h1"><img src="./img/h_shouka.webp" width="482" height="67" alt="水消火器で消火体験" /></h3>
       <p class="fire__t1">14:45–15:45</p>
