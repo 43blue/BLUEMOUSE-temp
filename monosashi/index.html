@@ -302,16 +302,14 @@
     .nurie__list img { background:#fff; box-shadow:0 2px 8px rgba(0,0,0,.12); margin-bottom:6px; transform:rotate(-2deg); transition:transform .25s; }
     .nurie__list a.r img { transform:rotate(2deg); }
     .nurie__list a:hover img { transform:rotate(0) translateY(-3px); }
-    /* 流す（下のスクリプトが is-flow を付けたときだけ）：右から左へゆっくり動き続ける。
-       5枚の後ろに同じ5枚をつなげ、ちょうど1組ぶん動いたら最初に戻す（継ぎ目は見えない）。
-       指が触れている間（is-held）と、マウスが乗っている間・キーボードで選んでいる間は止める。
-       「動きを減らす」設定の端末では流さず、前と同じ横に並べた形のまま */
-    .nurie__list.is-flow { display:block; overflow:hidden; scroll-snap-type:none; padding:14px 0 10px; margin:4px calc(var(--gutter) * -1) 0; --nw:30cqw; --ng:14px; }
-    .nurie__track { display:flex; width:max-content; animation:nurieFlow 20s linear infinite; }
+    /* 流す（下のスクリプトが is-flow を付けたときだけ）：右から左へゆっくり動き続け、指で横にすべらせて自分で送ることもできる。
+       同じ5枚を5組並べ、真ん中の組のあたりを行き来する（両側に2組ずつ余裕があるので、指で勢いよく送っても端に着かない。
+       止まったところで1組ぶん戻すので、継ぎ目は見えない）。止める・動かすはスクリプトが決める。
+       「動きを減らす」設定の端末では流さず、前と同じ横に並べた形のまま（指で送れる） */
+    .nurie__list.is-flow { display:block; overflow-x:auto; overflow-y:hidden; scroll-snap-type:none; scroll-behavior:auto; overscroll-behavior-x:contain;
+      padding:14px 0 10px; margin:4px calc(var(--gutter) * -1) 0; --nw:30cqw; --ng:14px; }
+    .nurie__track { display:flex; width:max-content; }
     .nurie__track > a { flex:0 0 auto; width:var(--nw); margin-right:var(--ng); }
-    @keyframes nurieFlow { from { transform:translateX(0); } to { transform:translateX(-50%); } }
-    .nurie__list.is-held .nurie__track, .nurie__list:focus-within .nurie__track { animation-play-state:paused; }
-    @media (hover:hover) { .nurie__list:hover .nurie__track { animation-play-state:paused; } }
 
     /* 会場 */
     .venue__dl { display:grid; grid-template-columns:auto 1fr; column-gap:1.2em; row-gap:2px; font-size:14.5px; font-weight:500; letter-spacing:.05em; line-height:1.7; }
@@ -910,41 +908,97 @@
 })();
 </script>
 <script>
-// ぬりえ：右から左へゆっくり流す。指が触れている間は止め、離すとまた流す（マウスは乗せている間だけ止める）
+// ぬりえ：右から左へゆっくり流す。指で横にすべらせて、自分で送ることもできる。
+// 指が触れている間と、指で送った直後（勢いで動いている間）は自動を止め、動きが止まってから、その場所から続きを流す。
+// PC はマウスを乗せている間・キーボードで選んでいる間だけ止める。
 // スクリプトが動かない・「動きを減らす」設定の端末では何もしない（横に並べた形のまま、指で送れる）
 (function () {
   var list = document.querySelector('.nurie__list');
-  if (!list) return;
+  if (!list || !window.requestAnimationFrame) return;
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var items = Array.prototype.slice.call(list.children);
+  var originals = Array.prototype.slice.call(list.children);
+  var N = originals.length;
+  var COPIES = 5, MID = 2;   // 5組のうち、真ん中（3組目）が本物。ほかの4組は写し
   var track = document.createElement('div');
   track.className = 'nurie__track';
-  items.forEach(function (a) { track.appendChild(a); });
-  // 後ろにつなげる2組目は、読み上げ・キーボードでは飛ばす（同じものが2回読まれないように）
-  items.forEach(function (a) {
-    var c = a.cloneNode(true);
-    c.setAttribute('aria-hidden', 'true');
-    c.setAttribute('tabindex', '-1');
-    track.appendChild(c);
-  });
+  for (var k = 0; k < COPIES; k++) {
+    originals.forEach(function (a) {
+      var el = a;
+      if (k !== MID) {
+        // 写しは読み上げ・キーボードでは飛ばす（同じものが何度も読まれないように）
+        el = a.cloneNode(true);
+        el.setAttribute('aria-hidden', 'true');
+        el.setAttribute('tabindex', '-1');
+      }
+      var img = el.querySelector('img');
+      if (img) img.loading = 'eager';
+      track.appendChild(el);
+    });
+  }
   list.appendChild(track);
   list.classList.add('is-flow');
 
-  // 速さ：1秒に 28px。画面の幅で絵の大きさが変わっても、動く速さは同じにする
-  var SPEED = 28;
-  function setDuration() {
-    var w = track.scrollWidth / 2;
-    if (w > 0) track.style.animationDuration = (w / SPEED).toFixed(1) + 's';
-  }
-  setDuration();
-  var timer;
-  window.addEventListener('resize', function () { clearTimeout(timer); timer = setTimeout(setDuration, 200); });
+  var SPEED = 28;   // 1秒に動く量（px）。画面の幅で絵の大きさが変わっても、速さは同じ
+  var IDLE = 300;   // 指で送ったあと、動きが止まってから自動に戻るまでの間（ミリ秒）
+  var setW = 0, pos = 0, lastSet = -1, lastUser = 0;
+  var touching = false, hovering = false, keyFocus = false, visible = true;
 
-  function hold() { list.classList.add('is-held'); }
-  function release() { list.classList.remove('is-held'); }
-  list.addEventListener('touchstart', hold, { passive: true });
-  list.addEventListener('touchend', release);
-  list.addEventListener('touchcancel', release);
+  function put() { list.scrollLeft = pos; lastSet = list.scrollLeft; }
+  // 真ん中の組の範囲に戻す（1組ぶんずらしても同じ絵が並んでいるので、見た目は変わらない）
+  function normalize() {
+    while (pos >= (MID + 1) * setW) pos -= setW;
+    while (pos < MID * setW) pos += setW;
+  }
+  function measure() {
+    var w = track.children[N].offsetLeft - track.children[0].offsetLeft;
+    if (w <= 0) return;
+    var frac = setW ? (list.scrollLeft - MID * setW) / setW : 0;
+    setW = w;
+    pos = (MID + frac) * setW;
+    normalize();
+    put();
+  }
+
+  // 自分で送ったかどうか：こちらが動かした位置と違っていれば、人が動かしたもの
+  list.addEventListener('scroll', function () {
+    if (Math.abs(list.scrollLeft - lastSet) > 1) lastUser = performance.now();
+  }, { passive: true });
+  list.addEventListener('touchstart', function () { touching = true; }, { passive: true });
+  function up() { touching = false; lastUser = performance.now(); }
+  list.addEventListener('touchend', up);
+  list.addEventListener('touchcancel', up);
+  // マウスだけ（指で触ったときにも同じ合図が出る端末があり、止まったままになるのを防ぐ）
+  list.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hovering = true; });
+  list.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') hovering = false; });
+  // キーボードで選んでいる間だけ（指で絵を押したあとに止まったままにならないように）
+  list.addEventListener('focusin', function (e) {
+    try { keyFocus = e.target.matches(':focus-visible'); } catch (err) { keyFocus = false; }
+  });
+  list.addEventListener('focusout', function () { keyFocus = false; });
+  // 画面に入っていない間は動かさない
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }).observe(list);
+  }
+
+  var prev = 0, wasPaused = true;
+  function tick(t) {
+    var dt = prev ? Math.min(t - prev, 100) : 0;
+    prev = t;
+    var paused = touching || hovering || keyFocus || !visible || (t - lastUser < IDLE);
+    if (paused) {
+      wasPaused = true;
+    } else {
+      if (wasPaused) { pos = list.scrollLeft; wasPaused = false; }
+      pos += SPEED * dt / 1000;
+      normalize();
+      put();
+    }
+    requestAnimationFrame(tick);
+  }
+  measure();
+  var timer;
+  window.addEventListener('resize', function () { clearTimeout(timer); timer = setTimeout(measure, 200); });
+  requestAnimationFrame(tick);
 })();
 </script>
 </body>
