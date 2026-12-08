@@ -81,6 +81,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/scale.css?v=1" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
@@ -91,16 +92,16 @@
 
     .header { position:fixed; top:0; left:0; right:0; z-index:100; display:flex; align-items:center; justify-content:space-between; padding:0 32px; height:60px; background: transparent; backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border-bottom:1px solid rgba(0,0,0,.05); }
     .header__logo img { height:32px; width:auto; }
-    .header__nav { display:flex; align-items:center; gap:28px; }
-    .header__link { font-size:13px; font-weight:500; letter-spacing:.06em; color:#7d6d60; transition:color .2s; }
+    .header__nav { display:flex; align-items:center; gap:var(--step-2); }
+    .header__link { font-size:var(--step--1); font-weight:500; letter-spacing:.06em; color:#7d6d60; transition:color .2s; }
     .header__link:hover { color:var(--teal); }
-        .header__cta { display:inline-flex; align-items:center; padding:8px 20px; background:var(--coral); color:#fff; font-size:13px; font-weight:600; border-radius:100px; transition:background .2s; cursor:pointer; }
+        .header__cta { display:inline-flex; align-items:center; padding:8px 20px; background:var(--coral); color:#fff; font-size:var(--step--1); font-weight:600; border-radius:100px; transition:background .2s; cursor:pointer; }
     .header__cta:hover { background:#e87e59; }
     .header__cta-wrap { position:relative; }
     .header__cta-drop { display:none; position:absolute; top:100%; right:0; background:transparent; padding-top:10px; min-width:210px; z-index:200; flex-direction:column; gap:2px; }
     .header__cta-drop::before { content:''; position:absolute; top:10px; left:0; right:0; bottom:0; background:#fff; border-radius:14px; box-shadow:0 8px 32px rgba(0,0,0,.12); z-index:-1; }
     .header__cta-wrap:hover .header__cta-drop { display:flex; }
-    .header__cta-drop a { padding:10px 14px; font-size:13px; font-weight:600; border-radius:8px; color:var(--ink); white-space:nowrap; transition:background .15s; }
+    .header__cta-drop a { padding:10px 14px; font-size:var(--step--1); font-weight:600; border-radius:8px; color:var(--ink); white-space:nowrap; transition:background .15s; }
     .header__cta-drop a:nth-child(1):hover { background:#e8f0ee; color:#3a6b5e; }
     .header__cta-drop a:nth-child(2):hover { background:#fef9e7; color:#6b4f08; }
     .header__cta-drop a:nth-child(3):hover { background:#e8f6f7; color:#2f767a; }
@@ -111,9 +112,9 @@
     .header__burger.is-open span:nth-child(1) { transform:translateY(6.5px) rotate(45deg); }
     .header__burger.is-open span:nth-child(2) { opacity:0; }
     .header__burger.is-open span:nth-child(3) { transform:translateY(-6.5px) rotate(-45deg); }
-    .mobile-nav { display:flex; position:fixed; top:60px; left:0; right:0; bottom:0; background:rgba(255,254,251,.98); backdrop-filter:blur(16px); z-index:200; flex-direction:column; align-items:center; justify-content:center; gap:24px; opacity:0; visibility:hidden; transform:translateY(-8px); pointer-events:none; transition:opacity .4s ease, transform .4s ease, visibility 0s linear .4s; }
+    .mobile-nav { display:flex; position:fixed; top:60px; left:0; right:0; bottom:0; background:rgba(255,254,251,.98); backdrop-filter:blur(16px); z-index:200; flex-direction:column; align-items:center; justify-content:center; gap:var(--step-2); opacity:0; visibility:hidden; transform:translateY(-8px); pointer-events:none; transition:opacity .4s ease, transform .4s ease, visibility 0s linear .4s; }
     .mobile-nav.is-open { opacity:1; visibility:visible; transform:translateY(0); pointer-events:auto; transition:opacity .4s ease, transform .4s ease, visibility 0s linear 0s; }
-    .mobile-nav a { font-size:17px; color:#8a7a6e; letter-spacing:.08em; }
+    .mobile-nav a { font-size:var(--step-0); color:#8a7a6e; letter-spacing:.08em; }
     /* 期間限定の相談会LP。イエロー＝情報ラベル（コーラルはお問い合わせ＝行動色なので使わない）。
        放デイ・プライバシーのページには --yellow を持たせていないため、ここは直値で指定する */
     .mobile-nav a.mn-link--campaign { position:relative; display:inline-flex; align-items:center; color:#33251a; font-weight:600; }
@@ -121,69 +122,69 @@
        他のメニュー項目（中心187.5px）と縦のラインが揃わないため */
     .mobile-nav a.mn-link--campaign .mn-badge {
       position:absolute; right:100%; margin-right:9px; top:50%; transform:translateY(-50%); }
-    .mn-badge { font-size:10.5px; font-weight:700; letter-spacing:.06em; line-height:1.5;
+    .mn-badge { font-size:var(--step--2); font-weight:700; letter-spacing:.06em; line-height:1.5;
       color:#6b4f08; background:#f5d24a; padding:3px 9px; border-radius:100px; white-space:nowrap; }
     .mn-accordion { width: 100%; text-align: center; }
-    .mn-accordion__toggle { background: none; border: none; cursor: pointer; font-family: inherit; font-size: 17px; color: #8a7a6e; letter-spacing: .08em; display: inline-flex; align-items: center; gap: 8px; padding: 0; }
+    .mn-accordion__toggle { background: none; border: none; cursor: pointer; font-family: inherit; font-size: var(--step-0); color: #8a7a6e; letter-spacing: .08em; display: inline-flex; align-items: center; gap: 8px; padding: 0; }
     .mn-accordion__toggle:hover { color: var(--teal); }
-    .mn-caret { font-size: 10px; display: inline-block; transition: transform .25s ease; }
+    .mn-caret { font-size: var(--step--2); display: inline-block; transition: transform .25s ease; }
     .mn-accordion.is-open .mn-caret { transform: rotate(90deg); }
-    .mn-accordion__panel { max-height: 0; overflow: hidden; transition: max-height .3s ease; display: flex; flex-direction: column; gap: 14px; align-items: center; }
-    .mn-accordion.is-open .mn-accordion__panel { max-height: 160px; margin-top: 14px; }
-    .mobile-nav a.mn-sublink { font-size: 14px; color: #a89583; }
+    .mn-accordion__panel { max-height: 0; overflow: hidden; transition: max-height .3s ease; display: flex; flex-direction: column; gap: var(--step--1); align-items: center; }
+    .mn-accordion.is-open .mn-accordion__panel { max-height: 160px; margin-top: var(--step--1); }
+    .mobile-nav a.mn-sublink { font-size: var(--step--1); color: #a89583; }
     .mn-insta { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1.5px solid rgba(0,0,0,.15); border-radius: 12px; color: var(--ink); margin-top: 8px; }
     .mn-insta:hover { border-color: var(--teal); color: var(--teal); }
 
-    .pp-page { max-width:720px; margin:0 auto; padding:100px 32px 80px; }
-    .pp-header { text-align:center; margin-bottom:48px; }
-    .pp-tag { font-family:"Inter",sans-serif; font-size:11px; font-weight:600; letter-spacing:.3em; text-transform:uppercase; color:var(--teal); margin-bottom:8px; }
-    .pp-title { font-size:clamp(1.5rem,3vw,2rem); font-weight:700; color:var(--ink); margin-bottom:12px; }
-    .pp-lead { font-size:14px; color:#8a7a6e; line-height:1.9; }
+    .pp-page { max-width:720px; margin:0 auto; padding:100px 32px var(--step-7); }
+    .pp-header { text-align:center; margin-bottom:var(--step-5); }
+    .pp-tag { font-family:"Inter",sans-serif; font-size:var(--step--2); font-weight:600; letter-spacing:.3em; text-transform:uppercase; color:var(--teal); margin-bottom:8px; }
+    .pp-title { font-size:var(--step-3); font-weight:700; color:var(--ink); margin-bottom:var(--step--2); }
+    .pp-lead { font-size:var(--step-0); color:#8a7a6e; line-height:1.9; }
 
-    .pp-sections { display:flex; flex-direction:column; gap:28px; margin-bottom:48px; }
-    .pp-section { background:#fff; border:1px solid rgba(0,0,0,.05); border-radius:16px; padding:24px 28px; }
-    .pp-section__head { display:flex; align-items:center; gap:12px; margin-bottom:10px; }
-    .pp-section__num { width:32px; height:32px; border-radius:8px; background:var(--teal-light); color:var(--teal); font-family:"Inter",sans-serif; font-size:12px; font-weight:700; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
-    .pp-section__title { font-size:15px; font-weight:700; color:var(--ink); }
-    .pp-section__body { font-size:14px; color:#6b5a4c; line-height:1.9; }
+    .pp-sections { display:flex; flex-direction:column; gap:var(--step-2); margin-bottom:var(--step-5); }
+    .pp-section { background:#fff; border:1px solid rgba(0,0,0,.05); border-radius:16px; padding:var(--step-2) 28px; }
+    .pp-section__head { display:flex; align-items:center; gap:var(--step--2); margin-bottom:10px; }
+    .pp-section__num { width:32px; height:32px; border-radius:8px; background:var(--teal-light); color:var(--teal); font-family:"Inter",sans-serif; font-size:var(--step--1); font-weight:700; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+    .pp-section__title { font-size:var(--step-1); font-weight:700; color:var(--ink); }
+    .pp-section__body { font-size:var(--step-0); color:#6b5a4c; line-height:1.9; }
     /* 2段落目以降は段落間を空ける（1段落だけの項目には影響しない） */
-    .pp-section__body--next { margin-top:12px; }
+    .pp-section__body--next { margin-top:var(--step--2); }
     /* 本文中の外部リンク。コーラルはCTA専用なので、本文リンクはティールに下線。
        --teal-dark(#3a9095)は白地で3.75:1しかなくAA(4.5:1)に届かないため、
        本文サイズのリンク専用にもう一段濃いティールを使う（白地で5.25:1） */
     .pp-section__body a { color:#317679; text-decoration:underline; text-underline-offset:2px; }
 
-    .pp-footer-info { text-align:center; padding:24px 0; border-top:1px solid rgba(0,0,0,.06); }
-    .pp-footer-info p { font-size:13px; color:#8a7a6e; margin-bottom:2px; }
+    .pp-footer-info { text-align:center; padding:var(--step-2) 0; border-top:1px solid rgba(0,0,0,.06); }
+    .pp-footer-info p { font-size:var(--step--1); color:#8a7a6e; margin-bottom:2px; }
 
-    .footer { background: #1e2a2c; color: #aaa; padding: 44px 32px 20px; margin-top: 40px; }
-    .footer__inner { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: 1.5fr 1fr 1.2fr; gap: 32px; padding-bottom: 28px; border-bottom: 1px solid rgba(255,255,255,.08); }
-    .footer__logo img { width: 120px; margin-bottom: 12px; }
-    .footer__tagline { font-size: 13px; color: #9ba7a9; line-height: 1.9; }
-    .footer__insta { display: inline-flex; align-items: center; gap: 6px; margin-top: 14px; font-size: 13px; color: #9ba7a9; transition: color .2s; }
+    .footer { background: #1e2a2c; color: #aaa; padding: var(--step-4) 32px var(--step-1); margin-top: var(--step-4); }
+    .footer__inner { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: 1.5fr 1fr 1.2fr; gap: var(--step-3); padding-bottom: var(--step-2); border-bottom: 1px solid rgba(255,255,255,.08); }
+    .footer__logo img { width: 120px; margin-bottom: var(--step--2); }
+    .footer__tagline { font-size: var(--step--1); color: #9ba7a9; line-height: 1.9; }
+    .footer__insta { display: inline-flex; align-items: center; gap: 6px; margin-top: var(--step--1); font-size: var(--step--1); color: #9ba7a9; transition: color .2s; }
     .footer__insta:hover { color: var(--teal); }
-    .footer__col-title { font-family: "Inter", sans-serif; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--teal); margin-bottom: 14px; font-weight: 600; }
+    .footer__col-title { font-family: "Inter", sans-serif; font-size: var(--step--2); letter-spacing: .2em; text-transform: uppercase; color: var(--teal); margin-bottom: var(--step--1); font-weight: 600; }
     .footer__nav { list-style: none; display: flex; flex-direction: column; gap: 10px; }
-    .footer__nav a { font-size: 13px; color: #9ba7a9; transition: color .15s; }
+    .footer__nav a { font-size: var(--step--1); color: #9ba7a9; transition: color .15s; }
     .footer__nav a:hover { color: var(--teal); }
-    .footer__fac-name { font-size: 13px; font-weight: 500; color: #ccc; margin-bottom: 2px; }
-    .footer__fac-info { font-size: 12px; color: #8d9c9e; line-height: 1.8; }
+    .footer__fac-name { font-size: var(--step--1); font-weight: 500; color: #ccc; margin-bottom: 2px; }
+    .footer__fac-info { font-size: var(--step--1); color: #8d9c9e; line-height: 1.8; }
     /* 番号をタップ領域44pxぶんのinline-blockにしつつ、同量の負のマージンで引き戻す。
        こうすると当たり判定だけが広がり、フッターの行間・高さは1pxも動かない。
        周囲に他のリンクがないので、はみ出した判定が競合することもない */
-    .footer__fac-info a { display:inline-block; padding:12px 8px; margin:-12px -8px; }
-    .footer__fac + .footer__fac { margin-top: 16px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.06); }
-    .footer__bottom { max-width: 1000px; margin: 0 auto; text-align: center; padding-top: 16px; font-family: "Inter", sans-serif; font-size: 11px; color: #809396; }
+    .footer__fac-info a { display:inline-block; padding:var(--step--2) 8px; margin:-12px -8px; }
+    .footer__fac + .footer__fac { margin-top: var(--step-0); padding-top: var(--step-0); border-top: 1px solid rgba(255,255,255,.06); }
+    .footer__bottom { max-width: 1000px; margin: 0 auto; text-align: center; padding-top: var(--step-0); font-family: "Inter", sans-serif; font-size: var(--step--2); color: #809396; }
 
     @media (max-width:780px) {
       .header { padding:0 16px; height:56px; }
       .header__nav { display:none; }
       .header__burger { display:flex; }
       .mobile-nav { top:56px; }
-      .pp-page { padding:84px 16px 60px; }
-      .pp-section { padding:20px 20px; }
-      .footer { padding: 32px 16px 16px; }
-      .footer__inner { grid-template-columns: 1fr; gap: 20px; }
+      .pp-page { padding:84px 16px var(--step-6); }
+      .pp-section { padding:var(--step-1) 20px; }
+      .footer { padding: var(--step-3) 16px var(--step-0); }
+      .footer__inner { grid-template-columns: 1fr; gap: var(--step-1); }
     }
 
     /* ===== PC専用の調整。781px以上でのみ適用され、スマホ表示には一切影響しない ===== */
@@ -194,7 +195,13 @@
     @media (min-width: 781px) and (max-width: 1024px) {
       /* 狭いPC・タブレット横ではヘッダーの間隔を詰めて1行を保証する */
       .header { padding: 0 20px; }
-      .header__nav { gap: 18px; }
+      .header__nav { gap: var(--step-0); }
+    }
+    /* 781〜959px（タブレットの横向きなど）は、メニューが1行に収まらず、ロゴが横につぶれていた。
+       この幅ではスマホと同じく、メニューをボタンの中にしまう（2026-12-08 文字の物差しの導入時） */
+    @media (min-width: 781px) and (max-width: 959px) {
+      .header__nav { display: none; }
+      .header__burger { display: flex; }
     }
   </style>
 <script type="application/ld+json">
@@ -445,7 +452,7 @@
     <div class="pp-section">
       <div class="pp-section__head">
         <span class="pp-section__num">07</span>
-        <h2 class="pp-section__title">アクセス解析ツールについて</h2>
+        <h2 class="pp-section__title">アクセス解析<wbr>ツールについて</h2>
       </div>
       <p class="pp-section__body">当サイトでは、サイトの利用状況を把握し、より見やすく使いやすいサイトへ改善していくために、Google社が提供するアクセス解析ツール「Googleアナリティクス」を利用しています。Googleアナリティクスは、Cookieを利用して匿名のアクセス情報（閲覧されたページ、滞在時間、参照元など）を収集します。収集される情報に、氏名・ご住所・電話番号・メールアドレスなど個人を特定できるものは一切含まれません。</p>
       <p class="pp-section__body pp-section__body--next">収集された情報は、Google社の定めるプライバシーポリシーに基づいて管理されます。詳しくは<a href="https://policies.google.com/privacy?hl=ja" target="_blank" rel="noopener">Googleのプライバシーポリシー</a>をご確認ください。この情報収集を希望されない場合は、お使いのブラウザでCookieを無効にしていただくか、<a href="https://tools.google.com/dlpage/gaoptout?hl=ja" target="_blank" rel="noopener">Googleアナリティクス オプトアウト アドオン</a>をご利用いただくことで停止できます。</p>
@@ -542,14 +549,14 @@
     width: 16px; height: 16px;
     margin-top: 3px;
   }
-  .floating-cta__main { font-size: 14px; font-weight: 700; letter-spacing: .03em; line-height: 1.15; }
-  .floating-cta__sub { font-size: 11px; font-weight: 600; letter-spacing: .01em; opacity: .95; line-height: 1.2; }
+  .floating-cta__main { font-size: var(--step--1); font-weight: 700; letter-spacing: .03em; line-height: 1.15; }
+  .floating-cta__sub { font-size: var(--step--2); font-weight: 600; letter-spacing: .01em; opacity: .95; line-height: 1.2; }
   .floating-cta:hover { transform: translateY(-4px) scale(1.06); box-shadow: 0 14px 34px rgba(242,144,108,.55); }
   @media (max-width: 780px) {
     .floating-cta { bottom: 16px; right: 16px; width: 78px; height: 78px; }
     .floating-cta__icon { width: 13px; height: 13px; }
-    .floating-cta__main { font-size: 12px; }
-    .floating-cta__sub { font-size: 9.5px; }
+    .floating-cta__main { font-size: var(--step--1); }
+    .floating-cta__sub { font-size: var(--step--2); }
   }
 </style>
 <a href="./contact.html" class="floating-cta">

@@ -69,6 +69,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/scale.css?v=1" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: "Zen Maru Gothic", sans-serif; background: #FFFEFB; color: #33251a; line-height: 1.75; -webkit-font-smoothing: antialiased; min-height: 100vh; display: flex; flex-direction: column; }
@@ -80,17 +81,17 @@
     .header__logo img { height:32px; width:auto; }
 
     .thanks { flex:1; display:flex; align-items:center; justify-content:center; padding:80px 32px; }
-    .thanks__card { max-width:520px; text-align:center; background:linear-gradient(135deg, var(--teal-light) 0%, var(--coral-light) 100%); border-radius:28px; padding:56px 40px; }
-    .thanks__title { font-size:clamp(1.4rem,3vw,1.8rem); font-weight:700; color:var(--ink); margin-bottom:12px; }
-    .thanks__body { font-size:14px; color:#6b5a4c; line-height:1.9; margin-bottom:28px; }
-    .thanks__btn { display:inline-flex; align-items:center; gap:6px; padding:12px 32px; background:var(--coral); color:#fff; font-size:14px; font-weight:600; border-radius:100px; transition:transform .2s, box-shadow .2s; }
+    .thanks__card { max-width:520px; text-align:center; background:linear-gradient(135deg, var(--teal-light) 0%, var(--coral-light) 100%); border-radius:28px; padding:var(--step-6) 40px; }
+    .thanks__title { font-size:var(--step-2); font-weight:700; color:var(--ink); margin-bottom:var(--step--2); }
+    .thanks__body { font-size:var(--step-0); color:#6b5a4c; line-height:1.9; margin-bottom:var(--step-2); }
+    .thanks__btn { display:inline-flex; align-items:center; gap:6px; padding:var(--step--2) 32px; background:var(--coral); color:#fff; font-size:var(--step-0); font-weight:600; border-radius:100px; transition:transform .2s, box-shadow .2s; }
     .thanks__btn:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(242,144,108,.3); }
 
-    .pg-footer { text-align:center; padding:24px 16px; font-size:11px; color:#bbb; border-top:1px solid rgba(0,0,0,.05); }
+    .pg-footer { text-align:center; padding:var(--step-2) 16px; font-size:var(--step--2); color:#bbb; border-top:1px solid rgba(0,0,0,.05); }
 
     @media (max-width:780px) {
       .thanks { padding:80px 16px; }
-      .thanks__card { padding:40px 24px; border-radius:20px; }
+      .thanks__card { padding:var(--step-4) 24px; border-radius:20px; }
     }
   </style>
 </head>
@@ -255,7 +256,7 @@
 
 <div class="thanks">
   <div class="thanks__card">
-    <h1 class="thanks__title">お問い合わせ<br>ありがとうございます。</h1>
+    <h1 class="thanks__title">お問い合わせ<br>ありがとう<wbr>ございます。</h1>
     <p class="thanks__body" id="thanks-body">内容を確認のうえ、通常2〜3営業日以内に<br>担当者よりご連絡いたします。</p>
     <a href="/" class="thanks__btn">トップに戻る ›</a>
   </div>
@@ -308,14 +309,14 @@
     width: 16px; height: 16px;
     margin-top: 3px;
   }
-  .floating-cta__main { font-size: 14px; font-weight: 700; letter-spacing: .03em; line-height: 1.15; }
-  .floating-cta__sub { font-size: 11px; font-weight: 600; letter-spacing: .01em; opacity: .95; line-height: 1.2; }
+  .floating-cta__main { font-size: var(--step--1); font-weight: 700; letter-spacing: .03em; line-height: 1.15; }
+  .floating-cta__sub { font-size: var(--step--2); font-weight: 600; letter-spacing: .01em; opacity: .95; line-height: 1.2; }
   .floating-cta:hover { transform: translateY(-4px) scale(1.06); box-shadow: 0 14px 34px rgba(242,144,108,.55); }
   @media (max-width: 780px) {
     .floating-cta { bottom: 16px; right: 16px; width: 78px; height: 78px; }
     .floating-cta__icon { width: 13px; height: 13px; }
-    .floating-cta__main { font-size: 12px; }
-    .floating-cta__sub { font-size: 9.5px; }
+    .floating-cta__main { font-size: var(--step--1); }
+    .floating-cta__sub { font-size: var(--step--2); }
   }
 </style>
 <a href="./contact.html" class="floating-cta">
