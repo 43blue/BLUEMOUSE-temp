@@ -533,6 +533,13 @@
       28% { transform:translateY(0) scale(1.06,.9); }
       36% { transform:scale(.98,1.03); }
     }
+    /* 地図のブル：西小学校の前から会場まで、三輪車のブルが道の上をゆっくり走ってくる（2026-12-08 43さん「西小学校から、会場までブルをゆっくり歩かせることはできる？」）。
+       歩くコマのあるブルの絵は無いので、HP の読み込み画面と同じ三輪車のブル（/chara/sanrinsha_loader.png、8コマを縦に並べた1枚・同じ絵なので読み込みも1回）を使う。
+       動かすのは下のスクリプト（道の角の点を順に、こぐ速さ＝前輪が1秒に1回転する速さで進む）。ここに書いた場所は、着いたときの場所＝
+       スクリプトが動かない・「動きを減らす」設定のときは、会場の小屋の右上の道に止まっている。足元（車輪の下）を道の真ん中に合わせる。
+       大きさは地図の幅の 9%（スマホで約32px、パソコンで約53px）。狭い幅でも顔が分かるよう、32px より小さくしない */
+    .venue__bull { position:absolute; left:48.492%; top:82.982%; width:max(9%, 32px); aspect-ratio:410 / 551; overflow:hidden; transform:translate(-50%, -99.2%); pointer-events:none; }
+    .venue__bull img { display:block; width:100%; height:auto; max-width:none; }
     .venue__btn { margin-top:var(--step-0); text-align:center; }
     .venue__btn a { display:inline-block; background:#fff; color:#000; font-size:14px; font-weight:700; letter-spacing:.06em; border-radius:99px; padding:var(--step--2) var(--step-2); transition:transform .2s, box-shadow .2s; }
     .venue__btn a:hover { transform:translateY(-2px); box-shadow:0 6px 16px rgba(0,0,0,.12); }
@@ -1103,6 +1110,7 @@
     <div class="venue__map">
       <img src="./img/map.webp?v=3" width="1094" height="711" alt="会場の地図。西バイパスの東、辰巳公園の近く。北に西小学校、東に問屋町。近くにファミリーマートとセブン-イレブン" loading="lazy" />
       <img class="venue__tent" src="./img/map_tent.webp" width="105" height="99" alt="" aria-hidden="true" loading="lazy" />
+      <span class="venue__bull" aria-hidden="true"><img src="/chara/sanrinsha_loader.png" width="410" height="4408" alt="" loading="lazy" /></span>
     </div>
     <p class="venue__btn"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%96%E3%83%AB%E3%83%BC%E3%83%9E%E3%82%A6%E3%82%B9%EF%BC%88%E3%83%AA%E3%83%88%E3%83%AB%EF%BC%89%E8%BE%B0%E5%B7%B3" target="_blank" rel="noopener">Google マップでひらく ›</a></p>
   </section>
@@ -1474,6 +1482,62 @@
   }
   window.addEventListener('scroll', sweep, { passive: true });
   window.addEventListener('resize', sweep);
+})();
+</script>
+<script>
+// 地図のブル：西小学校の前 → 角を下へ → 辰巳公園の上の道を左へ → 会場の横の道を下へ → 会場の小屋の右上で止まる。
+// 止まったら一度ぴょんと跳ね、消えて、また学校の前から。地図が画面に見えている間だけ動かす（見えたら学校の前から始める）。
+// 道の角の点は、地図の絵（1094×711）で白い道の真ん中を測った値。％は地図の幅・高さに対する割合
+(function () {
+  var b = document.querySelector('.venue__bull');
+  if (!b || !window.requestAnimationFrame || !('IntersectionObserver' in window)) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var img = b.querySelector('img');
+  var MW = 1094, MH = 711;
+  var PTS = [[690, 160], [598, 165], [609, 516.5], [531, 516.5], [530.5, 590]];   // 学校の前 → 角 → 角 → 角 → 会場の横
+  var SPEED = 61.6;      // 地図の絵の上で1秒に進む量。前輪（直径 約19.6）が1秒に1回転する速さ
+  var FRAME = 0.125;     // 1コマ 0.125秒（8コマで1回転＝読み込み画面と同じ）
+  var FADE = 0.4, STAY = 2.6, GAP = 0.6, HOP0 = 0.3, HOP1 = 0.9;
+  var seg = [], total = 0;
+  for (var i = 1; i < PTS.length; i++) {
+    var d = Math.hypot(PTS[i][0] - PTS[i - 1][0], PTS[i][1] - PTS[i - 1][1]);
+    seg.push(d); total += d;
+  }
+  var RIDE = total / SPEED, LOOP = RIDE + STAY + FADE + GAP;
+  function at(dist) {
+    for (var i = 0; i < seg.length; i++) {
+      if (dist <= seg[i] || i === seg.length - 1) {
+        var k = Math.min(1, dist / seg[i]), a = PTS[i], c = PTS[i + 1];
+        return [a[0] + (c[0] - a[0]) * k, a[1] + (c[1] - a[1]) * k];
+      }
+      dist -= seg[i];
+    }
+  }
+  var t0 = 0, raf = 0;
+  function draw(now) {
+    var t = ((now - t0) / 1000) % LOOP, p, f = 0, op = 1, hop = 0;
+    if (t < RIDE) {
+      p = at(t * SPEED); f = Math.floor(t / FRAME) % 8;
+      if (t < FADE) op = t / FADE;
+    } else {
+      p = PTS[PTS.length - 1]; var u = t - RIDE;
+      if (u > HOP0 && u < HOP1) hop = Math.sin((u - HOP0) / (HOP1 - HOP0) * Math.PI) * 12;   // 体の高さの12%だけ跳ねる
+      if (u >= STAY) op = Math.max(0, 1 - (u - STAY) / FADE);
+    }
+    b.style.left = (p[0] / MW * 100) + '%';
+    b.style.top = (p[1] / MH * 100) + '%';
+    b.style.opacity = op;
+    b.style.transform = 'translate(-50%, ' + (-99.2 - hop) + '%)';
+    img.style.transform = 'translateY(' + (-12.5 * f) + '%)';
+    raf = requestAnimationFrame(draw);
+  }
+  b.style.opacity = 0;
+  new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (e.isIntersecting && !raf) { t0 = performance.now(); raf = requestAnimationFrame(draw); }
+      else if (!e.isIntersecting && raf) { cancelAnimationFrame(raf); raf = 0; b.style.opacity = 0; }
+    });
+  }, { threshold: 0.3 }).observe(b.parentNode);
 })();
 </script>
 </body>
