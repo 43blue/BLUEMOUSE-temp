@@ -397,7 +397,10 @@
     .kitchen { position:relative; border:2px solid #fff; padding:calc(9cqw) 4cqw 0; margin-top:4cqw; }
     .kitchen .frame__h { position:absolute; left:5cqw; top:0; transform:translateY(-50%); width:58cqw; background:var(--teal); padding:0 2cqw; box-sizing:content-box; margin-left:-2cqw; }
     .k-line { display:none; }
-    .k-chowder { width:calc(100% + 9cqw); max-width:none; margin:0 -9cqw 0 0; }
+    /* クラムチャウダー（スマホ〜1023px）：写真の中で器とパンが描かれているのは横 29〜897px（900px 中）。
+       描かれた部分を、下の白い線と同じ幅にぴったり合わせて、枠の真ん中に置く（width＝900/868、左右の margin で透明な余白を外に出す）。
+       （前は右へ 9cqw はみ出させていて、iPhone で右にずれて見えた。2026-12-08 43さん「クラムチャウダーセンターからずれている」） */
+    .k-chowder { width:103.687%; max-width:none; margin:0 -0.346% 0 -3.341%; }
     .kitchen .k-s-chowder { display:block; height:2px; background:#fff; margin:1cqw 0 2.4cqw; }
     .k-n-chowder { width:calc(var(--w) * 100cqw / 1130); }
     .k-items { display:grid; grid-template-columns:1.45fr 1fr 1fr; column-gap:3cqw; align-items:end; margin-top:5cqw; }
@@ -537,10 +540,11 @@
        歩くコマのあるブルの絵は無いので、HP の読み込み画面と同じ三輪車のブル（/chara/sanrinsha_loader.png、8コマを縦に並べた1枚・同じ絵なので読み込みも1回）を使う。
        動かすのは下のスクリプト（道の角の点を順に、こぐ速さ＝前輪が1秒に1回転する速さで進む）。ここに書いた場所は、着いたときの場所＝
        スクリプトが動かない・「動きを減らす」設定のときは、会場の小屋の右上の道に止まっている。足元（車輪の下）を道の真ん中に合わせる。
-       大きさは地図の幅の 9%（スマホで約32px、パソコンで約53px）。狭い幅でも顔が分かるよう、32px より小さくしない */
+       大きさは地図の幅の 11.448%（スマホで約41px、パソコンで約67px）。狭い幅でも顔が分かるよう、40.7px より小さくしない。
+       （はじめ 9%・32px → 12-08 43さん「もう一段大きく」で 1.272 倍。地図の上を進む速さは変えず、こぐ速さを 1/1.272 にして、車輪が滑って見えないようにした） */
     /* 枠の高さは aspect-ratio ではなく「上の余白＝幅の 551/410」で作る。iPhone の Safari で aspect-ratio が効かず、
        枠が8コマ分の高さになって、ブルが縦に8つ並んで見えた（2026-12-08 43さんのスマホの写真）。絵は枠の中に重ねて、はみ出しを切る */
-    .venue__bull { position:absolute; left:48.492%; top:82.982%; width:max(9%, 32px); height:0; padding-top:max(12.0951%, 43.004px); overflow:hidden; transform:translate(-50%, -99.2%); pointer-events:none; }
+    .venue__bull { position:absolute; left:48.492%; top:82.982%; width:max(11.448%, 40.704px); height:0; padding-top:max(15.385%, 54.702px); overflow:hidden; transform:translate(-50%, -99.2%); pointer-events:none; }
     .venue__bull img { position:absolute; left:0; top:0; display:block; width:100%; height:auto; max-width:none; }
     .venue__btn { margin-top:var(--step-0); text-align:center; }
     .venue__btn a { display:inline-block; background:#fff; color:#000; font-size:14px; font-weight:700; letter-spacing:.06em; border-radius:99px; padding:var(--step--2) var(--step-2); transition:transform .2s, box-shadow .2s; }
@@ -1497,8 +1501,8 @@
   var img = b.querySelector('img');
   var MW = 1094, MH = 711;
   var PTS = [[690, 160], [598, 165], [609, 516.5], [531, 516.5], [530.5, 590]];   // 学校の前 → 角 → 角 → 角 → 会場の横
-  var SPEED = 61.6;      // 地図の絵の上で1秒に進む量。前輪（直径 約19.6）が1秒に1回転する速さ
-  var FRAME = 0.125;     // 1コマ 0.125秒（8コマで1回転＝読み込み画面と同じ）
+  var SPEED = 61.6;      // 地図の絵の上で1秒に進む量（はじめの大きさで、前輪が1秒に1回転する速さ）。大きくしても着くまでの時間は同じ
+  var FRAME = 0.159;     // 1コマ 0.159秒（8コマで約1.27秒に1回転）。絵を 1.272 倍にしたので、こぐ速さを 1/1.272 にして進む速さと合わせた
   var FADE = 0.4, STAY = 2.6, GAP = 0.6, HOP0 = 0.3, HOP1 = 0.9;
   var seg = [], total = 0;
   for (var i = 1; i < PTS.length; i++) {
