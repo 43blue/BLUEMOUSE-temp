@@ -391,6 +391,9 @@
     .k-shelf { display:block; align-self:stretch; height:2px; background:#fff; margin:0 0 2.4cqw; }
     .k-name { width:calc(var(--w) * 100cqw / 1130); }
     .k-truck { width:52cqw; margin:6cqw 0 -9cqw -6cqw; position:relative; }
+    /* 1列のとき（1023px まで）、キッチンカーは枠の下に 9cqw はみ出すので、その分だけ枠の下をあけ、
+       車からぬりえの見出しまでを、ほかの区切りと同じ間（--step-5）にする（2026-12-08 43さん「オーシャンカーと塗り絵セクションもう少し離して」。前は 8〜24px） */
+    @media (max-width:1023px) { .kitchen { margin-bottom:9cqw; } }
 
     /* 消防車とキッチンカーを動かす。
        ①画面に少し入ったら走ってきて、ゆっくり止まる（止まるとき前に少しつんのめる）。画面の外に出て、また入ってきたら、もう一度走ってくる。
