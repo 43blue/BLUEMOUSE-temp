@@ -520,8 +520,9 @@
     .venue__map { margin-top:var(--step-0); position:relative; }
     .venue__map > img:first-child { display:block; width:100%; }
     /* 地図の会場のサーカス小屋：地図の絵から小屋だけ切り分けて重ね、ときどき「ぴょん」と跳ねる（2026-12-08 43さん「会場のサーカス小屋をアニメーションさせて」）。
-       「会場」の札も同じ日に一段小さくした（1/1.272。地図の絵に描き直してある）。作り方：~/キャラ（ブル）/Claude/チラシ/地図_横長/web_会場とテント_1208/ */
-    .venue__tent { position:absolute; left:37.843%; top:85%; width:9.598%; max-width:none; transform-origin:50% 100%; pointer-events:none; }
+       「会場」の札も同じ日に一段小さくした（1/1.272。地図の絵に描き直してある）。作り方：~/キャラ（ブル）/Claude/チラシ/地図_横長/web_会場とテント_1208/ 
+       同じ日の午後 43さん「会場のテントもう一段大きく」→ 小屋を 1.272 倍に。場所を作るため、地図の下を 31 行のばし（711 行に）、札を左へ 26・下へ 15 ずらした（作り方：同じ地図_横長の web_テント一段大きく_1208/split2.py） */
+    .venue__tent { position:absolute; left:35.283%; top:82.138%; width:12.208%; max-width:none; transform-origin:50% 100%; pointer-events:none; }
     @media (prefers-reduced-motion:no-preference) {
       .venue__tent { animation:tent-hop 2.6s ease-in-out infinite; }
     }
@@ -1100,7 +1101,7 @@
     <p class="venue__text">駐車場は8台です。<br>できるだけ<span class="nb">徒歩・自転車で</span><span class="nb">お越しください</span></p>
     <p class="venue__small">近くのコインパーキングも<span class="nb">ご利用いただけます</span></p>
     <div class="venue__map">
-      <img src="./img/map.webp?v=2" width="1094" height="680" alt="会場の地図。西バイパスの東、辰巳公園の近く。北に西小学校、東に問屋町。近くにファミリーマートとセブン-イレブン" loading="lazy" />
+      <img src="./img/map.webp?v=3" width="1094" height="711" alt="会場の地図。西バイパスの東、辰巳公園の近く。北に西小学校、東に問屋町。近くにファミリーマートとセブン-イレブン" loading="lazy" />
       <img class="venue__tent" src="./img/map_tent.webp" width="105" height="99" alt="" aria-hidden="true" loading="lazy" />
     </div>
     <p class="venue__btn"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%96%E3%83%AB%E3%83%BC%E3%83%9E%E3%82%A6%E3%82%B9%EF%BC%88%E3%83%AA%E3%83%88%E3%83%AB%EF%BC%89%E8%BE%B0%E5%B7%B3" target="_blank" rel="noopener">Google マップでひらく ›</a></p>
