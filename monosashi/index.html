@@ -462,6 +462,30 @@
       padding:var(--step--1) 0 var(--step--3); margin:4px calc(var(--gutter) * -1) 0; --nw:30cqw; --ng:var(--step--1); }
     .nurie__track { display:flex; width:max-content; }
     .nurie__track > a { flex:0 0 auto; width:var(--nw); margin-right:var(--ng); }
+    /* ぬりえの窓：絵をおすと開く（下のスクリプト）。「印刷する」は、このページから印刷用の大きい絵（表・裏）だけを刷る。
+       PDF を開かずに済むので、スマホでもそのまま印刷の画面が出る。「ダウンロード（PDF）」は端末に保存する */
+    .nd { width:min(340px, calc(100% - 32px)); max-height:calc(100% - 32px); margin:auto; padding:var(--step-1) var(--step-0) var(--step-0);
+      border:0; border-radius:var(--step--1); background:var(--cream); color:var(--ink); text-align:center; overflow-y:auto; }
+    .nd::backdrop { background:rgba(0,0,0,.55); }
+    .nd__close { position:absolute; top:4px; right:4px; width:44px; height:44px; border:0; background:none; font:inherit; font-size:26px; line-height:1; color:#000; cursor:pointer; }
+    .nd__img { display:block; width:auto; height:min(284px, 40vh); aspect-ratio:420/596; margin:0 auto; background:#fff; box-shadow:0 2px 10px rgba(0,0,0,.15); }
+    .nd__title { margin-top:var(--step--1); font-size:15px; font-weight:700; letter-spacing:.06em; }
+    .nd__name { font-size:12.5px; line-height:1.6; }
+    .nd__btns { display:flex; flex-direction:column; gap:var(--step--2); margin-top:var(--step--1); }
+    .nd__btns > * { display:block; width:100%; border-radius:99px; padding:var(--step--2) 0; font:inherit; font-size:14px; font-weight:700; letter-spacing:.06em; line-height:1.6; cursor:pointer; }
+    .nd__print { border:0; background:var(--teal); color:#000; }
+    .nd__print:disabled { opacity:.6; cursor:wait; }
+    .nd__dl { border:1.5px solid rgba(0,0,0,.25); background:#fff; color:#000; }
+    .nd__note { margin-top:var(--step--2); font-size:12px; line-height:1.7; }
+    .nurie-print { display:none; }
+    /* 窓が開いている間に印刷すると、ぬりえの表・裏だけが1枚ずつ刷られる（窓を閉じているときは、ふつうにページが刷られる） */
+    @media print {
+      html.nd-on, html.nd-on body { background:#fff !important; }
+      html.nd-on body > *:not(.nurie-print) { display:none !important; }
+      html.nd-on .nurie-print { display:block !important; }
+      .nurie-print img { display:block; width:100%; height:auto; break-after:page; page-break-after:always; }
+      .nurie-print img:last-child { break-after:auto; page-break-after:auto; }
+    }
 
     /* 会場 */
     .venue__dl { display:grid; grid-template-columns:auto 1fr; column-gap:1.2em; row-gap:2px; font-size:14.5px; font-weight:500; letter-spacing:.05em; line-height:1.7; }
@@ -1012,7 +1036,7 @@
   <section class="nurie fade-in" aria-labelledby="nurie-h">
     <h2 class="nurie__h" id="nurie-h"><img src="./img/h_nurie1.webp" width="496" height="85" alt="ぬりえを ぬって" /> <img src="./img/h_nurie2.webp" width="366" height="87" alt="もってきてね" /></h2>
     <p class="nurie__text">もってきた ぬりえは、<span class="nb">12月25日まで</span><br>2階の窓に <span class="nb">外向きに飾ります</span></p>
-    <p class="nurie__small">ぬれなかったときは、<span class="nb">当日 会場でも ぬれます</span><br>絵をおすと、<span class="nb">印刷用の紙（A5・両面・PDF）が</span><span class="nb">ひらきます</span></p>
+    <p class="nurie__small">ぬれなかったときは、<span class="nb">当日 会場でも ぬれます</span><br>絵をおすと、<span class="nb">印刷・ダウンロードが</span><span class="nb">できます</span></p>
     <div class="nurie__list">
       <a href="./nurie/nurie1.pdf?v=2" target="_blank" rel="noopener"><img src="./nurie/nurie1_s.webp?v=2" width="420" height="596" alt="ぬりえ1：くつしたから出られないブルーマウス" loading="lazy" />ぬりえ 1</a>
       <a class="r" href="./nurie/nurie2.pdf?v=2" target="_blank" rel="noopener"><img src="./nurie/nurie2_s.webp?v=2" width="420" height="596" alt="ぬりえ2：じぶんがプレゼントになったブルーマウス" loading="lazy" />ぬりえ 2</a>
@@ -1076,6 +1100,21 @@
   </div>
   <p class="footer__bottom">© BLUE MOUSE All Rights Reserved.</p>
 </footer>
+
+<!-- ぬりえの窓（絵をおすと開く）。スクリプトが動かないときは、絵をおすと前と同じく PDF がひらく -->
+<dialog class="nd" id="nurie-dialog" aria-labelledby="nd-title">
+  <button class="nd__close" type="button" aria-label="とじる">×</button>
+  <img class="nd__img" src="./nurie/nurie1_s.webp?v=2" width="420" height="596" alt="" loading="lazy" />
+  <p class="nd__title" id="nd-title">ぬりえ</p>
+  <p class="nd__name"></p>
+  <div class="nd__btns">
+    <button class="nd__print" type="button">印刷する</button>
+    <a class="nd__dl" href="./nurie/nurie1.pdf?v=2" download>ダウンロード（PDF）</a>
+  </div>
+  <p class="nd__note">A5・2ページ。<span class="nb">両面で印刷すると、</span><span class="nb">うらにも同じ絵が入ります</span></p>
+</dialog>
+<!-- 印刷するときだけ使う、ぬりえの大きい絵（表・裏）。画面には出ない。中身はスクリプトが入れる -->
+<div class="nurie-print" aria-hidden="true"></div>
 
 <script>
 (function () {
@@ -1243,7 +1282,7 @@
   function tick(t) {
     var dt = prev ? Math.min(t - prev, 100) : 0;
     prev = t;
-    var paused = touching || hovering || keyFocus || !visible || (t - lastUser < IDLE);
+    var paused = touching || hovering || keyFocus || !visible || (t - lastUser < IDLE) || document.documentElement.classList.contains('nd-on');
     if (paused) {
       wasPaused = true;
     } else {
@@ -1258,6 +1297,74 @@
   var timer;
   window.addEventListener('resize', function () { clearTimeout(timer); timer = setTimeout(measure, 200); });
   requestAnimationFrame(tick);
+})();
+
+// ぬりえの窓：絵をおすと開き、「印刷する」「ダウンロード（PDF）」を選べる。
+// 印刷は、印刷用の大きい絵（表・裏の2ページ、300dpi の PNG）を窓を開いた時点で読み始め、そろったら印刷の画面を出す。
+// 窓が使えない古いブラウザでは何もしない（絵をおすと、前と同じく PDF がひらく）。Ctrl・⌘ を押しながらのクリックもそのまま
+(function () {
+  var list = document.querySelector('.nurie__list');
+  var dlg = document.getElementById('nurie-dialog');
+  var box = document.querySelector('.nurie-print');
+  if (!list || !dlg || !box || typeof dlg.showModal !== 'function') return;
+  var NAMES = { 1: 'くつした', 2: 'プレゼント', 3: 'ツリー', 4: 'ゆきだるま', 5: 'マフラー' };   // 保存するときのファイル名
+  var root = document.documentElement;
+  var view = dlg.querySelector('.nd__img'), title = dlg.querySelector('.nd__title'), name = dlg.querySelector('.nd__name');
+  var btn = dlg.querySelector('.nd__print'), dl = dlg.querySelector('.nd__dl');
+  var pages = [], want = false;
+
+  function ready() { return pages.length === 2 && pages.every(function (im) { return im.complete && im.naturalWidth > 0; }); }
+  function idle() { want = false; btn.disabled = false; btn.textContent = '印刷する'; }
+  function go() { idle(); window.print(); }
+
+  function open(a) {
+    var m = /nurie(\d)\.pdf/.exec(a.getAttribute('href') || '');
+    if (!m) return false;
+    var n = m[1], thumb = a.querySelector('img'), alt = thumb ? thumb.alt : '';
+    title.textContent = 'ぬりえ ' + n;
+    name.textContent = alt.indexOf('：') >= 0 ? alt.slice(alt.indexOf('：') + 1) : '';
+    view.src = thumb ? (thumb.currentSrc || thumb.src) : '';
+    view.alt = alt;
+    dl.href = a.getAttribute('href');
+    dl.setAttribute('download', 'ブルーマウスのぬりえ' + n + '_' + (NAMES[n] || '') + '.pdf');
+    box.innerHTML = '';
+    pages = [1, 2].map(function (p) {
+      var im = new Image();
+      im.alt = '';
+      im.src = './nurie/nurie' + n + '_p' + p + '.png';
+      box.appendChild(im);
+      im.addEventListener('load', function () {
+        if (p === 1 && pages[0] === im && dlg.open) view.src = im.src;   // 窓の絵も、くっきりした大きい絵に替える
+        if (want && ready()) go();
+      });
+      im.addEventListener('error', function () {
+        if (want && pages.indexOf(im) >= 0) { idle(); window.open(dl.href, '_blank'); }   // 読めなかったときは PDF を開く
+      });
+      return im;
+    });
+    idle();
+    root.classList.add('nd-on');
+    dlg.showModal();
+    return true;
+  }
+
+  list.addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest ? e.target.closest('a') : null;
+    if (a && list.contains(a) && open(a)) e.preventDefault();
+  });
+  btn.addEventListener('click', function () {
+    if (ready()) { go(); return; }
+    want = true; btn.disabled = true; btn.textContent = '準備しています…';
+  });
+  dlg.querySelector('.nd__close').addEventListener('click', function () { dlg.close(); });
+  // 窓の外（暗いところ）をおしたら閉じる。窓の中の余白をおしたときは閉じない
+  dlg.addEventListener('click', function (e) {
+    if (e.target !== dlg) return;
+    var r = dlg.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dlg.close();
+  });
+  dlg.addEventListener('close', function () { idle(); root.classList.remove('nd-on'); });
 })();
 
 // 消防車とキッチンカー：車が画面に1割入ったら動き出し、ゆっくり止まる。消防車は奥から近づき、キッチンカーは右から走ってくる。
