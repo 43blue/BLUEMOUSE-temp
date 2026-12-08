@@ -95,6 +95,8 @@
     .header__nav { display:flex; align-items:center; gap:var(--step-2); }
     .header__link { font-size:var(--step--1); font-weight:500; letter-spacing:.06em; color:#7d6d60; transition:color .2s; }
     .header__link:hover { color:var(--teal); }
+    /* ものさしマルシェ（毎月の催し）。日付のバッジはハンバーガーの .mn-badge と同じイエロー＝情報ラベル */
+    .header__link--event { display:inline-flex; align-items:center; gap:6px; color:#33251a; font-weight:600; white-space:nowrap; }
         .header__cta { display:inline-flex; align-items:center; padding:8px 20px; background:var(--coral); color:#fff; font-size:var(--step--1); font-weight:600; border-radius:100px; transition:background .2s; cursor:pointer; }
     .header__cta:hover { background:#e87e59; }
     .header__cta-wrap { position:relative; }
@@ -115,7 +117,7 @@
     .mobile-nav { display:flex; position:fixed; top:60px; left:0; right:0; bottom:0; background:rgba(255,254,251,.98); backdrop-filter:blur(16px); z-index:200; flex-direction:column; align-items:center; justify-content:center; gap:var(--step-2); opacity:0; visibility:hidden; transform:translateY(-8px); pointer-events:none; transition:opacity .4s ease, transform .4s ease, visibility 0s linear .4s; }
     .mobile-nav.is-open { opacity:1; visibility:visible; transform:translateY(0); pointer-events:auto; transition:opacity .4s ease, transform .4s ease, visibility 0s linear 0s; }
     .mobile-nav a { font-size:var(--step-0); color:#8a7a6e; letter-spacing:.08em; }
-    /* 期間限定の相談会LP。イエロー＝情報ラベル（コーラルはお問い合わせ＝行動色なので使わない）。
+    /* 期間限定の催し（8〜9月の相談会、12月からのものさしマルシェ）。イエロー＝情報ラベル（コーラルはお問い合わせ＝行動色なので使わない）。
        放デイ・プライバシーのページには --yellow を持たせていないため、ここは直値で指定する */
     .mobile-nav a.mn-link--campaign { position:relative; display:inline-flex; align-items:center; color:#33251a; font-weight:600; }
     /* バッジは絶対配置で流れから外す。インラインだとバッジ幅ぶんラベルが右へ38.6pxずれ、
@@ -192,14 +194,17 @@
       /* ヘッダーのナビは何文字でも折り返させない */
       .header__link, .header__cta { white-space: nowrap; }
     }
-    @media (min-width: 781px) and (max-width: 1024px) {
-      /* 狭いPC・タブレット横ではヘッダーの間隔を詰めて1行を保証する */
+    @media (min-width: 781px) and (max-width: 1279px) {
+      /* 狭いPC・タブレット横ではヘッダーの間隔を詰めて1行を保証する
+         （2026-12-08 ヘッダーに「ものさしマルシェ」を足したので、1024px → 1279px に広げた） */
       .header { padding: 0 20px; }
       .header__nav { gap: var(--step-0); }
     }
     /* 781〜959px（タブレットの横向きなど）は、メニューが1行に収まらず、ロゴが横につぶれていた。
        この幅ではスマホと同じく、メニューをボタンの中にしまう（2026-12-08 文字の物差しの導入時） */
-    @media (min-width: 781px) and (max-width: 959px) {
+    /* 2026-12-08 ヘッダーに「ものさしマルシェ」を足した。トップページは 1180px 未満だと1行に収まらない（実測）ため、
+       どのページも 1179px まではメニューをボタンの中にしまう（ページを移ってもヘッダーの形が変わらないように、全ページ同じ幅） */
+    @media (min-width: 781px) and (max-width: 1179px) {
       .header__nav { display: none; }
       .header__burger { display: flex; }
     }
@@ -373,6 +378,7 @@
     <a href="./afterschool.html" class="header__link">放課後等デイサービス</a>
     <a href="./visit.html" class="header__link">保育所等訪問支援</a>
     <a href="./recruit.html" class="header__link">採用情報</a>
+        <a href="./monosashi/" class="header__link header__link--event"><span class="mn-badge">12.12</span>ものさしマルシェ</a>
         <div class="header__cta-wrap">
       <span class="header__cta">お問い合わせ ›</span>
       <div class="header__cta-drop">
@@ -392,6 +398,7 @@
   <a href="./afterschool.html" class="mn-link">放課後等デイサービス</a>
   <a href="./visit.html" class="mn-link">保育所等訪問支援</a>
   <a href="./recruit.html" class="mn-link">採用情報</a>
+  <a href="./monosashi/" class="mn-link mn-link--campaign"><span class="mn-badge">12.12</span>ものさしマルシェ</a>
   <a href="./contact.html" class="mn-link" style="color:var(--coral); font-weight:600;">お問い合わせ</a>
   <a class="mn-insta" href="https://www.instagram.com/blue_mouse_okayama/" target="_blank" rel="noopener" aria-label="Instagram">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg>
@@ -482,6 +489,7 @@
         <li><a href="./child.html">児童発達支援事業</a></li>
         <li><a href="./afterschool.html">放課後等デイサービス</a></li>
         <li><a href="./recruit.html">採用情報</a></li>
+        <li><a href="./monosashi/">ものさしマルシェ</a></li>
         <li><a href="./contact.html">お問い合わせ</a></li>
         <li><a href="./privacy.html">プライバシーポリシー</a></li>
       </ul>
