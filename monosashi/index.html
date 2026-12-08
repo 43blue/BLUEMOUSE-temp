@@ -399,6 +399,7 @@
     .k-line { display:none; }
     /* クラムチャウダー（スマホ〜1023px）：写真の中で器とパンが描かれているのは横 29〜897px（900px 中）。
        描かれた部分を、下の白い線と同じ幅にぴったり合わせて、枠の真ん中に置く（width＝900/868、左右の margin で透明な余白を外に出す）。
+       12-08 43さん「バケットの上部がみ切れている」→ チラシの切り抜きの上端でパンの頭が切れていたので、上を広げて切り抜き直した（900×853、chowder.webp?v=2）。
        （前は右へ 9cqw はみ出させていて、iPhone で右にずれて見えた。2026-12-08 43さん「クラムチャウダーセンターからずれている」） */
     .k-chowder { width:103.687%; max-width:none; margin:0 -0.346% 0 -3.341%; }
     .kitchen .k-s-chowder { display:block; height:2px; background:#fff; margin:1cqw 0 2.4cqw; }
@@ -617,7 +618,7 @@
       .k-coffee { left:29.927%; top:57.143%; width:8.212%; }
       .k-n-coffee { left:19.672%; top:66.923%; width:8.431%; }
       .k-s-coffee { left:19.854%; top:71.923%; width:19.343%; }
-      .k-chowder { left:30.839%; top:-3.022%; width:69.161%; z-index:1; }
+      .k-chowder { left:30.839%; top:-7.073%; width:69.161%; z-index:1; }   /* 12-08 パンの頭が切れていたので、チラシから上を広げて切り抜き直した（818→853px）。器の位置は前と同じ */
       .kitchen .k-s-chowder { left:31.022%; top:92.088%; width:56.204%; height:2px; }
       .k-n-chowder { left:31.135%; top:86.63%; width:17.044%; z-index:1; }
       .k-truck { left:0.912%; top:76.374%; width:25.730%; z-index:2; }
@@ -1077,7 +1078,7 @@
     <div class="kitchen">
       <h2 class="frame__h k-h" id="kitchen-h"><img src="./img/h_kitchen.webp" width="731" height="89" alt="キッチンカー OCEAN" /></h2>
       <span class="k-line k-line--l" aria-hidden="true"></span><span class="k-line k-line--t" aria-hidden="true"></span><span class="k-line k-line--r" aria-hidden="true"></span><span class="k-line k-line--b" aria-hidden="true"></span>
-      <img class="k-chowder" src="./img/chowder.webp" width="900" height="818" alt="" loading="lazy" />
+      <img class="k-chowder" src="./img/chowder.webp?v=2" width="900" height="853" alt="" loading="lazy" />
       <span class="k-line k-s-chowder" aria-hidden="true"></span>
       <img class="k-n-chowder" src="./img/n_chowder.webp" width="423" height="61" style="--w:467" alt="クラムチャウダー" />
       <ul class="k-items">
