@@ -291,6 +291,8 @@
     .mv > img { width:100%; }
     .mv__p { position:absolute; max-width:none; pointer-events:none; }
     .mv__p img { width:100%; max-width:none; }
+    /* イルカは桶の前の壁の上の線（ふち）で切る。沈んでも、桶の壁や桶の下からは絶対に見えない（12-08 43さん「イルカが桶の下から出てきている」） */
+    .mv__clip { position:absolute; inset:0; pointer-events:none; }
     .mv-db1, .mv-db2, .mv-db3, .mv-drop1, .mv-drop2, .mv-dot { opacity:0; }
     @media (prefers-reduced-motion:no-preference) {
       .mv-poi { animation:mv-poi 2.4s ease-in-out infinite; }
@@ -319,10 +321,11 @@
       59% { transform:translate(-26%,250%) scale(.9); animation-timing-function:ease-in; } 65% { opacity:1; transform:translate(-47%,393%) scale(.8); } 65.1%,100% { opacity:0; transform:translate(-47%,393%) scale(.8); } }
     @keyframes mv-drop2 { 0%,53.4% { opacity:0; transform:translate(266%,279%) scaleX(-1) scale(.6); } 53.5% { opacity:1; transform:translate(266%,279%) scaleX(-1) scale(.6); animation-timing-function:ease-out; }
       59.5% { transform:translate(347%,136%) scaleX(-1) scale(.9); animation-timing-function:ease-in; } 65.5% { opacity:1; transform:translate(395%,279%) scaleX(-1) scale(.8); } 65.6%,100% { opacity:0; transform:translate(395%,279%) scaleX(-1) scale(.8); } }
-    /* イルカ：少し沈んでから跳び上がり（頭が上）、頭から潜って、しばらくしてゆっくり顔を出す */
+    /* イルカ：少し沈んでから跳び上がり（頭が上）、頭から潜って、しばらくしてゆっくり顔を出す。
+       潜る深さはイルカの背の高さの7割（12-08 に10割から減らした。7割で手前のボールと桶の壁の後ろに隠れきる） */
     @keyframes mv-dolphin { 0%,52%,96%,100% { transform:none; } 56% { transform:translateY(16%); animation-timing-function:cubic-bezier(.2,.7,.4,1); }
       62% { transform:translateY(-78%) rotate(14deg); } 66% { transform:translateY(-96%) rotate(2deg); animation-timing-function:cubic-bezier(.5,0,.8,.4); }
-      71% { transform:translateY(-35%) rotate(-16deg); animation-timing-function:ease-in; } 75%,84% { transform:translateY(100%) rotate(-4deg); } }
+      71% { transform:translateY(-35%) rotate(-16deg); animation-timing-function:ease-in; } 75%,84% { transform:translateY(70%) rotate(-4deg); } }
     /* イルカが潜ったところで、ボールが3つ跳ねる */
     @keyframes mv-db1 { 0%,72.9% { opacity:0; transform:translateY(30%); } 73% { opacity:1; transform:translateY(30%); } 77% { transform:translate(35%,-110%); animation-timing-function:ease-in; } 81.5% { opacity:1; transform:translate(60%,75%); } 81.6%,100% { opacity:0; transform:translate(60%,75%); } }
     @keyframes mv-db2 { 0%,73.4% { opacity:0; transform:translateY(30%); } 73.5% { opacity:1; transform:translateY(30%); } 77.5% { transform:translate(-45%,-95%); animation-timing-function:ease-in; } 82% { opacity:1; transform:translate(-80%,75%); } 82.1%,100% { opacity:0; transform:translate(-80%,75%); } }
@@ -848,62 +851,62 @@
   <section class="play fade-in" aria-labelledby="play-h">
     <h2 class="sr-only" id="play-h">あそび</h2>
     <div class="play__band mv">
-        <img src="./img/band_mv.webp" width="1800" height="305" alt="" loading="lazy" />
-          <img class="mv__p mv-flag" src="./img/mv_band_flag1.webp" width="57" height="44" style="left:1.611%;top:3.607%;width:3.167%;transform-origin:46.181% 2.273%;animation-duration:1.7s;animation-delay:-0s" alt="" aria-hidden="true" loading="lazy" />
-          <img class="mv__p mv-flag" src="./img/mv_band_flag3.webp" width="56" height="43" style="left:5.333%;top:6.885%;width:3.111%;transform-origin:45.342% 2.326%;animation-duration:2.1s;animation-delay:-0.53s" alt="" aria-hidden="true" loading="lazy" />
-          <img class="mv__p mv-flag" src="./img/mv_band_flag12.webp" width="57" height="43" style="left:16.222%;top:13.77%;width:3.167%;transform-origin:47.89% 2.326%;animation-duration:1.9s;animation-delay:-1.06s" alt="" aria-hidden="true" loading="lazy" />
-          <img class="mv__p mv-flag" src="./img/mv_band_flag15.webp" width="57" height="42" style="left:19.889%;top:15.41%;width:3.167%;transform-origin:47.917% 2.381%;animation-duration:2.3s;animation-delay:-1.59s" alt="" aria-hidden="true" loading="lazy" />
-          <img class="mv__p mv-flag" src="./img/mv_band_flag16.webp" width="55" height="43" style="left:23.667%;top:16.393%;width:3.056%;transform-origin:45.937% 2.326%;animation-duration:1.7s;animation-delay:-0.42s" alt="" aria-hidden="true" loading="lazy" />
-          <img class="mv__p mv-flag" src="./img/mv_band_flag14.webp" width="58" height="43" style="left:41.778%;top:15.082%;width:3.222%;transform-origin:50.823% 2.326%;animation-duration:2.1s;animation-delay:-0.55s" alt="" aria-hidden="true" loading="lazy" />
-          <img class="mv__p mv-flag" src="./img/mv_band_flag13.webp" width="56" height="43" style="left:45.5%;top:13.77%;width:3.111%;transform-origin:50.927% 2.326%;animation-duration:1.9s;animation-delay:-1.28s" alt="" aria-hidden="true" loading="lazy" />
-          <img class="mv__p mv-flag" src="./img/mv_band_flag10.webp" width="58" height="44" style="left:49.111%;top:11.803%;width:3.222%;transform-origin:50.727% 2.273%;animation-duration:2.3s;animation-delay:-1.41s" alt="" aria-hidden="true" loading="lazy" />
-          <img class="mv__p mv-flag" src="./img/mv_band_flag4.webp" width="55" height="44" style="left:69.667%;top:6.885%;width:3.056%;transform-origin:44.867% 2.273%;animation-duration:1.7s;animation-delay:-0.84s" alt="" aria-hidden="true" loading="lazy" />
-          <img class="mv__p mv-flag" src="./img/mv_band_flag6.webp" width="57" height="43" style="left:73.222%;top:9.18%;width:3.167%;transform-origin:47.329% 2.326%;animation-duration:2.1s;animation-delay:-0.57s" alt="" aria-hidden="true" loading="lazy" />
-          <img class="mv__p mv-flag" src="./img/mv_band_flag8.webp" width="55" height="42" style="left:76.944%;top:10.82%;width:3.056%;transform-origin:47.488% 2.381%;animation-duration:1.9s;animation-delay:-1.5s" alt="" aria-hidden="true" loading="lazy" />
-          <img class="mv__p mv-flag" src="./img/mv_band_flag11.webp" width="55" height="42" style="left:80.556%;top:11.475%;width:3.056%;transform-origin:49.866% 2.381%;animation-duration:2.3s;animation-delay:-1.23s" alt="" aria-hidden="true" loading="lazy" />
-          <img class="mv__p mv-flag" src="./img/mv_band_flag9.webp" width="55" height="42" style="left:84.167%;top:10.82%;width:3.056%;transform-origin:52.3% 2.381%;animation-duration:1.7s;animation-delay:-1.26s" alt="" aria-hidden="true" loading="lazy" />
-          <img class="mv__p mv-flag" src="./img/mv_band_flag7.webp" width="57" height="43" style="left:87.833%;top:9.18%;width:3.167%;transform-origin:50.791% 2.326%;animation-duration:2.1s;animation-delay:-0.59s" alt="" aria-hidden="true" loading="lazy" />
-          <img class="mv__p mv-flag" src="./img/mv_band_flag5.webp" width="55" height="44" style="left:91.5%;top:6.885%;width:3.056%;transform-origin:53.198% 2.273%;animation-duration:1.9s;animation-delay:-1.72s" alt="" aria-hidden="true" loading="lazy" />
-          <img class="mv__p mv-flag" src="./img/mv_band_flag2.webp" width="56" height="45" style="left:95.111%;top:3.607%;width:3.111%;transform-origin:54.399% 2.222%;animation-duration:2.3s;animation-delay:-1.05s" alt="" aria-hidden="true" loading="lazy" />
-          <img class="mv__p mv-poi" src="./img/mv_band_poi.webp" width="78" height="72" style="left:4.222%;top:49.508%;width:4.333%;transform-origin:97.436% 45.833%" alt="" aria-hidden="true" loading="lazy" />
-          <img class="mv__p mv-db1" src="./img/mv_band_dball1.webp" width="21" height="20" style="left:10.5%;top:77.049%;width:1.167%" alt="" aria-hidden="true" loading="lazy" />
-          <img class="mv__p mv-db2" src="./img/mv_band_dball2.webp" width="20" height="21" style="left:6.389%;top:77.705%;width:1.111%" alt="" aria-hidden="true" loading="lazy" />
-          <img class="mv__p mv-db3" src="./img/mv_band_dball3.webp" width="20" height="20" style="left:12.278%;top:78.033%;width:1.111%" alt="" aria-hidden="true" loading="lazy" />
-          <img class="mv__p mv-dolphin" src="./img/mv_band_dolphin.webp" width="86" height="45" style="left:7.333%;top:76.393%;width:4.778%;transform-origin:46.333% 57.034%" alt="" aria-hidden="true" loading="lazy" />
-          <img class="mv__p mv-dfront" src="./img/mv_band_dfront.webp" width="106" height="45" style="left:6.778%;top:82.951%;width:5.889%" alt="" aria-hidden="true" loading="lazy" />
-          <img class="mv__p mv-drop1" src="./img/mv_band_drop1.webp" width="29" height="21" style="left:26.167%;top:44.262%;width:1.611%" alt="" aria-hidden="true" loading="lazy" />
-          <img class="mv__p mv-drop2" src="./img/mv_band_drop2.webp" width="31" height="21" style="left:25.667%;top:51.475%;width:1.722%" alt="" aria-hidden="true" loading="lazy" />
-          <img class="mv__p mv-yoyo" src="./img/mv_band_yoyo.webp" width="71" height="78" style="left:27.444%;top:46.557%;width:3.944%" alt="" aria-hidden="true" loading="lazy" />
-          <img class="mv__p mv-f1" src="./img/mv_band_petal1.webp" width="56" height="48" style="left:60.111%;top:33.443%;width:3.111%" alt="" aria-hidden="true" loading="lazy" />
-          <img class="mv__p mv-f2" src="./img/mv_band_petal2.webp" width="52" height="53" style="left:61.889%;top:42.295%;width:2.889%" alt="" aria-hidden="true" loading="lazy" />
-          <img class="mv__p mv-f3" src="./img/mv_band_petal3.webp" width="50" height="47" style="left:61%;top:55.082%;width:2.778%" alt="" aria-hidden="true" loading="lazy" />
-          <img class="mv__p mv-f4" src="./img/mv_band_petal4.webp" width="47" height="44" style="left:58.667%;top:54.426%;width:2.611%" alt="" aria-hidden="true" loading="lazy" />
-          <img class="mv__p mv-f5" src="./img/mv_band_petal5.webp" width="50" height="53" style="left:58.056%;top:39.672%;width:2.778%" alt="" aria-hidden="true" loading="lazy" />
-          <img class="mv__p mv-f6" src="./img/mv_band_center.webp" width="34" height="33" style="left:60.278%;top:47.541%;width:1.889%" alt="" aria-hidden="true" loading="lazy" />
-          <img class="mv__p mv-f7" src="./img/mv_band_leaf.webp" width="114" height="73" style="left:58%;top:64.918%;width:6.333%" alt="" aria-hidden="true" loading="lazy" />
-          <img class="mv__p mv-dot" src="./img/mv_band_dot.webp" width="10" height="10" style="left:55.222%;top:60.984%;width:0.556%" alt="" aria-hidden="true" loading="lazy" />
-          <img class="mv__p mv-slime" src="./img/mv_band_slime.webp" width="82" height="77" style="left:88.611%;top:62.295%;width:4.556%;transform-origin:45.122% 96.104%" alt="" aria-hidden="true" loading="lazy" />
-          <img class="mv__p mv-hands" src="./img/mv_band_hands.webp" width="99" height="55" style="left:88.5%;top:66.885%;width:5.5%" alt="" aria-hidden="true" loading="lazy" />
-          <img class="mv__p mv-lines" src="./img/mv_band_lines.webp" width="29" height="41" style="left:87.5%;top:63.607%;width:1.611%" alt="" aria-hidden="true" loading="lazy" />
+        <img src="./img/band_mv.webp" width="1800" height="315" alt="" loading="lazy" />
+          <img class="mv__p mv-flag" src="./img/mv_band_flag1.webp" width="57" height="44" style="left:1.611%;top:3.492%;width:3.167%;transform-origin:46.181% 2.273%;animation-duration:1.7s;animation-delay:-0s" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-flag" src="./img/mv_band_flag3.webp" width="56" height="43" style="left:5.333%;top:6.666%;width:3.111%;transform-origin:45.342% 2.326%;animation-duration:2.1s;animation-delay:-0.53s" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-flag" src="./img/mv_band_flag12.webp" width="57" height="43" style="left:16.222%;top:13.333%;width:3.167%;transform-origin:47.89% 2.326%;animation-duration:1.9s;animation-delay:-1.06s" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-flag" src="./img/mv_band_flag15.webp" width="57" height="42" style="left:19.889%;top:14.921%;width:3.167%;transform-origin:47.917% 2.381%;animation-duration:2.3s;animation-delay:-1.59s" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-flag" src="./img/mv_band_flag16.webp" width="55" height="43" style="left:23.667%;top:15.873%;width:3.056%;transform-origin:45.937% 2.326%;animation-duration:1.7s;animation-delay:-0.42s" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-flag" src="./img/mv_band_flag14.webp" width="58" height="43" style="left:41.778%;top:14.603%;width:3.222%;transform-origin:50.823% 2.326%;animation-duration:2.1s;animation-delay:-0.55s" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-flag" src="./img/mv_band_flag13.webp" width="56" height="43" style="left:45.5%;top:13.333%;width:3.111%;transform-origin:50.927% 2.326%;animation-duration:1.9s;animation-delay:-1.28s" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-flag" src="./img/mv_band_flag10.webp" width="58" height="44" style="left:49.111%;top:11.428%;width:3.222%;transform-origin:50.727% 2.273%;animation-duration:2.3s;animation-delay:-1.41s" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-flag" src="./img/mv_band_flag4.webp" width="55" height="44" style="left:69.667%;top:6.666%;width:3.056%;transform-origin:44.867% 2.273%;animation-duration:1.7s;animation-delay:-0.84s" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-flag" src="./img/mv_band_flag6.webp" width="57" height="43" style="left:73.222%;top:8.889%;width:3.167%;transform-origin:47.329% 2.326%;animation-duration:2.1s;animation-delay:-0.57s" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-flag" src="./img/mv_band_flag8.webp" width="55" height="42" style="left:76.944%;top:10.477%;width:3.056%;transform-origin:47.488% 2.381%;animation-duration:1.9s;animation-delay:-1.5s" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-flag" src="./img/mv_band_flag11.webp" width="55" height="42" style="left:80.556%;top:11.111%;width:3.056%;transform-origin:49.866% 2.381%;animation-duration:2.3s;animation-delay:-1.23s" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-flag" src="./img/mv_band_flag9.webp" width="55" height="42" style="left:84.167%;top:10.477%;width:3.056%;transform-origin:52.3% 2.381%;animation-duration:1.7s;animation-delay:-1.26s" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-flag" src="./img/mv_band_flag7.webp" width="57" height="43" style="left:87.833%;top:8.889%;width:3.167%;transform-origin:50.791% 2.326%;animation-duration:2.1s;animation-delay:-0.59s" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-flag" src="./img/mv_band_flag5.webp" width="55" height="44" style="left:91.5%;top:6.666%;width:3.056%;transform-origin:53.198% 2.273%;animation-duration:1.9s;animation-delay:-1.72s" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-flag" src="./img/mv_band_flag2.webp" width="56" height="45" style="left:95.111%;top:3.492%;width:3.111%;transform-origin:54.399% 2.222%;animation-duration:2.3s;animation-delay:-1.05s" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-poi" src="./img/mv_band_poi.webp" width="78" height="72" style="left:4.222%;top:47.936%;width:4.333%;transform-origin:97.436% 45.833%" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-db1" src="./img/mv_band_dball1.webp" width="21" height="20" style="left:10.5%;top:74.603%;width:1.167%" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-db2" src="./img/mv_band_dball2.webp" width="20" height="21" style="left:6.389%;top:75.238%;width:1.111%" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-db3" src="./img/mv_band_dball3.webp" width="20" height="20" style="left:12.278%;top:75.556%;width:1.111%" alt="" aria-hidden="true" loading="lazy" />
+          <div class="mv__clip" style="clip-path:inset(0 0 11.111% 0)"><img class="mv__p mv-dolphin" src="./img/mv_band_dolphin.webp" width="86" height="45" style="left:7.333%;top:73.968%;width:4.778%;transform-origin:46.333% 57.034%" alt="" aria-hidden="true" loading="lazy" /></div>
+          <img class="mv__p mv-dfront" src="./img/mv_band_dfront.webp" width="106" height="55" style="left:6.778%;top:80.317%;width:5.889%" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-drop1" src="./img/mv_band_drop1.webp" width="29" height="21" style="left:26.167%;top:42.857%;width:1.611%" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-drop2" src="./img/mv_band_drop2.webp" width="31" height="21" style="left:25.667%;top:49.841%;width:1.722%" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-yoyo" src="./img/mv_band_yoyo.webp" width="71" height="78" style="left:27.444%;top:45.079%;width:3.944%" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-f1" src="./img/mv_band_petal1.webp" width="56" height="48" style="left:60.111%;top:32.381%;width:3.111%" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-f2" src="./img/mv_band_petal2.webp" width="52" height="53" style="left:61.889%;top:40.952%;width:2.889%" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-f3" src="./img/mv_band_petal3.webp" width="50" height="47" style="left:61%;top:53.333%;width:2.778%" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-f4" src="./img/mv_band_petal4.webp" width="47" height="44" style="left:58.667%;top:52.698%;width:2.611%" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-f5" src="./img/mv_band_petal5.webp" width="50" height="53" style="left:58.056%;top:38.413%;width:2.778%" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-f6" src="./img/mv_band_center.webp" width="34" height="33" style="left:60.278%;top:46.032%;width:1.889%" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-f7" src="./img/mv_band_leaf.webp" width="114" height="73" style="left:58%;top:62.857%;width:6.333%" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-dot" src="./img/mv_band_dot.webp" width="10" height="10" style="left:55.222%;top:59.048%;width:0.556%" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-slime" src="./img/mv_band_slime.webp" width="82" height="77" style="left:88.611%;top:60.317%;width:4.556%;transform-origin:45.122% 96.104%" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-hands" src="./img/mv_band_hands.webp" width="99" height="55" style="left:88.5%;top:64.762%;width:5.5%" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-lines" src="./img/mv_band_lines.webp" width="29" height="41" style="left:87.5%;top:61.588%;width:1.611%" alt="" aria-hidden="true" loading="lazy" />
       </div>
     <div class="play__row">
       <div class="play__half play__half--l mv">
-        <img src="./img/band_mv_l.webp" width="600" height="229" alt="" loading="lazy" />
-          <img class="mv__p mv-flag" src="./img/mv_bandl_flag1.webp" width="41" height="32" style="left:3.833%;top:3.93%;width:6.833%;transform-origin:44.887% 3.125%;animation-duration:1.7s;animation-delay:-0s" alt="" aria-hidden="true" loading="lazy" />
-          <img class="mv__p mv-flag" src="./img/mv_bandl_flag2.webp" width="42" height="33" style="left:12%;top:6.55%;width:7%;transform-origin:45.108% 3.03%;animation-duration:2.1s;animation-delay:-0.53s" alt="" aria-hidden="true" loading="lazy" />
-          <img class="mv__p mv-flag" src="./img/mv_bandl_flag3.webp" width="42" height="33" style="left:36.667%;top:13.537%;width:7%;transform-origin:46.865% 3.03%;animation-duration:1.9s;animation-delay:-1.06s" alt="" aria-hidden="true" loading="lazy" />
-          <img class="mv__p mv-flag" src="./img/mv_bandl_flag4.webp" width="42" height="32" style="left:44.833%;top:15.284%;width:7%;transform-origin:47.787% 3.125%;animation-duration:2.3s;animation-delay:-1.59s" alt="" aria-hidden="true" loading="lazy" />
-          <img class="mv__p mv-flag" src="./img/mv_bandl_flag6.webp" width="43" height="33" style="left:53%;top:16.157%;width:7.167%;transform-origin:47.491% 3.03%;animation-duration:1.7s;animation-delay:-0.42s" alt="" aria-hidden="true" loading="lazy" />
-          <img class="mv__p mv-flag" src="./img/mv_bandl_flag5.webp" width="35" height="32" style="left:94.167%;top:15.284%;width:5.833%;transform-origin:60.337% 3.125%;animation-duration:2.1s;animation-delay:-0.55s" alt="" aria-hidden="true" loading="lazy" />
-          <img class="mv__p mv-poi" src="./img/mv_bandl_poi.webp" width="59" height="55" style="left:9.5%;top:49.345%;width:9.833%;transform-origin:96.821% 45.729%" alt="" aria-hidden="true" loading="lazy" />
-          <img class="mv__p mv-db1" src="./img/mv_bandl_dball1.webp" width="16" height="16" style="left:23.667%;top:76.856%;width:2.667%" alt="" aria-hidden="true" loading="lazy" />
-          <img class="mv__p mv-db2" src="./img/mv_bandl_dball2.webp" width="16" height="16" style="left:14.333%;top:77.729%;width:2.667%" alt="" aria-hidden="true" loading="lazy" />
-          <img class="mv__p mv-db3" src="./img/mv_bandl_dball3.webp" width="17" height="16" style="left:27.5%;top:77.729%;width:2.833%" alt="" aria-hidden="true" loading="lazy" />
-          <img class="mv__p mv-dolphin" src="./img/mv_bandl_dolphin.webp" width="66" height="36" style="left:16.333%;top:75.983%;width:11%;transform-origin:47.097% 57.363%" alt="" aria-hidden="true" loading="lazy" />
-          <img class="mv__p mv-dfront" src="./img/mv_bandl_dfront.webp" width="82" height="33" style="left:15%;top:83.406%;width:13.667%" alt="" aria-hidden="true" loading="lazy" />
-          <img class="mv__p mv-drop1" src="./img/mv_bandl_drop1.webp" width="22" height="16" style="left:59%;top:44.105%;width:3.667%" alt="" aria-hidden="true" loading="lazy" />
-          <img class="mv__p mv-drop2" src="./img/mv_bandl_drop2.webp" width="24" height="16" style="left:57.667%;top:51.528%;width:4%" alt="" aria-hidden="true" loading="lazy" />
-          <img class="mv__p mv-yoyo" src="./img/mv_bandl_yoyo.webp" width="55" height="61" style="left:61.667%;top:46.288%;width:9.167%" alt="" aria-hidden="true" loading="lazy" />
+        <img src="./img/band_mv_l.webp" width="600" height="237" alt="" loading="lazy" />
+          <img class="mv__p mv-flag" src="./img/mv_bandl_flag1.webp" width="41" height="32" style="left:3.833%;top:3.797%;width:6.833%;transform-origin:44.887% 3.125%;animation-duration:1.7s;animation-delay:-0s" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-flag" src="./img/mv_bandl_flag2.webp" width="42" height="33" style="left:12%;top:6.329%;width:7%;transform-origin:45.108% 3.03%;animation-duration:2.1s;animation-delay:-0.53s" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-flag" src="./img/mv_bandl_flag3.webp" width="42" height="33" style="left:36.667%;top:13.08%;width:7%;transform-origin:46.865% 3.03%;animation-duration:1.9s;animation-delay:-1.06s" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-flag" src="./img/mv_bandl_flag4.webp" width="42" height="32" style="left:44.833%;top:14.768%;width:7%;transform-origin:47.787% 3.125%;animation-duration:2.3s;animation-delay:-1.59s" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-flag" src="./img/mv_bandl_flag6.webp" width="43" height="33" style="left:53%;top:15.612%;width:7.167%;transform-origin:47.491% 3.03%;animation-duration:1.7s;animation-delay:-0.42s" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-flag" src="./img/mv_bandl_flag5.webp" width="35" height="32" style="left:94.167%;top:14.768%;width:5.833%;transform-origin:60.337% 3.125%;animation-duration:2.1s;animation-delay:-0.55s" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-poi" src="./img/mv_bandl_poi.webp" width="59" height="55" style="left:9.5%;top:47.679%;width:9.833%;transform-origin:96.821% 45.729%" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-db1" src="./img/mv_bandl_dball1.webp" width="16" height="16" style="left:23.667%;top:74.262%;width:2.667%" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-db2" src="./img/mv_bandl_dball2.webp" width="16" height="16" style="left:14.333%;top:75.105%;width:2.667%" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-db3" src="./img/mv_bandl_dball3.webp" width="17" height="16" style="left:27.5%;top:75.105%;width:2.833%" alt="" aria-hidden="true" loading="lazy" />
+          <div class="mv__clip" style="clip-path:inset(0 0 11.392% 0)"><img class="mv__p mv-dolphin" src="./img/mv_bandl_dolphin.webp" width="66" height="36" style="left:16.333%;top:73.418%;width:11%;transform-origin:47.097% 57.363%" alt="" aria-hidden="true" loading="lazy" /></div>
+          <img class="mv__p mv-dfront" src="./img/mv_bandl_dfront.webp" width="82" height="41" style="left:15%;top:80.591%;width:13.667%" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-drop1" src="./img/mv_bandl_drop1.webp" width="22" height="16" style="left:59%;top:42.616%;width:3.667%" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-drop2" src="./img/mv_bandl_drop2.webp" width="24" height="16" style="left:57.667%;top:49.789%;width:4%" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-yoyo" src="./img/mv_bandl_yoyo.webp" width="55" height="61" style="left:61.667%;top:44.726%;width:9.167%" alt="" aria-hidden="true" loading="lazy" />
       </div>
       <div class="play__items">
         <article class="play__item">
