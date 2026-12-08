@@ -14,6 +14,15 @@ window.BM_QR = {
       utm_campaign: "monosashi_marche_2612",               // どの回の会か
       utm_content: "crepe_half_price",                     // 刷り物の中のどれか
       event_date: "2026-12-12"
+    },
+    "2612F": {
+      dest: "https://bluemouse.blue/monosashi/",           // 特設サイト（ものさしマルシェ）。チラシの裏、会場の案内の横のQR（2026-12-08 追加）
+      fallback: "https://maps.app.goo.gl/XyQAsUGiNQGYoB1R9", // 特設サイトが開いていない（404）ときだけ、Googleマップの施設のページへ
+      utm_source: "flyer",
+      utm_medium: "print_qr",
+      utm_campaign: "monosashi_marche_2612",
+      utm_content: "back_venue",
+      event_date: "2026-12-12"
     }
   }
 };
