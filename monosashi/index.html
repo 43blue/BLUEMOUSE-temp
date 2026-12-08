@@ -253,13 +253,13 @@
 
     /* =========== チラシの裏 =========== */
     .ura { max-width:600px; margin:0 auto; padding:0 var(--gutter); }
-    .ura > section { margin-top:var(--step-6); }
+    .ura > section { margin-top:var(--step-7); }   /* 12-08 43さん「各セクション、もう少し上下スペースに余裕」で一段広げた（前は --step-6） */
 
     /* あそび：チラシの旗とこどもの絵。スマホは左右2つに分けて、同じ大きさのまま上下に並べる */
     .play { container-type:inline-size; --S:1295; }
     .play__band { display:none; }
     .play__half { width:100%; margin:0 auto; }
-    .play__half--l { width:calc(1035 * 100cqw / 1295); }
+    .play__half--l { width:calc(1035 * 681 / 600 * 100cqw / 1295); }   /* 12-08 ヨーヨー釣りの子を右の列の真ん中へ動かすため、絵を右に 81px 広げた（大きさは前と同じ） */
     .play__row + .play__row { margin-top:var(--step-4); }
     .play__items { display:grid; grid-template-columns:1fr 1fr; column-gap:var(--step-0); margin-top:var(--step--2); }
     .play__name { line-height:0; }
@@ -305,6 +305,7 @@
       .mv-f1, .mv-f2, .mv-f3, .mv-f4, .mv-f5, .mv-f6, .mv-f7, .mv-dot { animation:6.4s linear infinite; }
       .mv-f1 { animation-name:mv-f1; } .mv-f2 { animation-name:mv-f2; } .mv-f3 { animation-name:mv-f3; } .mv-f4 { animation-name:mv-f4; }
       .mv-f5 { animation-name:mv-f5; } .mv-f6 { animation-name:mv-f6; } .mv-f7 { animation-name:mv-f7; } .mv-dot { animation-name:mv-dot; }
+      .mv-brush { animation:mv-brush 6.4s ease-in-out infinite; }
       .mv-slime { animation:mv-slime 2.8s ease-in-out infinite; }
       .mv-lines { animation:mv-lines 2.8s linear infinite; }
       .mv-board { animation:mv-board 4.8s ease-in-out infinite; }
@@ -341,6 +342,20 @@
     @keyframes mv-dot { 0%,61.9% { opacity:0; transform:translate(790%,-230%) scale(.5); } 62% { opacity:1; transform:translate(790%,-230%) scale(.5); }
       64.5% { transform:translate(410%,-310%) scale(.8); animation-timing-function:ease-in; } 66.5% { transform:none; } 67.5% { transform:scale(1.3,.75); }
       69%,93.9% { opacity:1; transform:none; } 94%,100% { opacity:0; transform:none; } }
+    /* 透明テントの女の子の筆（12-08 43さん「女の子の筆を動かして」）：こぶしの所を軸に、花びらが1枚出るたびに筆先をちょんと振る。
+       花を描き終わると、絵の具を飛ばすように大きく1回はね上げる（赤い点が鼻へ飛ぶのと同じとき）。花が出ていない間は止まる。
+       土台の絵（band_mv・band_mv_r）は筆の先を抜いてテントの地の色で埋め、筆の柄の根元はこぶしの中に残してある */
+    @keyframes mv-brush {
+      0%, 66%, 100% { transform:none; }
+      4% { transform:rotate(-12deg); } 8% { transform:rotate(8deg); }
+      12% { transform:rotate(-12deg); } 16% { transform:rotate(8deg); }
+      20% { transform:rotate(-12deg); } 24% { transform:rotate(8deg); }
+      28% { transform:rotate(-12deg); } 32% { transform:rotate(8deg); }
+      36% { transform:rotate(-12deg); } 40% { transform:rotate(8deg); }
+      45% { transform:rotate(-12deg); } 50% { transform:rotate(8deg); }
+      55% { transform:rotate(-10deg); } 59.5% { transform:rotate(10deg); }
+      61% { transform:rotate(12deg); animation-timing-function:cubic-bezier(.5,0,.9,.4); } 62.5% { transform:rotate(-16deg); animation-timing-function:ease-out; }
+    }
     /* スライム：2回にぎったあと、大きく「むにゅ〜」と伸びて、ぷるんと戻る */
     @keyframes mv-slime { 0%,20%,82%,100% { transform:none; } 10%,30% { transform:scale(1.03,1.12); }
       40% { transform:none; animation-timing-function:cubic-bezier(.3,.9,.4,1); } 54% { transform:scale(1.1,1.36); animation-timing-function:ease-in; }
@@ -392,7 +407,7 @@
     .k-name { width:calc(var(--w) * 100cqw / 1130); }
     .k-truck { width:52cqw; margin:6cqw 0 -9cqw -6cqw; position:relative; }
     /* 1列のとき（1023px まで）、キッチンカーは枠の下に 9cqw はみ出すので、その分だけ枠の下をあけ、
-       車からぬりえの見出しまでを、ほかの区切りと同じ間（--step-5）にする（2026-12-08 43さん「オーシャンカーと塗り絵セクションもう少し離して」。前は 8〜24px） */
+       車からぬりえの見出しまでを、ほかの区切りと同じ間（.ura > section の margin-top）にする（2026-12-08 43さん「オーシャンカーと塗り絵セクションもう少し離して」。前は 8〜24px） */
     @media (max-width:1023px) { .kitchen { margin-bottom:9cqw; } }
 
     /* 消防車とキッチンカーを動かす。
@@ -480,6 +495,14 @@
     .nd__print:disabled { opacity:.6; cursor:wait; }
     .nd__dl { border:1.5px solid rgba(0,0,0,.25); background:#fff; color:#000; }
     .nd__note { margin-top:var(--step--2); font-size:12px; line-height:1.7; }
+    /* 「両面で印刷すると…」を目立たせる（12-08 43さん「フォントカラー変更して少し目立つように／さりげなくアニメーションしてもいい」）：
+       ページの赤（会場の札と同じ。クリームの上で 7:1）の太字にし、窓が開くたびに黄色いマーカーが左から引かれる。「動きを減らす」設定ではマーカーは最初から引いてある */
+    .nd__em { color:var(--red); font-weight:700; background:linear-gradient(transparent 60%, rgba(255,210,0,.5) 60%) no-repeat 0 0 / 100% 100%;
+      -webkit-box-decoration-break:clone; box-decoration-break:clone; }
+    @media (prefers-reduced-motion:no-preference) {
+      .nd[open] .nd__em { animation:nd-marker .9s .35s ease-out both; }
+    }
+    @keyframes nd-marker { from { background-size:0% 100%; } to { background-size:100% 100%; } }
     .nurie-print { display:none; }
     /* 窓が開いている間に印刷すると、ぬりえの表・裏だけが1枚ずつ刷られる（窓を閉じているときは、ふつうにページが刷られる） */
     @media print {
@@ -494,7 +517,21 @@
     .venue__dl { display:grid; grid-template-columns:auto 1fr; column-gap:1.2em; row-gap:2px; font-size:14.5px; font-weight:500; letter-spacing:.05em; line-height:1.7; }
     .venue__text { font-size:14px; line-height:1.8; letter-spacing:.03em; margin-top:var(--step--2); }
     .venue__small { font-size:12.5px; line-height:1.8; }
-    .venue__map { margin-top:var(--step-0); }
+    .venue__map { margin-top:var(--step-0); position:relative; }
+    .venue__map > img:first-child { display:block; width:100%; }
+    /* 地図の会場のサーカス小屋：地図の絵から小屋だけ切り分けて重ね、ときどき「ぴょん」と跳ねる（2026-12-08 43さん「会場のサーカス小屋をアニメーションさせて」）。
+       「会場」の札も同じ日に一段小さくした（1/1.272。地図の絵に描き直してある）。作り方：~/キャラ（ブル）/Claude/チラシ/地図_横長/web_会場とテント_1208/ */
+    .venue__tent { position:absolute; left:37.843%; top:85%; width:9.598%; max-width:none; transform-origin:50% 100%; pointer-events:none; }
+    @media (prefers-reduced-motion:no-preference) {
+      .venue__tent { animation:tent-hop 2.6s ease-in-out infinite; }
+    }
+    @keyframes tent-hop {
+      0%, 46%, 100% { transform:none; }
+      6%  { transform:scale(1.05,.92); }
+      18% { transform:translateY(-12%) scale(.97,1.05); animation-timing-function:ease-in; }
+      28% { transform:translateY(0) scale(1.06,.9); }
+      36% { transform:scale(.98,1.03); }
+    }
     .venue__btn { margin-top:var(--step-0); text-align:center; }
     .venue__btn a { display:inline-block; background:#fff; color:#000; font-size:14px; font-weight:700; letter-spacing:.06em; border-radius:99px; padding:var(--step--2) var(--step-2); transition:transform .2s, box-shadow .2s; }
     .venue__btn a:hover { transform:translateY(-2px); box-shadow:0 6px 16px rgba(0,0,0,.12); }
@@ -531,7 +568,7 @@
     @media (min-width:1024px) {
       .ura { max-width:1180px; padding:0 var(--gutter); display:grid; grid-template-columns:minmax(0,2.06fr) minmax(0,1fr); column-gap:3%;
         grid-template-areas:"play fire" "kitchen nurie" "venue venue"; align-items:start; }
-      .ura > section { margin-top:var(--step-5); }
+      .ura > section { margin-top:var(--step-6); }   /* 12-08 一段広げた（前は --step-5） */
       .play { grid-area:play; --S:2517; }
       .fire-wrap { grid-area:fire; }
       .kitchen-wrap { grid-area:kitchen; }
@@ -878,7 +915,7 @@
   <section class="play fade-in" aria-labelledby="play-h">
     <h2 class="sr-only" id="play-h">あそび</h2>
     <div class="play__band mv">
-        <img src="./img/band_mv.webp?v=2" width="1800" height="315" alt="" loading="lazy" />
+        <img src="./img/band_mv.webp?v=3" width="1800" height="315" alt="" loading="lazy" />
           <img class="mv__p mv-flag" src="./img/mv_band_flag1.webp" width="57" height="44" style="left:1.611%;top:3.492%;width:3.167%;transform-origin:46.181% 2.273%;animation-duration:1.7s;animation-delay:-0s" alt="" aria-hidden="true" loading="lazy" />
           <img class="mv__p mv-flag" src="./img/mv_band_flag3.webp" width="56" height="43" style="left:5.333%;top:6.666%;width:3.111%;transform-origin:45.342% 2.326%;animation-duration:2.1s;animation-delay:-0.53s" alt="" aria-hidden="true" loading="lazy" />
           <img class="mv__p mv-flag" src="./img/mv_band_flag12.webp" width="57" height="43" style="left:16.222%;top:13.333%;width:3.167%;transform-origin:47.89% 2.326%;animation-duration:1.9s;animation-delay:-1.06s" alt="" aria-hidden="true" loading="lazy" />
@@ -911,6 +948,7 @@
           <img class="mv__p mv-f5" src="./img/mv_band_petal5.webp" width="50" height="53" style="left:58.056%;top:38.413%;width:2.778%" alt="" aria-hidden="true" loading="lazy" />
           <img class="mv__p mv-f6" src="./img/mv_band_center.webp" width="34" height="33" style="left:60.278%;top:46.032%;width:1.889%" alt="" aria-hidden="true" loading="lazy" />
           <img class="mv__p mv-f7" src="./img/mv_band_leaf.webp" width="114" height="73" style="left:58%;top:62.857%;width:6.333%" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-brush" src="./img/mv_band_brush.webp" width="47" height="40" style="left:57.222%;top:52.698%;width:2.611%;transform-origin:12.766% 82.5%" alt="" aria-hidden="true" loading="lazy" />
           <img class="mv__p mv-dot" src="./img/mv_band_dot.webp" width="10" height="10" style="left:55.222%;top:59.048%;width:0.556%" alt="" aria-hidden="true" loading="lazy" />
           <img class="mv__p mv-slime" src="./img/mv_band_slime.webp" width="82" height="77" style="left:88.611%;top:60.317%;width:4.556%;transform-origin:45.122% 96.104%" alt="" aria-hidden="true" loading="lazy" />
           <img class="mv__p mv-hands" src="./img/mv_band_hands.webp" width="99" height="55" style="left:88.5%;top:64.762%;width:5.5%" alt="" aria-hidden="true" loading="lazy" />
@@ -918,22 +956,23 @@
       </div>
     <div class="play__row">
       <div class="play__half play__half--l mv">
-        <img src="./img/band_mv_l.webp?v=2" width="600" height="237" alt="" loading="lazy" />
-          <img class="mv__p mv-flag" src="./img/mv_bandl_flag1.webp" width="41" height="32" style="left:3.833%;top:3.797%;width:6.833%;transform-origin:44.887% 3.125%;animation-duration:1.7s;animation-delay:-0s" alt="" aria-hidden="true" loading="lazy" />
-          <img class="mv__p mv-flag" src="./img/mv_bandl_flag2.webp" width="42" height="33" style="left:12%;top:6.329%;width:7%;transform-origin:45.108% 3.03%;animation-duration:2.1s;animation-delay:-0.53s" alt="" aria-hidden="true" loading="lazy" />
-          <img class="mv__p mv-flag" src="./img/mv_bandl_flag3.webp" width="42" height="33" style="left:36.667%;top:13.08%;width:7%;transform-origin:46.865% 3.03%;animation-duration:1.9s;animation-delay:-1.06s" alt="" aria-hidden="true" loading="lazy" />
-          <img class="mv__p mv-flag" src="./img/mv_bandl_flag4.webp" width="42" height="32" style="left:44.833%;top:14.768%;width:7%;transform-origin:47.787% 3.125%;animation-duration:2.3s;animation-delay:-1.59s" alt="" aria-hidden="true" loading="lazy" />
-          <img class="mv__p mv-flag" src="./img/mv_bandl_flag6.webp" width="43" height="33" style="left:53%;top:15.612%;width:7.167%;transform-origin:47.491% 3.03%;animation-duration:1.7s;animation-delay:-0.42s" alt="" aria-hidden="true" loading="lazy" />
-          <img class="mv__p mv-flag" src="./img/mv_bandl_flag5.webp" width="35" height="32" style="left:94.167%;top:14.768%;width:5.833%;transform-origin:60.337% 3.125%;animation-duration:2.1s;animation-delay:-0.55s" alt="" aria-hidden="true" loading="lazy" />
-          <img class="mv__p mv-poi" src="./img/mv_bandl_poi.webp" width="59" height="55" style="left:9.5%;top:47.679%;width:9.833%;transform-origin:96.821% 45.729%" alt="" aria-hidden="true" loading="lazy" />
-          <img class="mv__p mv-db1" src="./img/mv_bandl_dball1.webp" width="16" height="16" style="left:23.667%;top:74.262%;width:2.667%" alt="" aria-hidden="true" loading="lazy" />
-          <img class="mv__p mv-db2" src="./img/mv_bandl_dball2.webp" width="16" height="16" style="left:14.333%;top:75.105%;width:2.667%" alt="" aria-hidden="true" loading="lazy" />
-          <img class="mv__p mv-db3" src="./img/mv_bandl_dball3.webp" width="17" height="16" style="left:27.5%;top:75.105%;width:2.833%" alt="" aria-hidden="true" loading="lazy" />
-          <div class="mv__clip" style="clip-path:inset(0 0 11.392% 0)"><img class="mv__p mv-dolphin" src="./img/mv_bandl_dolphin.webp" width="66" height="36" style="left:16.333%;top:73.418%;width:11%;transform-origin:47.097% 57.363%" alt="" aria-hidden="true" loading="lazy" /></div>
-          <img class="mv__p mv-dfront" src="./img/mv_bandl_dfront.webp?v=2" width="82" height="41" style="left:15%;top:80.591%;width:13.667%" alt="" aria-hidden="true" loading="lazy" />
-          <img class="mv__p mv-drop1" src="./img/mv_bandl_drop1.webp" width="22" height="16" style="left:59%;top:42.616%;width:3.667%" alt="" aria-hidden="true" loading="lazy" />
-          <img class="mv__p mv-drop2" src="./img/mv_bandl_drop2.webp" width="24" height="16" style="left:57.667%;top:49.789%;width:4%" alt="" aria-hidden="true" loading="lazy" />
-          <img class="mv__p mv-yoyo" src="./img/mv_bandl_yoyo.webp" width="55" height="61" style="left:61.667%;top:44.726%;width:9.167%" alt="" aria-hidden="true" loading="lazy" />
+        <img src="./img/band_mv_l.webp?v=3" width="600" height="237" alt="" loading="lazy" />
+          <img class="mv__p mv-flag" src="./img/mv_bandl_flag1.webp" width="41" height="32" style="left:3.377%;top:3.797%;width:6.020%;transform-origin:44.887% 3.125%;animation-duration:1.7s;animation-delay:-0s" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-flag" src="./img/mv_bandl_flag2.webp" width="42" height="33" style="left:10.573%;top:6.329%;width:6.167%;transform-origin:45.108% 3.03%;animation-duration:2.1s;animation-delay:-0.53s" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-flag" src="./img/mv_bandl_flag3.webp" width="42" height="33" style="left:32.306%;top:13.08%;width:6.167%;transform-origin:46.865% 3.03%;animation-duration:1.9s;animation-delay:-1.06s" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-flag" src="./img/mv_bandl_flag4.webp" width="42" height="32" style="left:39.500%;top:14.768%;width:6.167%;transform-origin:47.787% 3.125%;animation-duration:2.3s;animation-delay:-1.59s" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-flag" src="./img/mv_bandl_flag3.webp" width="42" height="33" style="left:49.046%;top:15.612%;width:6.167%;transform-origin:46.865% 3.03%;animation-duration:2s;animation-delay:-0.8s" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-flag" src="./img/mv_bandl_flag6.webp" width="43" height="33" style="left:58.590%;top:15.612%;width:6.315%;transform-origin:47.491% 3.03%;animation-duration:1.7s;animation-delay:-0.42s" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-flag" src="./img/mv_bandl_flag5.webp" width="35" height="32" style="left:94.861%;top:14.768%;width:5.139%;transform-origin:60.337% 3.125%;animation-duration:2.1s;animation-delay:-0.55s" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-poi" src="./img/mv_bandl_poi.webp" width="59" height="55" style="left:8.370%;top:47.679%;width:8.663%;transform-origin:96.821% 45.729%" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-db1" src="./img/mv_bandl_dball1.webp" width="16" height="16" style="left:20.852%;top:74.262%;width:2.350%" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-db2" src="./img/mv_bandl_dball2.webp" width="16" height="16" style="left:12.628%;top:75.105%;width:2.350%" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-db3" src="./img/mv_bandl_dball3.webp" width="17" height="16" style="left:24.229%;top:75.105%;width:2.496%" alt="" aria-hidden="true" loading="lazy" />
+          <div class="mv__clip" style="clip-path:inset(0 0 11.392% 0)"><img class="mv__p mv-dolphin" src="./img/mv_bandl_dolphin.webp" width="66" height="36" style="left:14.390%;top:73.418%;width:9.692%;transform-origin:47.097% 57.363%" alt="" aria-hidden="true" loading="lazy" /></div>
+          <img class="mv__p mv-dfront" src="./img/mv_bandl_dfront.webp?v=2" width="82" height="41" style="left:13.216%;top:80.591%;width:12.041%" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-drop1" src="./img/mv_bandl_drop1.webp" width="22" height="16" style="left:63.877%;top:42.616%;width:3.231%" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-drop2" src="./img/mv_bandl_drop2.webp" width="24" height="16" style="left:62.702%;top:49.789%;width:3.524%" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-yoyo" src="./img/mv_bandl_yoyo.webp" width="55" height="61" style="left:66.226%;top:44.726%;width:8.077%" alt="" aria-hidden="true" loading="lazy" />
       </div>
       <div class="play__items">
         <article class="play__item">
@@ -950,7 +989,7 @@
     </div>
     <div class="play__row">
       <div class="play__half mv">
-        <img src="./img/band_mv_r.webp" width="750" height="229" alt="" loading="lazy" />
+        <img src="./img/band_mv_r.webp?v=2" width="750" height="229" alt="" loading="lazy" />
           <img class="mv__p mv-flag" src="./img/mv_bandr_flag10.webp" width="42" height="32" style="left:1.867%;top:13.974%;width:5.6%;transform-origin:51.473% 3.125%;animation-duration:1.7s;animation-delay:-0s" alt="" aria-hidden="true" loading="lazy" />
           <img class="mv__p mv-flag" src="./img/mv_bandr_flag9.webp" width="42" height="33" style="left:8.533%;top:11.79%;width:5.6%;transform-origin:50.628% 3.03%;animation-duration:2.1s;animation-delay:-0.53s" alt="" aria-hidden="true" loading="lazy" />
           <img class="mv__p mv-flag" src="./img/mv_bandr_flag2.webp" width="42" height="33" style="left:45.333%;top:6.987%;width:5.6%;transform-origin:45.398% 3.03%;animation-duration:1.9s;animation-delay:-1.06s" alt="" aria-hidden="true" loading="lazy" />
@@ -968,10 +1007,11 @@
           <img class="mv__p mv-f5" src="./img/mv_bandr_petal5.webp" width="39" height="42" style="left:24.4%;top:39.301%;width:5.2%" alt="" aria-hidden="true" loading="lazy" />
           <img class="mv__p mv-f6" src="./img/mv_bandr_center.webp" width="27" height="26" style="left:28.4%;top:47.162%;width:3.6%" alt="" aria-hidden="true" loading="lazy" />
           <img class="mv__p mv-f7" src="./img/mv_bandr_leaf.webp" width="88" height="55" style="left:24.267%;top:65.066%;width:11.733%" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-brush" src="./img/mv_bandr_brush.webp" width="35" height="32" style="left:22.933%;top:54.148%;width:4.667%;transform-origin:14.286% 81.25%" alt="" aria-hidden="true" loading="lazy" />
           <img class="mv__p mv-dot" src="./img/mv_bandr_dot.webp" width="8" height="8" style="left:19.333%;top:60.699%;width:1.067%" alt="" aria-hidden="true" loading="lazy" />
-          <img class="mv__p mv-slime" src="./img/mv_bandr_slime.webp" width="63" height="59" style="left:79.467%;top:62.009%;width:8.4%;transform-origin:45.527% 95.282%" alt="" aria-hidden="true" loading="lazy" />
-          <img class="mv__p mv-hands" src="./img/mv_bandr_hands.webp" width="76" height="42" style="left:79.2%;top:66.812%;width:10.133%" alt="" aria-hidden="true" loading="lazy" />
-          <img class="mv__p mv-lines" src="./img/mv_bandr_lines.webp" width="24" height="32" style="left:77.333%;top:63.319%;width:3.2%" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-slime" src="./img/mv_bandr_slime.webp" width="63" height="59" style="left:68.000%;top:62.009%;width:8.4%;transform-origin:45.527% 95.282%" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-hands" src="./img/mv_bandr_hands.webp" width="76" height="42" style="left:67.733%;top:66.812%;width:10.133%" alt="" aria-hidden="true" loading="lazy" />
+          <img class="mv__p mv-lines" src="./img/mv_bandr_lines.webp" width="24" height="32" style="left:65.866%;top:63.319%;width:3.2%" alt="" aria-hidden="true" loading="lazy" />
       </div>
       <div class="play__items">
         <article class="play__item">
@@ -1059,7 +1099,10 @@
     </dl>
     <p class="venue__text">駐車場は8台です。<br>できるだけ<span class="nb">徒歩・自転車で</span><span class="nb">お越しください</span></p>
     <p class="venue__small">近くのコインパーキングも<span class="nb">ご利用いただけます</span></p>
-    <img class="venue__map" src="./img/map.webp" width="1094" height="680" alt="会場の地図。西バイパスの東、辰巳公園の近く。北に西小学校、東に問屋町。近くにファミリーマートとセブン-イレブン" loading="lazy" />
+    <div class="venue__map">
+      <img src="./img/map.webp?v=2" width="1094" height="680" alt="会場の地図。西バイパスの東、辰巳公園の近く。北に西小学校、東に問屋町。近くにファミリーマートとセブン-イレブン" loading="lazy" />
+      <img class="venue__tent" src="./img/map_tent.webp" width="105" height="99" alt="" aria-hidden="true" loading="lazy" />
+    </div>
     <p class="venue__btn"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%96%E3%83%AB%E3%83%BC%E3%83%9E%E3%82%A6%E3%82%B9%EF%BC%88%E3%83%AA%E3%83%88%E3%83%AB%EF%BC%89%E8%BE%B0%E5%B7%B3" target="_blank" rel="noopener">Google マップでひらく ›</a></p>
   </section>
 
@@ -1114,7 +1157,7 @@
     <button class="nd__print" type="button">印刷する</button>
     <a class="nd__dl" href="./nurie/nurie1.pdf?v=3" download>ダウンロード（PDF）</a>
   </div>
-  <p class="nd__note">A5・2ページ。<span class="nb">両面で印刷すると、</span><span class="nb">うらにも同じ絵が入ります</span></p>
+  <p class="nd__note">A5・2ページ。<strong class="nd__em"><span class="nb">両面で印刷すると、</span><span class="nb">うらにも同じ絵が入ります</span></strong></p>
 </dialog>
 <!-- 印刷するときだけ使う、ぬりえの大きい絵（表・裏）。画面には出ない。中身はスクリプトが入れる -->
 <div class="nurie-print" aria-hidden="true"></div>
