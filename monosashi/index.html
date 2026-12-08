@@ -538,8 +538,10 @@
        動かすのは下のスクリプト（道の角の点を順に、こぐ速さ＝前輪が1秒に1回転する速さで進む）。ここに書いた場所は、着いたときの場所＝
        スクリプトが動かない・「動きを減らす」設定のときは、会場の小屋の右上の道に止まっている。足元（車輪の下）を道の真ん中に合わせる。
        大きさは地図の幅の 9%（スマホで約32px、パソコンで約53px）。狭い幅でも顔が分かるよう、32px より小さくしない */
-    .venue__bull { position:absolute; left:48.492%; top:82.982%; width:max(9%, 32px); aspect-ratio:410 / 551; overflow:hidden; transform:translate(-50%, -99.2%); pointer-events:none; }
-    .venue__bull img { display:block; width:100%; height:auto; max-width:none; }
+    /* 枠の高さは aspect-ratio ではなく「上の余白＝幅の 551/410」で作る。iPhone の Safari で aspect-ratio が効かず、
+       枠が8コマ分の高さになって、ブルが縦に8つ並んで見えた（2026-12-08 43さんのスマホの写真）。絵は枠の中に重ねて、はみ出しを切る */
+    .venue__bull { position:absolute; left:48.492%; top:82.982%; width:max(9%, 32px); height:0; padding-top:max(12.0951%, 43.004px); overflow:hidden; transform:translate(-50%, -99.2%); pointer-events:none; }
+    .venue__bull img { position:absolute; left:0; top:0; display:block; width:100%; height:auto; max-width:none; }
     .venue__btn { margin-top:var(--step-0); text-align:center; }
     .venue__btn a { display:inline-block; background:#fff; color:#000; font-size:14px; font-weight:700; letter-spacing:.06em; border-radius:99px; padding:var(--step--2) var(--step-2); transition:transform .2s, box-shadow .2s; }
     .venue__btn a:hover { transform:translateY(-2px); box-shadow:0 6px 16px rgba(0,0,0,.12); }
