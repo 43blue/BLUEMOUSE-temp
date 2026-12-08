@@ -382,7 +382,23 @@
     .kitchen { position:relative; border:2px solid #fff; padding:calc(9cqw) 4cqw 0; margin-top:4cqw; }
     .kitchen .frame__h { position:absolute; left:5cqw; top:0; transform:translateY(-50%); width:58cqw; background:var(--teal); padding:0 2cqw; box-sizing:content-box; margin-left:-2cqw; }
     .k-line { display:none; }
-    .k-chowder { width:calc(100% + 9cqw); max-width:none; margin:0 -9cqw 0 0; }
+    .k-chowder { position:relative; width:calc(100% + 9cqw); max-width:none; margin:0 -9cqw 0 0; }
+    .k-chowder > img { width:100%; }
+    /* クラムチャウダーの湯気：写真の湯気の上に白い湯気を3本重ね、器の中からゆっくり立ちのぼって縁の上で消える（6秒、2秒ずつずらす）。
+       炎に見えないように、横には揺らさず、上へ行くほど少し広がって薄くなるだけ。「動きを減らす」設定では出さない（写真の湯気だけ） */
+    .k-steam { position:absolute; inset:0; pointer-events:none; }
+    .k-steam__w { position:absolute; width:20%; max-width:none; opacity:0; transform-origin:50% 100%; }
+    .kitchen .frame__h { z-index:2; }
+    @media (prefers-reduced-motion:no-preference) {
+      .k-steam__w { animation:k-steam 6s ease-in-out infinite; }
+      .k-steam__w:nth-child(2) { animation-delay:-2s; }
+      .k-steam__w:nth-child(3) { animation-delay:-4s; }
+    }
+    @keyframes k-steam {
+      0% { opacity:0; transform:translateY(0) scaleX(1); }
+      50% { opacity:.6; }
+      100% { opacity:0; transform:translateY(-17.5%) scaleX(1.25); }
+    }
     .kitchen .k-s-chowder { display:block; height:2px; background:#fff; margin:1cqw 0 2.4cqw; }
     .k-n-chowder { width:calc(var(--w) * 100cqw / 1130); }
     .k-items { display:grid; grid-template-columns:1.45fr 1fr 1fr; column-gap:3cqw; align-items:end; margin-top:5cqw; }
@@ -557,7 +573,7 @@
       .k-crepe { left:5.839%; top:8.242%; width:13.869%; }
       .k-n-crepe { left:20.146%; top:26.264%; width:8.467%; }
       .k-s-crepe { left:1.204%; top:31.868%; width:28.394%; }
-      .k-wata { left:4.745%; top:37.473%; width:8.686%; }
+      .k-wata { left:4.745%; top:37.473%; width:9.904%; }   /* 2026-12-08 右が切れていたので、チラシから右まで切り抜き直した（214→244px 幅） */
       .k-n-wata { left:13.212%; top:55.989%; width:9.745%; }
       .k-s-wata { left:1.058%; top:61.429%; width:22.993%; }
       .k-coffee { left:29.927%; top:57.143%; width:8.212%; }
@@ -1020,12 +1036,15 @@
     <div class="kitchen">
       <h2 class="frame__h k-h" id="kitchen-h"><img src="./img/h_kitchen.webp" width="731" height="89" alt="キッチンカー OCEAN" /></h2>
       <span class="k-line k-line--l" aria-hidden="true"></span><span class="k-line k-line--t" aria-hidden="true"></span><span class="k-line k-line--r" aria-hidden="true"></span><span class="k-line k-line--b" aria-hidden="true"></span>
-      <img class="k-chowder" src="./img/chowder.webp" width="900" height="818" alt="" loading="lazy" />
+      <div class="k-chowder">
+        <img src="./img/chowder.webp" width="900" height="818" alt="" loading="lazy" />
+        <div class="k-steam" aria-hidden="true"><img class="k-steam__w" src="./img/k_steam1.webp" width="180" height="400" style="left:22.222%;top:-3.667%" alt="" loading="lazy" /><img class="k-steam__w" src="./img/k_steam2.webp" width="180" height="400" style="left:32.222%;top:-7.335%" alt="" loading="lazy" /><img class="k-steam__w" src="./img/k_steam3.webp" width="180" height="400" style="left:41.111%;top:-2.445%" alt="" loading="lazy" /></div>
+      </div>
       <span class="k-line k-s-chowder" aria-hidden="true"></span>
       <img class="k-n-chowder" src="./img/n_chowder.webp" width="423" height="61" style="--w:467" alt="クラムチャウダー" />
       <ul class="k-items">
         <li><img class="k-photo k-crepe" src="./img/crepe.webp" width="342" height="392" style="--w:380" alt="" loading="lazy" /><span class="k-shelf k-line k-s-crepe" aria-hidden="true"></span><img class="k-name k-n-crepe" src="./img/n_crepe.webp" width="209" height="62" style="--w:232" alt="クレープ" /></li>
-        <li><img class="k-photo k-wata" src="./img/wata.webp" width="214" height="373" style="--w:238" alt="" loading="lazy" /><span class="k-shelf k-line k-s-wata" aria-hidden="true"></span><img class="k-name k-n-wata" src="./img/n_wata.webp" width="240" height="59" style="--w:267" alt="わたがし" /></li>
+        <li><img class="k-photo k-wata" src="./img/wata.webp?v=2" width="244" height="373" style="--w:271" alt="" loading="lazy" /><span class="k-shelf k-line k-s-wata" aria-hidden="true"></span><img class="k-name k-n-wata" src="./img/n_wata.webp" width="240" height="59" style="--w:267" alt="わたがし" /></li>
         <li><img class="k-photo k-coffee" src="./img/coffee.webp" width="202" height="235" style="--w:225" alt="" loading="lazy" /><span class="k-shelf k-line k-s-coffee" aria-hidden="true"></span><img class="k-name k-n-coffee" src="./img/n_coffee.webp" width="208" height="51" style="--w:231" alt="コーヒー" /></li>
       </ul>
       <img class="k-truck" src="./img/ktruck.webp" width="634" height="387" alt="紺色のキッチンカー OCEAN" loading="lazy" />
