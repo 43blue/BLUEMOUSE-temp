@@ -473,6 +473,9 @@
     .nurie__h img { display:inline-block; margin-bottom:var(--step--4); }
     .nurie__h img:first-child { width:calc(551 * 100cqw / 1200); }
     .nurie__h img:last-child { width:calc(407 * 100cqw / 1200); }
+    /* 12-09 43さん「塗り絵コーナーもう少しわかりやすく」：チラシの二次元コードから来た人がまず知りたい「ここで印刷できる」を、
+       いちばん小さい字の4行目から見出しのすぐ下へ上げ、ふつうの字の大きさ・太字にした。絵の下には「印刷する」のボタンの形を付けた */
+    .nurie__lead { font-size:14.5px; line-height:1.85; letter-spacing:.03em; font-weight:700; margin-top:var(--step--4); }
     .nurie__text { font-size:14.5px; line-height:1.85; letter-spacing:.03em; margin-top:var(--step--4); }
     .nurie__small { font-size:12.5px; line-height:1.8; margin-top:var(--step--5); }
     .nurie__list { display:grid; grid-auto-flow:column; grid-auto-columns:30%; gap:var(--step--1); overflow-x:auto; padding:var(--step--1) 2px var(--step--3); margin:4px calc(var(--gutter) * -1) 0; padding-inline:var(--gutter); scroll-snap-type:x mandatory; scroll-padding-inline:var(--gutter); scrollbar-width:none; }
@@ -481,6 +484,14 @@
     .nurie__list img { background:#fff; box-shadow:0 2px 8px rgba(0,0,0,.12); margin-bottom:var(--step--5); transform:rotate(-2deg); transition:transform .25s; }
     .nurie__list a.r img { transform:rotate(2deg); }
     .nurie__list a:hover img { transform:rotate(0) translateY(-3px); }
+    /* 絵の下の「印刷する」：右下のぬりえボタンと同じコーラル。「ぬりえ 1」と1行に並べるとスマホの幅（320px で絵の幅 96px）に入らないので、名前の下に置く */
+    .nurie__list a { display:flex; flex-direction:column; align-items:center; }
+    .nurie__list a img { width:100%; }
+    .nurie__btn { display:inline-flex; align-items:center; gap:3px; margin-top:6px; padding:4px 9px 4px 7px; border-radius:999px;
+      background:linear-gradient(155deg, var(--coral), #e8785a); color:#fff; font-size:12px; font-weight:700; letter-spacing:.02em; line-height:1.4;
+      white-space:nowrap; box-shadow:0 3px 8px rgba(0,0,0,.12); transition:transform .2s, box-shadow .2s; }
+    .nurie__btn svg { width:12px; height:12px; flex:0 0 auto; }
+    .nurie__list a:hover .nurie__btn { transform:translateY(-1px); box-shadow:0 5px 12px rgba(0,0,0,.16); }
     /* 流す（下のスクリプトが is-flow を付けたときだけ）：右から左へゆっくり動き続け、指で横にすべらせて自分で送ることもできる。
        同じ5枚を5組並べ、真ん中の組のあたりを行き来する（両側に2組ずつ余裕があるので、指で勢いよく送っても端に着かない。
        止まったところで1組ぶん戻すので、継ぎ目は見えない）。止める・動かすはスクリプトが決める。
@@ -1117,14 +1128,15 @@
   <!-- ぬりえ -->
   <section class="nurie fade-in" id="nurie" aria-labelledby="nurie-h">
     <h2 class="nurie__h" id="nurie-h"><img src="./img/h_nurie1.webp" width="496" height="85" alt="ぬりえを ぬって" /> <img src="./img/h_nurie2.webp" width="366" height="87" alt="もってきてね" /></h2>
+    <p class="nurie__lead">すきな絵をおすと、<span class="nb">印刷できます</span><span class="nb">（5種類）</span></p>
     <p class="nurie__text">もってきた ぬりえは、<span class="nb">12月25日まで</span><br>2階の窓に <span class="nb">外向きに飾ります</span></p>
-    <p class="nurie__small">ぬれなかったときは、<span class="nb">当日 会場でも ぬれます</span><br>絵をおすと、<span class="nb">印刷・ダウンロードが</span><span class="nb">できます</span></p>
+    <p class="nurie__small">ぬれなかったときは、<span class="nb">当日 会場でも ぬれます</span></p>
     <div class="nurie__list">
-      <a href="./nurie/nurie1.pdf?v=3" target="_blank" rel="noopener"><img src="./nurie/nurie1_s.webp?v=3" width="420" height="596" alt="ぬりえ1：くつしたから出られないブルーマウス" loading="lazy" />ぬりえ 1</a>
-      <a class="r" href="./nurie/nurie2.pdf?v=2" target="_blank" rel="noopener"><img src="./nurie/nurie2_s.webp?v=2" width="420" height="596" alt="ぬりえ2：じぶんがプレゼントになったブルーマウス" loading="lazy" />ぬりえ 2</a>
-      <a href="./nurie/nurie3.pdf?v=2" target="_blank" rel="noopener"><img src="./nurie/nurie3_s.webp?v=2" width="420" height="596" alt="ぬりえ3：ツリーのきぐるみを着たブルーマウス" loading="lazy" />ぬりえ 3</a>
-      <a class="r" href="./nurie/nurie4.pdf?v=2" target="_blank" rel="noopener"><img src="./nurie/nurie4_s.webp?v=2" width="420" height="596" alt="ぬりえ4：じぶんにそっくりな雪だるまとブルーマウス" loading="lazy" />ぬりえ 4</a>
-      <a href="./nurie/nurie5.pdf?v=3" target="_blank" rel="noopener"><img src="./nurie/nurie5_s.webp?v=3" width="420" height="596" alt="ぬりえ5：マフラーをまいたブルーマウス" loading="lazy" />ぬりえ 5</a>
+      <a href="./nurie/nurie1.pdf?v=3" target="_blank" rel="noopener"><img src="./nurie/nurie1_s.webp?v=3" width="420" height="596" alt="ぬりえ1：くつしたから出られないブルーマウス" loading="lazy" /><span class="nurie__name">ぬりえ 1</span><span class="nurie__btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>印刷する</span></a>
+      <a class="r" href="./nurie/nurie2.pdf?v=2" target="_blank" rel="noopener"><img src="./nurie/nurie2_s.webp?v=2" width="420" height="596" alt="ぬりえ2：じぶんがプレゼントになったブルーマウス" loading="lazy" /><span class="nurie__name">ぬりえ 2</span><span class="nurie__btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>印刷する</span></a>
+      <a href="./nurie/nurie3.pdf?v=2" target="_blank" rel="noopener"><img src="./nurie/nurie3_s.webp?v=2" width="420" height="596" alt="ぬりえ3：ツリーのきぐるみを着たブルーマウス" loading="lazy" /><span class="nurie__name">ぬりえ 3</span><span class="nurie__btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>印刷する</span></a>
+      <a class="r" href="./nurie/nurie4.pdf?v=2" target="_blank" rel="noopener"><img src="./nurie/nurie4_s.webp?v=2" width="420" height="596" alt="ぬりえ4：じぶんにそっくりな雪だるまとブルーマウス" loading="lazy" /><span class="nurie__name">ぬりえ 4</span><span class="nurie__btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>印刷する</span></a>
+      <a href="./nurie/nurie5.pdf?v=3" target="_blank" rel="noopener"><img src="./nurie/nurie5_s.webp?v=3" width="420" height="596" alt="ぬりえ5：マフラーをまいたブルーマウス" loading="lazy" /><span class="nurie__name">ぬりえ 5</span><span class="nurie__btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>印刷する</span></a>
     </div>
   </section>
 
