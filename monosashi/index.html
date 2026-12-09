@@ -725,13 +725,36 @@
   @media (prefers-reduced-motion: reduce) {
     .bm-loader__mouse i, .bm-loader__road, .bm-loader__road::after { animation: none; transform: none; }
   }
+  /* ものさしマルシェの告知：HP の9ページと同じもの（2026-12-08 の版をそのまま写した）。
+     はじめはマルシェのページには出していなかったが、12-09 43さん「マルシェのページそのものを開いているときも出せば？」で出すことにした。
+     見た目・消える時刻を変えるときは、HP の9ページとそろえること */
+  .bm-loader__ad {
+    position: absolute; left: 0; right: 0; top: calc(61.8% + var(--bm-w) * .236);
+    margin: 0; padding: 0 16px; text-align: center;
+    font-family: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Hiragino Sans", sans-serif;
+    color: #33251a; line-height: 1.6;
+    opacity: 0; transform: translateY(6px);
+    transition: opacity .6s ease-out .15s, transform .7s cubic-bezier(.22,1,.36,1) .15s;
+  }
+  .bm-loader.is-in .bm-loader__ad { opacity: 1; transform: none; }
+  .bm-loader__ad-badge { display: inline-block; vertical-align: middle; margin-right: .55em;
+    font-size: clamp(12px, calc(var(--bm-w) * .085), 14px); font-weight: 700; letter-spacing: .06em; line-height: 1.5;
+    color: #6b4f08; background: #f5d24a; padding: 2px 10px; border-radius: 100px; white-space: nowrap; font-feature-settings: "palt"; }
+  .bm-loader__ad-name { vertical-align: middle; font-size: clamp(15px, calc(var(--bm-w) * .108), 18px); font-weight: 700; letter-spacing: .06em; white-space: nowrap; }
+  .bm-loader__ad-hook { display: block; margin-top: 2px; font-size: clamp(13px, calc(var(--bm-w) * .092), 15px); font-weight: 700; letter-spacing: .08em; color: #9c2d1e; white-space: nowrap; }
 </style>
 <div class="bm-loader" id="bmLoader" aria-hidden="true">
   <div class="bm-loader__inner">
     <div class="bm-loader__mouse"><i></i></div>
     <span class="bm-loader__road"></span>
   </div>
+  <!-- ものさしマルシェの告知（HP の9ページと同じ）。12/12 23:59 にこのページを閉じるときは、ページごと差し替わるので一緒に消える -->
+  <p class="bm-loader__ad" id="bmLoaderAd"><span class="bm-loader__ad-badge">12.12（土）</span><span class="bm-loader__ad-name">ものさしマルシェ</span><span class="bm-loader__ad-hook">消防車がやってくる！</span></p>
 </div>
+<script>
+/* ものさしマルシェの告知は、開催日の終わり（12/12 16:30）を過ぎたら出さない。雨で振り替えたら、日付と時刻を 12/26 に直す（HP の9ページも） */
+(function () { var a = document.getElementById('bmLoaderAd'); if (a && Date.now() > Date.parse('2026-12-12T16:30:00+09:00')) a.parentNode.removeChild(a); })();
+</script>
 <script>
 (function () {
   var el = document.getElementById('bmLoader');
