@@ -1115,7 +1115,7 @@
   </section>
 
   <!-- ぬりえ -->
-  <section class="nurie fade-in" aria-labelledby="nurie-h">
+  <section class="nurie fade-in" id="nurie" aria-labelledby="nurie-h">
     <h2 class="nurie__h" id="nurie-h"><img src="./img/h_nurie1.webp" width="496" height="85" alt="ぬりえを ぬって" /> <img src="./img/h_nurie2.webp" width="366" height="87" alt="もってきてね" /></h2>
     <p class="nurie__text">もってきた ぬりえは、<span class="nb">12月25日まで</span><br>2階の窓に <span class="nb">外向きに飾ります</span></p>
     <p class="nurie__small">ぬれなかったときは、<span class="nb">当日 会場でも ぬれます</span><br>絵をおすと、<span class="nb">印刷・ダウンロードが</span><span class="nb">できます</span></p>
@@ -1573,6 +1573,69 @@
       else if (!e.isIntersecting && raf) { cancelAnimationFrame(raf); raf = 0; b.style.opacity = 0; }
     });
   }, { threshold: 0.3 }).observe(b.parentNode);
+})();
+</script>
+<!-- ぬりえボタン（12-09 43さん「HPの体験ボタンみたいに右下についてくる感じで、ぬりえボタン作れる？」）
+     チラシの二次元コードはぬりえの絵の横にあり、そこから来た人の主な用事はぬりえの印刷。ぬりえの欄はスマホで3画面以上下にあるので、どこからでも1回で行けるようにする。
+     形・色・大きさ・波の輪は HP トップの「体験」ボタン（/index.html の .floating-cta）と同じ。
+     ぬりえの欄が画面に出ている間は消す（行き先にもう着いているのと、流れるぬりえの絵にかぶるため）。
+     終わった（shuryo）あとは、ぬりえを持ってくる日がもう無いので出さない。雨で延期（chushi）のときは 12/26 に持ってこられるので出す。 -->
+<style>
+  @keyframes nurieFabPulse {
+    0%   { transform:scale(.92); opacity:.55; }
+    100% { transform:scale(1.28); opacity:0; }
+  }
+  .nurie-fab {
+    position:fixed; bottom:24px; right:24px; z-index:150;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
+    width:92px; height:92px; border-radius:50%;
+    background:linear-gradient(155deg, var(--coral), #e8785a); color:#fff;
+    font-family:"Zen Maru Gothic", "Zen Kaku Gothic New", sans-serif; text-align:center; text-decoration:none;
+    box-shadow:0 10px 26px rgba(242,144,108,.45);
+    transition:transform .25s cubic-bezier(.34,1.56,.64,1), box-shadow .25s, opacity .4s ease, visibility .4s;
+  }
+  .nurie-fab::before {
+    content:''; position:absolute; inset:-6px; border-radius:50%;
+    border:2px solid var(--coral); animation:nurieFabPulse 2.4s ease-out infinite; pointer-events:none;
+  }
+  .nurie-fab__main { font-size:var(--step--1); font-weight:700; letter-spacing:.03em; line-height:1.15; }
+  .nurie-fab__sub { font-size:var(--step--2); font-weight:600; letter-spacing:.01em; opacity:.95; line-height:1.2; }
+  .nurie-fab__icon { width:16px; height:16px; margin-top:3px; }
+  .nurie-fab:hover { transform:translateY(-4px) scale(1.06); box-shadow:0 14px 34px rgba(242,144,108,.55); }
+  .nurie-fab.is-away { opacity:0; visibility:hidden; transform:scale(.6); pointer-events:none; }
+  body:has(#notice[data-status="shuryo"]) .nurie-fab { display:none; }
+  @media (max-width:780px) {
+    .nurie-fab { bottom:16px; right:16px; width:78px; height:78px; }
+    .nurie-fab__icon { width:13px; height:13px; }
+  }
+  @media (prefers-reduced-motion:reduce) {
+    .nurie-fab::before { animation:none; opacity:0; }
+    .nurie-fab { transition:none; }
+  }
+</style>
+<a href="#nurie" class="nurie-fab" id="nurieFab">
+  <span class="nurie-fab__main">ぬりえ</span>
+  <span class="nurie-fab__sub">印刷する</span>
+  <svg class="nurie-fab__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+</a>
+<script>
+(function () {
+  var btn = document.getElementById('nurieFab');
+  var sec = document.getElementById('nurie');
+  if (!btn || !sec) return;
+  // 押したら、ぬりえの欄へ（アドレスに #nurie を残さない＝読み込み直したときに途中から始まらないように）
+  // ふわっと出る前の欄は 24px 下にずれて描かれているので、ずれを含まない位置（offsetTop）で行き先を決める。
+  // 76 ＝ 上のヘッダー（56〜60px）＋ 少しの間。
+  btn.addEventListener('click', function (e) {
+    e.preventDefault();
+    var y = 0, el = sec;
+    while (el) { y += el.offsetTop; el = el.offsetParent; }
+    window.scrollTo({ top: y - 76 });
+  });
+  if (!window.IntersectionObserver) return;
+  new IntersectionObserver(function (es) {
+    es.forEach(function (e) { btn.classList.toggle('is-away', e.isIntersecting); });
+  }, { threshold: 0.35 }).observe(sec);
 })();
 </script>
 </body>
