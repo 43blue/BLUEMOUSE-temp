@@ -537,7 +537,11 @@
     .venue__dl { display:grid; grid-template-columns:auto 1fr; column-gap:1.2em; row-gap:2px; font-size:14.5px; font-weight:500; letter-spacing:.05em; line-height:1.7; }
     .venue__text { font-size:14px; line-height:1.8; letter-spacing:.03em; margin-top:var(--step--2); }
     .venue__small { font-size:12.5px; line-height:1.8; }
-    .venue__map { margin-top:var(--step-0); position:relative; }
+    /* 上の間：三輪車のブル（下の .venue__bull）は走り出しの西小学校の前で、頭が地図の上にはみ出す
+       （はみ出し＝ブルの高さ − 学校の前の道の高さ＝地図の幅の 4.79%、ブルが最小の 51.8px のときは 69px − 地図の幅の 14.63%）。
+       12-09 にブルをもう一段大きくしたら、はみ出しが上の文（雨の案内）にかかったので、はみ出し＋6px をあける。
+       ％は地図の幅（＝この列の幅）に対する割合。PC（1024px〜）は下で margin-top:0（上は区切りの広い間で、文は無い） */
+    .venue__map { margin-top:max(var(--step-0), calc(4.79% + 6px), calc(75px - 14.63%)); position:relative; }
     .venue__map > img:first-child { display:block; width:100%; }
     /* 地図の会場のサーカス小屋：地図の絵から小屋だけ切り分けて重ね、ときどき「ぴょん」と跳ねる（2026-12-08 43さん「会場のサーカス小屋をアニメーションさせて」）。
        「会場」の札も同じ日に一段小さくした（1/1.272。地図の絵に描き直してある）。作り方：~/キャラ（ブル）/Claude/チラシ/地図_横長/web_会場とテント_1208/ 
@@ -557,11 +561,11 @@
        歩くコマのあるブルの絵は無いので、HP の読み込み画面と同じ三輪車のブル（/chara/sanrinsha_loader.png、8コマを縦に並べた1枚・同じ絵なので読み込みも1回）を使う。
        動かすのは下のスクリプト（道の角の点を順に、こぐ速さ＝前輪が1秒に1回転する速さで進む）。ここに書いた場所は、着いたときの場所＝
        スクリプトが動かない・「動きを減らす」設定のときは、会場の小屋の右上の道に止まっている。足元（車輪の下）を道の真ん中に合わせる。
-       大きさは地図の幅の 11.448%（スマホで約41px、パソコンで約67px）。狭い幅でも顔が分かるよう、40.7px より小さくしない。
-       （はじめ 9%・32px → 12-08 43さん「もう一段大きく」で 1.272 倍。地図の上を進む速さは変えず、こぐ速さを 1/1.272 にして、車輪が滑って見えないようにした） */
+       大きさは地図の幅の 14.562%（スマホで約52px、パソコンで約85px）。狭い幅でも顔が分かるよう、51.8px より小さくしない。
+       （はじめ 9%・32px → 12-08 43さん「もう一段大きく」で 1.272 倍 → 12-09 もう一度「もう一段大きく」で さらに 1.272 倍。地図の上を進む速さは変えず、こぐ速さを 1/1.272 にして、車輪が滑って見えないようにした） */
     /* 枠の高さは aspect-ratio ではなく「上の余白＝幅の 551/410」で作る。iPhone の Safari で aspect-ratio が効かず、
        枠が8コマ分の高さになって、ブルが縦に8つ並んで見えた（2026-12-08 43さんのスマホの写真）。絵は枠の中に重ねて、はみ出しを切る */
-    .venue__bull { position:absolute; left:48.492%; top:82.982%; width:max(11.448%, 40.704px); height:0; padding-top:max(15.385%, 54.702px); overflow:hidden; transform:translate(-50%, -99.2%); pointer-events:none; }
+    .venue__bull { position:absolute; left:48.492%; top:82.982%; width:max(14.562%, 51.775px); height:0; padding-top:max(19.570%, 69.581px); overflow:hidden; transform:translate(-50%, -99.2%); pointer-events:none; }
     .venue__bull img { position:absolute; left:0; top:0; display:block; width:100%; height:auto; max-width:none; }
     .venue__btn { margin-top:var(--step-0); text-align:center; }
     .venue__btn a { display:inline-block; background:#fff; color:#000; font-size:14px; font-weight:700; letter-spacing:.06em; border-radius:99px; padding:var(--step--2) var(--step-2); transition:transform .2s, box-shadow .2s; }
@@ -1545,7 +1549,7 @@
   var MW = 1094, MH = 711;
   var PTS = [[690, 160], [598, 165], [609, 516.5], [531, 516.5], [530.5, 590]];   // 学校の前 → 角 → 角 → 角 → 会場の横
   var SPEED = 61.6;      // 地図の絵の上で1秒に進む量（はじめの大きさで、前輪が1秒に1回転する速さ）。大きくしても着くまでの時間は同じ
-  var FRAME = 0.159;     // 1コマ 0.159秒（8コマで約1.27秒に1回転）。絵を 1.272 倍にしたので、こぐ速さを 1/1.272 にして進む速さと合わせた
+  var FRAME = 0.202;     // 1コマ 0.202秒（8コマで約1.62秒に1回転）。絵を 1.272 倍を2回（12-08・12-09）にしたので、こぐ速さもそのつど 1/1.272 にして進む速さと合わせた
   var FADE = 0.4, STAY = 2.6, GAP = 0.6, HOP0 = 0.3, HOP1 = 0.9;
   var seg = [], total = 0;
   for (var i = 1; i < PTS.length; i++) {
