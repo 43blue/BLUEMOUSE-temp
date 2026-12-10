@@ -271,6 +271,8 @@
     .play__name img { display:inline-block; width:calc(var(--w) * 100cqw / var(--S)); margin:0 0 var(--step--5); }
     .play__price { display:inline-block; font-size:12px; font-weight:700; letter-spacing:.06em; line-height:1.5; background:#fff; border-radius:99px; padding:2px var(--step--3); margin:4px 0 var(--step--4); }
     .play__desc { font-size:13px; line-height:1.75; letter-spacing:.02em; }
+    /* お支払い（12-10 43さん「催し物は、全て現金のみ。キッチンカーのみPayPay可能」）。あそびとキッチンカーの欄の下に1行ずつ */
+    .play__pay, .kitchen__pay { font-size:13px; font-weight:700; line-height:1.75; letter-spacing:.03em; margin-top:var(--step-0); }
 
     /* 催し物の絵を少しだけ動かす（12-08 43さん「催し物全部、簡易に動かす」）。
        絵から動く部分（スーパーボールのポイ・ヨーヨー・テントの花・スライム・消火体験の的）だけを切り出し、元の絵の上の同じ場所に重ねている。
@@ -537,6 +539,8 @@
     .venue__dl { display:grid; grid-template-columns:auto 1fr; column-gap:1.2em; row-gap:2px; font-size:14.5px; font-weight:500; letter-spacing:.05em; line-height:1.7; }
     .venue__text { font-size:14px; line-height:1.8; letter-spacing:.03em; margin-top:var(--step--2); }
     .venue__small { font-size:12.5px; line-height:1.8; }
+    /* 当日の写真（12-10 43さん「当日の様子は Instagram に載せる」）。来た人が、写ることを前もって知っておけるように */
+    .venue__photo { margin-top:var(--step--2); }
     /* 上の間：三輪車のブル（下の .venue__bull）は走り出しの西小学校の前で、頭が地図の上にはみ出す
        （はみ出し＝ブルの高さ − 学校の前の道の高さ＝地図の幅の 4.79%、ブルが最小の 51.8px のときは 69px − 地図の幅の 14.63%）。
        12-09 にブルをもう一段大きくしたら、はみ出しが上の文（雨の案内）にかかったので、はみ出し＋6px をあける。
@@ -620,6 +624,7 @@
       .play__item { padding-right:var(--step--1); margin-top:var(--step--2); }
       .play__row + .play__row { margin-top:0; }
       .play__desc { font-size:12.5px; }
+      .play__pay { grid-column:1 / -1; }
       /* キッチンカー：チラシの裏の左下と同じ並び（箱 2740×1820 に対する割合） */
       .kitchen { aspect-ratio:2740/1820; border:0; padding:0; margin-top:0; }
       .kitchen > *, .k-items li > * { position:absolute; margin:0; }
@@ -1090,6 +1095,7 @@
         </article>
       </div>
     </div>
+    <p class="play__pay">あそびのお支払いは、<span class="nb">現金のみです</span></p>
   </section>
 
   <!-- 消防車がやってくる！：チラシの裏の右上の枠と同じ並び -->
@@ -1127,6 +1133,7 @@
       </ul>
       <img class="k-truck" src="./img/ktruck.webp" width="634" height="387" alt="紺色のキッチンカー OCEAN" loading="lazy" />
     </div>
+    <p class="kitchen__pay">キッチンカーは、<span class="nb">PayPay も使えます</span></p>
   </section>
 
   <!-- ぬりえ -->
@@ -1158,6 +1165,7 @@
       <p class="venue__text">雨の場合は中止し、<span class="nb">12月26日（土）に</span><span class="nb">振り替えます</span></p>
       <p class="venue__small">開催するかどうかは、<span class="nb">決まりしだい、</span><span class="nb">このページと</span><a href="https://www.instagram.com/blue_mouse_okayama/" target="_blank" rel="noopener">Instagram</a><span class="nb">でお知らせします</span></p>
     </div>
+    <p class="venue__small venue__photo">当日の様子を撮影し、<span class="nb">ブルーマウスの Instagram で</span><span class="nb">ご紹介します</span></p>
     <div class="venue__map">
       <img src="./img/map.webp?v=3" width="1094" height="711" alt="会場の地図。西バイパスの東、辰巳公園の近く。北に西小学校、東に問屋町。近くにファミリーマートとセブン-イレブン" loading="lazy" />
       <img class="venue__tent" src="./img/map_tent.webp" width="105" height="99" alt="" aria-hidden="true" loading="lazy" />
@@ -1597,7 +1605,11 @@
      チラシの二次元コードはぬりえの絵の横にあり、そこから来た人の主な用事はぬりえの印刷。ぬりえの欄はスマホで3画面以上下にあるので、どこからでも1回で行けるようにする。
      形・色・大きさ・波の輪は HP トップの「体験」ボタン（/index.html の .floating-cta）と同じ。
      ぬりえの欄が画面に出ている間は消す（行き先にもう着いているのと、流れるぬりえの絵にかぶるため）。
-     終わった（shuryo）あとは、ぬりえを持ってくる日がもう無いので出さない。雨で延期（chushi）のときは 12/26 に持ってこられるので出す。 -->
+     終わった（shuryo）あとは、ぬりえを持ってくる日がもう無いので出さない。雨で延期（chushi）のときは 12/26 に持ってこられるので出す。
+     12-10 背の低いスマホ（375×667 など）で、最初の画面の「12.12（土）」「13:30–16:30」にボタンが重なっていた（43さん「修正」）。
+     いまは、最初の画面の大事な文（日付・時間・会場・目印・どなたでも・※消防車、当日の開催のお知らせ）がボタンの場所に来ているあいだは消す。
+     文の1行ずつの範囲で比べるので、行の右が空いていれば消さない（パソコンなどでは最初から出る）。
+     読み込んだ瞬間に重なって見えないよう、HTML では消した状態（is-covering）で置き、スクリプトが重ならないと分かったら出す。 -->
 <style>
   @keyframes nurieFabPulse {
     0%   { transform:scale(.92); opacity:.55; }
@@ -1620,7 +1632,7 @@
   .nurie-fab__sub { font-size:var(--step--2); font-weight:600; letter-spacing:.01em; opacity:.95; line-height:1.2; }
   .nurie-fab__icon { width:16px; height:16px; margin-top:3px; }
   .nurie-fab:hover { transform:translateY(-4px) scale(1.06); box-shadow:0 14px 34px rgba(242,144,108,.55); }
-  .nurie-fab.is-away { opacity:0; visibility:hidden; transform:scale(.6); pointer-events:none; }
+  .nurie-fab.is-away, .nurie-fab.is-covering { opacity:0; visibility:hidden; transform:scale(.6); pointer-events:none; }
   body:has(#notice[data-status="shuryo"]) .nurie-fab { display:none; }
   @media (max-width:780px) {
     .nurie-fab { bottom:16px; right:16px; width:78px; height:78px; }
@@ -1631,7 +1643,7 @@
     .nurie-fab { transition:none; }
   }
 </style>
-<a href="#nurie" class="nurie-fab" id="nurieFab">
+<a href="#nurie" class="nurie-fab is-covering" id="nurieFab">
   <span class="nurie-fab__main">ぬりえ</span>
   <span class="nurie-fab__sub">印刷する</span>
   <svg class="nurie-fab__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
@@ -1650,6 +1662,39 @@
     while (el) { y += el.offsetTop; el = el.offsetParent; }
     window.scrollTo({ top: y - 76 });
   });
+  // 大事な文に重なるあいだは消す（上の説明）。比べる場所は CSS のボタンの位置・大きさと同じ数字
+  // （780px 以下：右下 16px・78px／それより広い：24px・92px）に、波の輪 6px とすき間 6px を足した四角
+  var guard = Array.prototype.slice.call(document.querySelectorAll(
+    '.hero__info > *, #notice .notice__label, #notice .notice__main, #notice .notice__sub'));
+  var range = document.createRange ? document.createRange() : null;
+  var small = window.matchMedia ? window.matchMedia('(max-width:780px)') : null;
+  function covering() {
+    if (!range || !range.getClientRects) return false;
+    var de = document.documentElement, w = de.clientWidth, h = de.clientHeight;
+    var off = (small && small.matches) ? 16 : 24, size = (small && small.matches) ? 78 : 92, pad = 12;
+    var zl = w - off - size - pad, zt = h - off - size - pad;
+    for (var i = 0; i < guard.length; i++) {
+      range.selectNodeContents(guard[i]);
+      var rs = range.getClientRects();
+      for (var j = 0; j < rs.length; j++) {
+        var r = rs[j];
+        if (r.width > 0 && r.right > zl && r.left < w && r.bottom > zt && r.top < h) return true;
+      }
+    }
+    return false;
+  }
+  var ticking = false;
+  function check() { ticking = false; btn.classList.toggle('is-covering', covering()); }
+  function later() {
+    if (ticking) return;
+    ticking = true;
+    if (window.requestAnimationFrame) window.requestAnimationFrame(check); else setTimeout(check, 16);
+  }
+  check();
+  window.addEventListener('scroll', later, { passive: true });
+  window.addEventListener('resize', later);
+  window.addEventListener('load', later);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(later);
   if (!window.IntersectionObserver) return;
   new IntersectionObserver(function (es) {
     es.forEach(function (e) { btn.classList.toggle('is-away', e.isIntersecting); });
