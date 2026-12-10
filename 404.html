@@ -14,9 +14,80 @@
   }
 })();
 </script>
+<!-- 2026-12-10 HPと同じ見た目にした（43さん「サイトマップの日付と404のページ 任せる」）。
+     GitHub Pages は、無いアドレスを開かれると、どの階層でもこのファイルを返す。
+     なので、絵・文字・リンクはすべて / から始まる書き方にしている（./ だと /monosashi/nurie/… で開かれたときに外れる）。
+     上の QR の転送は 2026-12-05 からのもの。消さないこと。
+     メニューは載せない（各ページのメニューは時期によって変わり、ここだけ直し忘れるため）。
+     計測（GA4）は入れていない（前の 404 と同じ） -->
+<meta name="theme-color" content="#FFFEFB">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/scale.css?v=1">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Hiragino Sans", sans-serif; background: #FFFEFB; color: #33251a; line-height: 1.75; -webkit-font-smoothing: antialiased;
+    min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; }
+  a { text-decoration: none; color: inherit; }
+  img { display: block; max-width: 100%; }
+  .nf-header { display: flex; align-items: center; height: 60px; padding: 0 32px; }
+  .nf-header img { height: 32px; width: auto; } /* HPのヘッダーと同じ高さ */
+  .nf-main { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+    padding: var(--step-3) 24px var(--step-5); }
+  /* 三輪車：読み込み画面（全ページの幕）と同じ絵・同じこぎ方。幅は幕より一段小さく、黄金比の小さいほうをもう一度かけた大きさ */
+  .nf-ride { --w: min(30vw, 128px); display: flex; flex-direction: column; align-items: center; margin-bottom: var(--step-2); }
+  .nf-ride__mouse { width: var(--w); height: calc(var(--w) * 1.3439); overflow: hidden; } /* 絵の縦横比 410:551 */
+  .nf-ride__mouse i { display: block; height: 800%; background: url(/chara/sanrinsha_loader.png) 0 0 / 100% 100% no-repeat;
+    animation: nfRide 1s steps(8) infinite; }
+  .nf-ride__road { position: relative; overflow: hidden; border-radius: 99px; width: calc(var(--w) * 1.618);
+    height: max(1px, calc(var(--w) * .0098)); margin-top: calc(var(--w) * -.0065); }
+  .nf-ride__road::after { content: ''; position: absolute; top: 0; bottom: 0; left: -100%; width: 200%;
+    background: linear-gradient(90deg, #f5d24a 0%, #f2906c 12.5%, #5fc1c7 25%, #f2906c 37.5%, #f5d24a 50%, #f2906c 62.5%, #5fc1c7 75%, #f2906c 87.5%, #f5d24a 100%);
+    animation: nfRoad 1.7s linear infinite; }
+  @keyframes nfRide { to { transform: translateY(-100%); } }
+  @keyframes nfRoad { to { transform: translateX(50%); } }
+  @media (prefers-reduced-motion: reduce) { .nf-ride__mouse i, .nf-ride__road::after { animation: none; } }
+  .nf-tag { font-family: "Inter", sans-serif; font-size: var(--step--2); font-weight: 600; letter-spacing: .3em; text-transform: uppercase; color: #3a9095; margin-bottom: var(--step--2); }
+  .nf-title { font-size: var(--step-2); font-weight: 700; line-height: 1.5; margin-bottom: var(--step--1); }
+  .nf-lead { font-size: var(--step-0); color: #6b5a4c; line-height: 1.9; }
+  .nb { display: inline-block; }
+  .nf-event { margin-top: var(--step--1); font-size: var(--step-0); color: #6b5a4c; }
+  .nf-event a { display: inline-block; color: #2f767a; text-decoration: underline; text-underline-offset: 3px; font-weight: 700; }
+  .nf-top { display: inline-flex; align-items: center; justify-content: center; margin-top: var(--step-2); min-height: 48px; padding: 10px 32px;
+    background: #f2906c; color: #fff; font-size: var(--step-0); font-weight: 700; letter-spacing: .06em; border-radius: 100px; transition: background .2s; }
+  .nf-top:hover { background: #e87e59; }
+  .nf-links { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--step--2) var(--step-1); margin-top: var(--step-1); list-style: none; }
+  .nf-links a { display: inline-block; padding: 6px 2px; font-size: var(--step--1); font-weight: 500; color: #7d6d60; letter-spacing: .04em;
+    border-bottom: 1px solid rgba(125,109,96,.35); }
+  .nf-links a:hover { color: #33251a; }
+  .nf-foot { padding: var(--step-0) 16px var(--step-1); text-align: center; font-size: var(--step--2); color: #a89583; letter-spacing: .04em; }
+</style>
 </head>
-<body style="font-family:sans-serif;text-align:center;padding:3em 1em;color:#333">
-<p>ページが見つかりませんでした。</p>
-<p><a href="https://bluemouse.blue/">BLUE MOUSE のトップへ</a></p>
+<body>
+<header class="nf-header"><a href="/"><img src="/logo.png" alt="BLUE MOUSE" width="250" height="40"></a></header>
+<main class="nf-main">
+  <div class="nf-ride" aria-hidden="true"><div class="nf-ride__mouse"><i></i></div><div class="nf-ride__road"></div></div>
+  <p class="nf-tag">404 Not Found</p>
+  <h1 class="nf-title">このページは、<span class="nb">見つかりませんでした</span></h1>
+  <p class="nf-lead">三輪車で、あちこち<span class="nb">さがしてみたのですが……。</span><br>アドレスが変わったか、<span class="nb">なくなったページかもしれません。</span></p>
+  <p class="nf-event" id="nfEvent" hidden>ものさしマルシェを<span class="nb">お探しの方は、</span><a href="/monosashi/">こちらへどうぞ</a></p>
+  <a class="nf-top" href="/">トップページへ</a>
+  <ul class="nf-links">
+    <li><a href="/child.html">児童発達支援</a></li>
+    <li><a href="/afterschool.html">放課後等デイサービス</a></li>
+    <li><a href="/visit.html">保育所等訪問支援</a></li>
+    <li><a href="/contact.html">お問い合わせ</a></li>
+  </ul>
+</main>
+<p class="nf-foot">© BLUE MOUSE All Rights Reserved.</p>
+<script>
+/* ものさしマルシェのぬりえなど、/monosashi/ の下の無いアドレスから来た人には、特設ページへの道を出す
+   （12/12 に閉じたあとも /monosashi/ は「終わりました」の1枚として残る） */
+if (/^\/monosashi(\/|$)/i.test(location.pathname)) document.getElementById('nfEvent').hidden = false;
+</script>
 </body>
 </html>
