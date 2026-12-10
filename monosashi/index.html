@@ -941,7 +941,10 @@
 
 <!-- ===== 当日の開催のお知らせ =====
      当日の切り替えは、下の data-status を書き換えるだけ（文はあらかじめ全部入れてある）。
-       yotei  ＝ まだ決まっていない（いまの状態）。この欄は出さず、雨の案内は会場の欄（.venue__rain）に出す
+       yotei  ＝ まだ決まっていない（いまの状態）。この欄は出さず、雨の案内は会場の欄（.venue__rain）に出す。
+                ただし 12/12 8:00 を過ぎて yotei のままなら、下のスクリプトが kaisai の文を出す
+                （2026-12-10 43さん「変更になるように君に任せて」。朝に誰かが書き換えなくても「開催」が出る）。
+                雨で中止にするときは chushi に書き換える。yotei でなくなるので、自動の「開催」は出ない
        kaisai ＝ 予定どおり開催
        chushi ＝ 雨で中止、12/26（土）に振り替え
        shuryo ＝ 終わった
@@ -1315,7 +1318,10 @@
   var now = Date.now();
   var END_1212 = Date.parse('2026-12-12T16:30:00+09:00');
   var END_1226 = Date.parse('2026-12-26T16:30:00+09:00');
+  var START_1212 = Date.parse('2026-12-12T08:00:00+09:00');
   var s = box.getAttribute('data-status');
+  // 当日の朝8時を過ぎてもまだ yotei（だれも中止にしていない）なら、予定どおり開催の文を出す
+  if (s === 'yotei' && now >= START_1212) { s = 'kaisai'; box.setAttribute('data-status', s); }
   if ((s === 'kaisai' && now > END_1212) || now > END_1226) box.setAttribute('data-status', 'shuryo');
 })();
 </script>
