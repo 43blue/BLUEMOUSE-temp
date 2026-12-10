@@ -401,6 +401,7 @@
     .pg-submit:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(242,144,108,.3); }
     .pg-submit:disabled { opacity:.6; cursor:default; transform:none; box-shadow:none; }
     .pg-submit-note { text-align:center; font-size:12px; color:var(--muted); margin-top:var(--sp-3); }
+    .pg-submit-note a { color:inherit; text-decoration:underline; text-underline-offset:2px; }
     .pg-thanks { display:none; text-align:center; padding:var(--sp-5) var(--sp-1); }
     .pg-thanks.is-show { display:block; }
     .pg-thanks__title { font-size:18px; font-weight:700; color:var(--ink); margin-bottom:var(--sp-2); }
@@ -922,6 +923,7 @@
 
       <button class="pg-submit" id="t-submit-btn" type="submit">送信する</button>
       <p class="pg-submit-note">ご質問欄は空欄のままでも構いません。</p>
+      <p class="pg-submit-note">フォームの内容は、インドの事業者が運営する送信サービスを通じて届きます。<a href="../privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a>をご確認のうえ、同意いただける場合に送信してください。</p>
     </form>
 
     <div class="pg-thanks" id="t-thanks">
