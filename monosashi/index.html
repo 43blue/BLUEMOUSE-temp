@@ -23,12 +23,25 @@
     } catch (e) {}
     gtag('js', new Date());
     gtag('config', 'G-3GLCNC8RL4');
+
+    // 電話のタップを数える（HP のほかのページと同じ）
+    document.addEventListener('click', function (e) {
+      var t = e.target;
+      if (!t || typeof t.closest !== 'function') return;
+      var a = t.closest('a[href^="tel:"]');
+      if (!a || typeof gtag !== 'function') return;
+      gtag('event', 'tel_click', { phone_number: a.getAttribute('href').replace('tel:', ''), page_location: location.href, page_title: document.title });
+    });
   </script>
 
   <!-- ===== ものさしマルシェ（2026-12-12）の特設ページを閉じたあとのページ =====
        43さん「12/12 23:59に特設サイトは閉じる」（2026-12-08）。
        チラシと半額券の QR、Instagram などのリンクから来た人に「終わった」ことが分かるよう、404 にはせずこの1枚を出す
        （8月の子育て相談会の特設ページ flyer260805 も、終わったあと「終了しました」を出した）。
+       2026-12-14 43さん「特設ページを、終了ありがとう・ご来場ありがとうのページに変えようか。そこに体験・見学申し込みもお気軽に、って感じで動線作る？」
+       → お礼と当日の写真（顔とナンバーはぼかした）とぬりえの展示を先に置き、教室の案内は最後に控えめに置く
+       （来た家族の多くは発達の困りごとが無いので、「お祭りは勧誘だった」と見えないように）。
+       申し込みのボタンには目印（utm_source=monosashi）を付け、このページから何件来たかを GA4 と問い合わせメールの流入元で数える。
        検索には出さない（noindex）。開いていたときのページと絵・ぬりえは git の履歴にある（閉じる直前の版は 06a7e03 以降の main） -->
   <meta name="robots" content="noindex, follow, noarchive" />
   <meta name="theme-color" content="#5FC1C7" />
@@ -36,10 +49,10 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <title>ものさしマルシェは終わりました｜ブルーマウス（リトル）辰巳</title>
-  <meta name="description" content="2026年12月12日（土）の「ものさしマルシェ」は終わりました。お越しくださり、ありがとうございました。" />
+  <title>ものさしマルシェ、ありがとうございました｜ブルーマウス（リトル）辰巳</title>
+  <meta name="description" content="2026年12月12日（土）の「ものさしマルシェ」に、たくさんの方にお越しいただきました。ありがとうございました。" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="ものさしマルシェは終わりました｜ブルーマウス（リトル）辰巳" />
+  <meta property="og:title" content="ものさしマルシェ、ありがとうございました｜ブルーマウス（リトル）辰巳" />
   <meta property="og:description" content="お越しくださり、ありがとうございました。" />
   <meta property="og:site_name" content="BLUE MOUSE" />
 
@@ -82,6 +95,30 @@
     .card__btn:focus-visible { outline:3px solid var(--ink); outline-offset:3px; }
     .card__btn svg { width:16px; height:16px; flex-shrink:0; }
 
+
+    /* 2026-12-14 お礼の版：写真とぬりえ、教室の札 */
+    main { justify-content:flex-start; }
+    .card + .card { margin-top:clamp(16px, 4vw, 24px); }
+    .card__lead, .nurie p { word-break:auto-phrase; }   /* 日本語を文節で折り返す（対応していないブラウザはふだんどおり） */
+    .card__lead { font-size:clamp(15px, 4.2vw, 16px); margin-top:clamp(12px, 3vw, 16px); text-align:left; }
+    .photos { display:grid; gap:12px; margin-top:clamp(20px, 5vw, 28px); text-align:left; }
+    .photos figure { margin:0; }
+    .photos img { width:100%; border-radius:12px; }
+    .photos figcaption { font-size:13px; font-weight:700; margin-top:6px; letter-spacing:.04em; }
+    .photos__note { font-size:11px; color:rgba(51,37,26,.7); text-align:right; margin-top:2px; }
+    .nurie { margin-top:clamp(20px, 5vw, 28px); padding:16px 18px; border-radius:14px; background:#fff; text-align:left; }
+    .nurie__h { font-weight:700; font-size:15px; }
+    .nurie p { font-size:14px; margin-top:4px; }
+    .card--class { text-align:left; }
+    .card--class .card__kicker { text-align:center; }
+    .card__h2 { font-family:"Zen Maru Gothic","Zen Kaku Gothic New",sans-serif; font-weight:700; font-size:clamp(19px, 5.2vw, 22px); line-height:1.5; text-align:center; margin-top:8px; }
+    .card__age { font-size:13px; margin-top:10px; color:rgba(51,37,26,.8); }
+    .card__actions { display:flex; flex-direction:column; align-items:center; gap:12px; margin-top:clamp(18px, 4.5vw, 24px); }
+    .card__actions .card__btn { margin-top:0; }
+    .card__tel { font-size:14px; font-weight:700; color:var(--ink); text-decoration:underline; text-underline-offset:3px; }
+    .card__sub { font-size:13px; color:var(--ink); text-decoration:underline; text-underline-offset:3px; }
+    @media (min-width: 720px) { .card { max-width:640px; } }
+
     footer { padding:0 16px clamp(18px, 4vw, 28px); font-family:"Inter",sans-serif; font-size:11px; color:rgba(255,255,255,.9); letter-spacing:.04em; }
     @media (prefers-reduced-motion: reduce) { .card__btn { transition:none; } .card__btn:hover { transform:none; } }
   </style>
@@ -96,11 +133,43 @@
     </div>
     <div class="card">
       <p class="card__kicker"><span class="nb">ブルーマウス（リトル）辰巳</span>　<span class="nb">1周年記念</span></p>
-      <h1 class="card__title"><span class="nb">ものさしマルシェは</span><span class="nb">終わりました</span></h1>
-      <p class="card__thanks"><span class="nb">お越しくださり、</span><span class="nb">ありがとうございました。</span></p>
-      <a href="/" class="card__btn">ブルーマウスのホームページへ
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </a>
+      <h1 class="card__title"><span class="nb">ものさしマルシェ、</span><span class="nb">ありがとうございました</span></h1>
+      <p class="card__lead">12月12日（土）は、たくさんの方にお越しいただきました。あそびに来てくれたこどもたち、ご家族のみなさん、出店や消防車で来てくださったみなさん、本当にありがとうございました。</p>
+
+      <div class="photos">
+        <figure>
+          <img src="./img/thanks_zentai.webp" width="1200" height="578" alt="ものさしマルシェの会場。キッチンカーとテントのまわりに、たくさんの家族が集まっている" loading="lazy" />
+          <figcaption>当日の会場</figcaption>
+        </figure>
+        <figure>
+          <img src="./img/thanks_oekaki.webp" width="1170" height="1020" alt="透明なテントいっぱいに、こどもたちが絵の具で描いた絵" loading="lazy" />
+          <figcaption>みんなで描いた、透明テントのお絵描き</figcaption>
+        </figure>
+        <figure>
+          <img src="./img/thanks_shobosha.webp" width="1200" height="833" alt="消防車のまわりで、こどもたちが水消火器の体験をしている" loading="lazy" />
+          <figcaption>消防車と、水消火器の体験</figcaption>
+        </figure>
+        <p class="photos__note">※写真は、お顔が分からないようにしています</p>
+      </div>
+
+      <div class="nurie">
+        <p class="nurie__h">ぬりえを、窓に飾っています</p>
+        <p>もってきてくれたぬりえは、<span class="nb">12月25日まで、</span>2階の窓に外向きに飾っています。お近くに来たら、見上げてみてください。</p>
+      </div>
+    </div>
+
+    <div class="card card--class">
+      <p class="card__kicker">ふだんの教室</p>
+      <h2 class="card__h2"><span class="nb">こどもの育ちを、</span><span class="nb">いっしょに考える教室です</span></h2>
+      <p class="card__lead">ブルーマウス（リトル）辰巳は、児童発達支援の教室です。ことばや、まわりとの関わりなど、気になることがあれば、見学だけ・お話を聞くだけでも、どうぞお気軽に。</p>
+      <p class="card__age">新規のご利用は、<span class="nb">3歳半から</span><span class="nb">年長の9月末までの</span><span class="nb">おこさまです。</span></p>
+      <div class="card__actions">
+        <a href="/contact.html?type=child&amp;utm_source=monosashi&amp;utm_medium=thanks_page&amp;utm_campaign=monosashi_marche_2612" class="card__btn"><span><span class="nb">見学・体験・相談の</span><span class="nb">お申し込み</span></span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="tel:0862459880" class="card__tel">お電話でも　086-245-9880</a>
+        <a href="/child.html" class="card__sub">教室のことを、くわしく見る</a>
+      </div>
     </div>
   </main>
 
