@@ -74,12 +74,12 @@
     img { display:block; max-width:100%; height:auto; }
     .nb { display:inline-block; }
 
-    .logo { margin-top:clamp(20px, 5vw, 36px); }
+    .logo { margin-top:var(--sp-5); }
     .logo img { height:32px; width:auto; filter:brightness(0) invert(1); }   /* 地がティールなので白に（開いていたときのページと同じ） */
 
-    main { flex:1; width:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:clamp(20px, 5vw, 40px) 16px; }
+    main { flex:1; width:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:var(--sp-5) 16px; }
     .card { width:100%; max-width:520px; background:var(--cream); border-radius:20px; text-align:center;
-      padding:clamp(28px, 7vw, 44px) clamp(20px, 6vw, 44px) clamp(28px, 7vw, 40px);
+      padding:var(--sp-6) clamp(20px, 6vw, 44px) var(--sp-6);
       box-shadow:0 2px 6px rgba(0,0,0,.05), 0 14px 34px rgba(0,0,0,.08); }
     .card__kicker { font-size:var(--step--2); font-weight:700; letter-spacing:.16em; color:var(--red); }
     .card__title { font-family:"Zen Maru Gothic","Zen Kaku Gothic New",sans-serif; font-weight:700;
@@ -88,12 +88,12 @@
     /* ブル：開いていたときと同じく、水を抜いたブルの上に、チラシの水の絵（止め絵）を重ねる。
        ブルの毛と水は地のティールが透ける描き方なので、札（クリーム）の上ではなく、地の上に置く。
        水はブルの左に 15% はみ出すので、ブルを 7.5% 右へずらして、ブル＋水のまとまりを真ん中に置く */
-    .bull { position:relative; width:min(260px, 62vw); margin:0 auto clamp(14px, 3.5vw, 20px); transform:translateX(7.5%); }
+    .bull { position:relative; width:min(260px, 62vw); margin:0 auto var(--sp-4); transform:translateX(7.5%); }
     .bull__water { position:absolute; left:-15%; top:5.2486%; width:60%; pointer-events:none; }
 
-    .card__thanks { font-size:var(--step-0); font-weight:500; margin-top:clamp(14px, 3.5vw, 20px); }
-    .card__btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; margin-top:clamp(20px, 5vw, 28px);
-      min-height:48px; padding:12px 26px; border-radius:999px; background:var(--teal); color:var(--ink);
+    .card__thanks { font-size:var(--step-0); font-weight:500; margin-top:var(--sp-4); }
+    .card__btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; margin-top:var(--sp-5);
+      min-height:48px; padding:var(--step--2) 26px; border-radius:999px;   /* 上下は HP のボタンと同じ -2段 */ background:var(--teal); color:var(--ink);
       font-size:var(--step-0); font-weight:700; letter-spacing:.04em; text-decoration:none; transition:transform .2s, box-shadow .2s; }
     .card__btn:hover { transform:translateY(-2px); box-shadow:0 6px 16px rgba(0,0,0,.12); }
     .card__btn:focus-visible { outline:3px solid var(--ink); outline-offset:3px; }
@@ -133,16 +133,18 @@
     .md__strip::-webkit-scrollbar { display:none; }
     .md__slide { flex:0 0 100%; height:100%; display:flex; align-items:center; justify-content:center; padding:64px 12px 60px; scroll-snap-align:center; scroll-snap-stop:always; }
     .md__slide img { display:block; max-width:100%; max-height:100%; width:auto; height:auto; border-radius:10px; }
-    .md__close { position:fixed; top:8px; right:8px; width:48px; height:48px; border:0; border-radius:50%; background:rgba(255,255,255,.92); color:#000; font:inherit; font-size:28px; line-height:1; cursor:pointer; }
-    .md__nav { position:fixed; top:50%; width:48px; height:48px; margin-top:-24px; border:0; border-radius:50%; background:rgba(255,255,255,.92); color:#000; font:inherit; font-size:26px; line-height:1; cursor:pointer; display:none; }
+    .md__close { position:fixed; top:8px; right:8px; width:48px; height:48px; border:0; border-radius:50%; background:rgba(255,255,255,.92); color:#000; font:inherit; font-size:var(--step-2); line-height:1; cursor:pointer; }
+    .md__nav { position:fixed; top:50%; width:48px; height:48px; margin-top:-24px; border:0; border-radius:50%; background:rgba(255,255,255,.92); color:#000; font:inherit; font-size:var(--step-2); line-height:1; cursor:pointer; display:none; }
     .md__nav--prev { left:12px; } .md__nav--next { right:12px; }
     .md__nav:disabled { opacity:.3; cursor:default; }
     @media (hover: hover) and (pointer: fine) { .md__nav { display:block; } }
-    .md__count { position:fixed; left:0; right:0; bottom:16px; text-align:center; color:#fff; font-size:15px; font-weight:700; letter-spacing:.12em; }
+    .md__count { position:fixed; left:0; right:0; bottom:16px; text-align:center; color:#fff; font-size:var(--step--1); font-weight:700; letter-spacing:.12em; }
     .md__close:focus-visible, .md__nav:focus-visible { outline:3px solid #fff; outline-offset:2px; }
     .nurie .nurie__cap { font-size:var(--step--1); font-weight:700; letter-spacing:.04em; margin-top:var(--sp-2); }
     .card--class { text-align:left; }
     .card--class .card__kicker { text-align:center; }
+    /* ふだんの教室のブル（HP のキャラ・版14）。幅は物差しの8段（スマホ69px → PC 123px） */
+    .card__bull { display:block; width:var(--step-8); height:auto; margin:0 auto var(--sp-3); }
     .card__h2 { font-family:"Zen Maru Gothic","Zen Kaku Gothic New",sans-serif; font-weight:700; font-size:var(--step-2); line-height:1.45; text-align:center; margin-top:var(--sp-3); }
     .card__age { font-size:var(--step--1); margin-top:var(--sp-3); color:rgba(51,37,26,.8); }
     .card__actions { display:flex; flex-direction:column; align-items:center; gap:var(--sp-4); margin-top:var(--sp-5); }
@@ -152,7 +154,7 @@
     .card__sub { font-size:var(--step--1); color:var(--ink); text-decoration:underline; text-underline-offset:3px; }
     @media (min-width: 720px) { .card { max-width:640px; } }
 
-    footer { padding:0 16px clamp(18px, 4vw, 28px); font-family:"Inter",sans-serif; font-size:var(--step--2); color:rgba(255,255,255,.9); letter-spacing:.04em; }
+    footer { padding:0 16px var(--sp-5); font-family:"Inter",sans-serif; font-size:var(--step--2); color:rgba(255,255,255,.9); letter-spacing:.04em; }
     @media (prefers-reduced-motion: reduce) { .card__btn { transition:none; } .card__btn:hover { transform:none; } }
   </style>
 </head>
@@ -213,6 +215,7 @@
     </div>
 
     <div class="card card--class">
+      <img class="card__bull" src="./img/bull14.webp?v=1" width="400" height="542" alt="" loading="lazy" />
       <p class="card__kicker">ふだんの教室</p>
       <h2 class="card__h2"><span class="nb">こどもの育ちを、</span><span class="nb">いっしょに考える教室です</span></h2>
       <p class="card__lead">ブルーマウス（リトル）辰巳は、児童発達支援の教室です。ことばや、まわりとの関わりなど、気になることがあれば、見学だけ・お話を聞くだけでも、どうぞお気軽に。</p>
