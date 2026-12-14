@@ -112,6 +112,10 @@
     .nurie { margin-top:var(--sp-5); padding:var(--sp-4) 18px; border-radius:14px; background:#fff; text-align:left; }
     .nurie__h { font-weight:700; font-size:var(--step-1); line-height:1.5; }
     .nurie p { font-size:var(--step-0); margin-top:var(--sp-2); }
+    .nurie__photos { display:grid; grid-template-columns:1fr; gap:12px; margin-top:var(--sp-4); }
+    @media (min-width: 560px) { .nurie__photos { grid-template-columns:1fr 1fr; gap:10px; } }
+    .nurie__photos img { width:100%; height:auto; border-radius:10px; }
+    .nurie .nurie__cap { font-size:var(--step--1); font-weight:700; letter-spacing:.04em; margin-top:var(--sp-2); }
     .card--class { text-align:left; }
     .card--class .card__kicker { text-align:center; }
     .card__h2 { font-family:"Zen Maru Gothic","Zen Kaku Gothic New",sans-serif; font-weight:700; font-size:var(--step-2); line-height:1.45; text-align:center; margin-top:var(--sp-3); }
@@ -159,6 +163,11 @@
       <div class="nurie" id="nurie-show">
         <p class="nurie__h">ぬりえを、窓に飾っています</p>
         <p>もってきてくれたぬりえは、<span class="nb">12月25日まで、</span>2階の窓に外向きに飾っています。お近くに来たら、見上げてみてください。</p>
+        <div class="nurie__photos">
+          <img src="./img/thanks_mado1.webp?v=1" width="1000" height="1331" alt="窓いっぱいに飾った、クリスマスツリーと3びきのねずみのぬりえ" loading="lazy" />
+          <img src="./img/thanks_mado2.webp?v=1" width="1000" height="1329" alt="青空の見える窓に飾った、プレゼントやねずみのぬりえ" loading="lazy" />
+        </div>
+        <p class="nurie__cap"><span class="nb">教室の中から見たところ</span><span class="nb">（絵は裏から見えています）</span></p>
       </div>
     </div>
 
