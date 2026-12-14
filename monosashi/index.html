@@ -147,7 +147,7 @@
           <figcaption>当日の会場</figcaption>
         </figure>
         <figure>
-          <img src="./img/thanks_oekaki.webp" width="1170" height="1020" alt="透明なテントいっぱいに、こどもたちが絵の具で描いた絵" loading="lazy" />
+          <img src="./img/thanks_oekaki.webp?v=2" width="1120" height="940" alt="透明なテントいっぱいに、こどもたちが絵の具で描いた絵" loading="lazy" />
           <figcaption>みんなで描いた、透明テントのお絵描き</figcaption>
         </figure>
         <figure>
@@ -157,7 +157,8 @@
         <p class="photos__note">※写真は、お顔が分からないようにしています</p>
       </div>
 
-      <div class="nurie">
+      <!-- 12-14 ぬりえの展示は 12/25 まで。12/26 0:00（日本時間）を過ぎたら、この札は自分で消える（古い案内を残さない） -->
+      <div class="nurie" id="nurie-show">
         <p class="nurie__h">ぬりえを、窓に飾っています</p>
         <p>もってきてくれたぬりえは、<span class="nb">12月25日まで、</span>2階の窓に外向きに飾っています。お近くに来たら、見上げてみてください。</p>
       </div>
@@ -177,6 +178,10 @@
       </div>
     </div>
   </main>
+
+  <script>
+    try { if (Date.now() >= Date.parse('2026-12-26T00:00:00+09:00')) { var n = document.getElementById('nurie-show'); if (n) n.remove(); } } catch (e) {}
+  </script>
 
   <footer>© BLUE MOUSE All Rights Reserved.</footer>
 </body>
