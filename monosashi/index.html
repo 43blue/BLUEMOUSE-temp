@@ -112,9 +112,25 @@
     .nurie { margin-top:var(--sp-5); padding:var(--sp-4) 18px; border-radius:14px; background:#fff; text-align:left; }
     .nurie__h { font-weight:700; font-size:var(--step-1); line-height:1.5; }
     .nurie p { font-size:var(--step-0); margin-top:var(--sp-2); }
-    .nurie__photos { display:flex; flex-wrap:wrap; justify-content:center; align-items:flex-start; gap:12px; margin-top:var(--sp-4); }
-    .nurie__photos img { width:100%; height:auto; border-radius:10px; }
-    @media (min-width: 560px) { .nurie__photos { gap:10px; } .nurie__photos img { width:calc(50% - 5px); } }   /* 3枚目は下の段のまん中に */
+    /* 窓のぬりえの写真5枚：右から左へゆっくり流れ続ける（下のスクリプト）。指で横にすべらせて自分で送ることもできる。
+       スクリプトが動かない・「動きを減らす」設定の端末では、横に並べた形のまま（指で送れる） */
+    .mado { display:flex; gap:10px; overflow-x:auto; overflow-y:hidden; margin:var(--sp-4) -18px 0; padding:2px 18px 4px;
+      scroll-snap-type:x mandatory; scroll-padding-inline:18px; scrollbar-width:none; overscroll-behavior-x:contain; --mw:78%; }
+    .mado::-webkit-scrollbar { display:none; }
+    .mado:focus-visible { outline:3px solid var(--ink); outline-offset:2px; }
+    .mado > img { flex:0 0 var(--mw); width:var(--mw); height:auto; aspect-ratio:1000/1331; border-radius:10px; scroll-snap-align:start; }
+    .mado.is-flow { display:block; scroll-snap-type:none; padding-inline:0; }
+    .mado__track { display:flex; gap:10px; width:max-content; }
+    .mado__track > img { flex:0 0 auto; width:var(--mwpx); height:auto; aspect-ratio:1000/1331; border-radius:10px; }
+    @media (min-width: 560px) { .mado { --mw:46%; } }
+    .mado img { cursor:zoom-in; }
+    /* 写真を押すと大きく開く（自分のこどもの絵を探せるように） */
+    .md { padding:0; border:0; background:none; max-width:none; max-height:none; width:100%; height:100%; }
+    .md::backdrop { background:rgba(0,0,0,.82); }
+    .md__in { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; padding:56px 12px 24px; }
+    .md__img { display:block; max-width:100%; max-height:100%; width:auto; height:auto; border-radius:10px; }
+    .md__close { position:fixed; top:8px; right:8px; width:48px; height:48px; border:0; border-radius:50%; background:rgba(255,255,255,.92); color:#000; font:inherit; font-size:28px; line-height:1; cursor:pointer; }
+    .md__close:focus-visible { outline:3px solid #fff; outline-offset:2px; }
     .nurie .nurie__cap { font-size:var(--step--1); font-weight:700; letter-spacing:.04em; margin-top:var(--sp-2); }
     .card--class { text-align:left; }
     .card--class .card__kicker { text-align:center; }
@@ -163,12 +179,15 @@
       <div class="nurie" id="nurie-show">
         <p class="nurie__h">ぬりえを、窓に飾っています</p>
         <p>もってきてくれたぬりえは、<span class="nb">12月25日まで、</span>2階の窓に外向きに飾っています。お近くに来たら、見上げてみてください。</p>
-        <div class="nurie__photos">
-          <img src="./img/thanks_mado1.webp?v=1" width="1000" height="1331" alt="窓いっぱいに飾った、クリスマスツリーと3びきのねずみのぬりえ" loading="lazy" />
-          <img src="./img/thanks_mado3.webp?v=1" width="1000" height="1331" alt="大きな星と、ねずみのぬりえを飾った窓" loading="lazy" />
-          <img src="./img/thanks_mado2.webp?v=1" width="1000" height="1329" alt="青空の見える窓に飾った、プレゼントやねずみのぬりえ" loading="lazy" />
+        <div class="mado" id="mado" tabindex="0" aria-label="窓に飾ったぬりえの写真（5枚。横にすべらせて見られます）">
+          <img src="./img/thanks_mado1.webp?v=2" width="1000" height="1331" alt="クリスマスツリーと、3びきのねずみのぬりえを飾った窓" />
+          <img src="./img/thanks_mado3.webp?v=2" width="1000" height="1331" alt="大きな黄色い星と、ねずみのぬりえを飾った窓" />
+          <img src="./img/thanks_mado2.webp?v=2" width="1000" height="1331" alt="緑のプレゼントと、ねずみのぬりえを飾った窓" />
+          <img src="./img/thanks_mado4.webp?v=2" width="1000" height="1331" alt="大きなプレゼントと、2ひきのねずみのぬりえを飾った窓" />
+          <img src="./img/thanks_mado5.webp?v=2" width="1000" height="1331" alt="オレンジの星と、3びきのねずみのぬりえを飾った窓" />
         </div>
-        <p class="nurie__cap"><span class="nb">教室の中から見たところ</span><span class="nb">（絵は裏から見えています）</span></p>
+        <dialog class="md" id="mado-dialog" aria-label="窓のぬりえの写真"><div class="md__in"><img class="md__img" alt="" /><button type="button" class="md__close" aria-label="閉じる">×</button></div></dialog>
+        <p class="nurie__cap"><span class="nb">教室の中から見たところ</span><span class="nb">（絵は裏から見えています）。</span><span class="nb">写真を押すと、</span><span class="nb">大きく見られます</span></p>
       </div>
     </div>
 
@@ -192,5 +211,88 @@
   </script>
 
   <footer>© BLUE MOUSE All Rights Reserved.</footer>
+  <script>
+  // 窓のぬりえ：右から左へゆっくり流し続ける（HP のぬりえと同じ動き）。同じ5枚を5組並べ、真ん中の組のあたりを行き来する。
+  // 指が触れている間・指で送った直後・マウスを乗せている間・画面に入っていない間は止まり、そのあと、その場所から続きを流す。
+  // ぬりえの札が消えた後（12/26 以降）や、「動きを減らす」設定の端末では何もしない（横に並べた形のまま、指で送れる）
+  (function () {
+    var list = document.getElementById('mado');
+    if (!list || !window.requestAnimationFrame) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var originals = Array.prototype.slice.call(list.children);
+    var N = originals.length, COPIES = 5, MID = 2;
+    var track = document.createElement('div');
+    track.className = 'mado__track';
+    for (var k = 0; k < COPIES; k++) {
+      originals.forEach(function (im) {
+        var el = im;
+        if (k !== MID) { el = im.cloneNode(true); el.setAttribute('alt', ''); el.setAttribute('aria-hidden', 'true'); }
+        track.appendChild(el);
+      });
+    }
+    list.appendChild(track);
+    list.classList.add('is-flow');
+
+    var SPEED = 28, IDLE = 300, open = false, keyFocus = false;
+    // キーボードで選んでいる間だけ止める（指やマウスで写真を押したあとに、止まったままにならないように）
+    list.addEventListener('focusin', function (e) { try { keyFocus = e.target.matches(':focus-visible'); } catch (err) { keyFocus = false; } });
+    list.addEventListener('focusout', function () { keyFocus = false; });
+    document.addEventListener('mado-open', function (e) { open = e.detail; });
+    var setW = 0, pos = 0, lastSet = -1, lastUser = 0, touching = false, hovering = false, visible = true;
+    function put() { list.scrollLeft = pos; lastSet = list.scrollLeft; }
+    function normalize() { while (pos >= (MID + 1) * setW) pos -= setW; while (pos < MID * setW) pos += setW; }
+    function measure() {
+      // 1枚の幅は、ふだんの形（指で送る形）と同じ割合にする
+      var share = window.matchMedia('(min-width: 560px)').matches ? 0.46 : 0.78;
+      list.style.setProperty('--mwpx', Math.round(list.clientWidth * share) + 'px');
+      var w = track.children[N].offsetLeft - track.children[0].offsetLeft;
+      if (w <= 0) return;
+      var frac = setW ? (list.scrollLeft - MID * setW) / setW : 0;
+      setW = w; pos = (MID + frac) * setW; normalize(); put();
+    }
+    list.addEventListener('scroll', function () { if (Math.abs(list.scrollLeft - lastSet) > 1) lastUser = performance.now(); }, { passive: true });
+    list.addEventListener('touchstart', function () { touching = true; }, { passive: true });
+    function up() { touching = false; lastUser = performance.now(); }
+    list.addEventListener('touchend', up);
+    list.addEventListener('touchcancel', up);
+    list.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hovering = true; });
+    list.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') hovering = false; });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }).observe(list);
+    var prev = 0, wasPaused = true;
+    function tick(t) {
+      var dt = prev ? Math.min(t - prev, 100) : 0; prev = t;
+      if (!list.isConnected) return;
+      var paused = touching || hovering || !visible || (t - lastUser < IDLE) || keyFocus || open;
+      if (paused) { wasPaused = true; }
+      else {
+        if (wasPaused) { pos = list.scrollLeft; wasPaused = false; }
+        pos += SPEED * dt / 1000; normalize(); put();
+      }
+      requestAnimationFrame(tick);
+    }
+    measure();
+    var timer;
+    window.addEventListener('resize', function () { clearTimeout(timer); timer = setTimeout(measure, 200); });
+    requestAnimationFrame(tick);
+  })();
+
+  // 写真を押すと大きく開く。外側か「×」を押すと閉じる。窓が使えない古いブラウザでは何もしない
+  (function () {
+    var list = document.getElementById('mado'), dlg = document.getElementById('mado-dialog');
+    if (!list || !dlg || typeof dlg.showModal !== 'function') return;
+    var big = dlg.querySelector('.md__img');
+    function tell(v) { try { document.dispatchEvent(new CustomEvent('mado-open', { detail: v })); } catch (e) {} }
+    list.addEventListener('click', function (e) {
+      var im = e.target.closest('img'); if (!im) return;
+      big.src = im.currentSrc || im.src;
+      // 流している間の写しには説明が無いので、本物（真ん中の組）の説明を使う
+      var all = list.querySelectorAll('img'), i = [].indexOf.call(all, im);
+      big.alt = im.getAttribute('alt') || (all[10 + i % 5] || {}).alt || '';
+      dlg.showModal(); tell(true);
+    });
+    dlg.addEventListener('click', function (e) { if (e.target !== big) dlg.close(); });
+    dlg.addEventListener('close', function () { tell(false); });
+  })();
+  </script>
 </body>
 </html>
