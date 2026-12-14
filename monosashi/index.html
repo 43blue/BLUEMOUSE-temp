@@ -103,8 +103,12 @@
     /* 2026-12-14 お礼の版：写真とぬりえ、教室の札 */
     main { justify-content:flex-start; }
     .card + .card { margin-top:var(--sp-5); }
-    .card__lead, .nurie p { word-break:auto-phrase; }   /* 日本語を文節で折り返す（対応していないブラウザはふだんどおり） */
-    .card__lead { font-size:var(--step-0); margin-top:var(--sp-4); text-align:left; }
+    .card__lead { font-size:var(--step-0); margin-top:var(--sp-4); }
+    /* 本文は両端揃え（日本語の本の組み方）。行の右端が札の右の余白にそろい、左に寄って見えない。
+       12-14 直し：前は左揃え＋「行の長さをならす」（text-wrap: pretty）だった。iPhone（Safari）はこれで
+       全部の行を短くそろえるため、どの行も右に3文字ぶんほど空き、本文が左に寄って見えていた（「お／越し」のような切れ方も）。
+       文節で折り返す指定（auto-phrase）も、右端がそろわないので外した */
+    .card__lead, .nurie p:not(.nurie__h):not(.nurie__cap):not(.md__count) { text-align:justify; text-wrap:wrap; word-break:normal; line-break:strict; }
     .photos { display:grid; gap:var(--sp-4); margin-top:var(--sp-5); text-align:left; }
     .photos figure { margin:0; }
     .photos img { width:100%; border-radius:12px; }
@@ -189,7 +193,7 @@
       <!-- 12-14 ぬりえの展示は 12/25 まで。12/26 0:00（日本時間）を過ぎたら、この札は自分で消える（古い案内を残さない） -->
       <div class="nurie" id="nurie-show">
         <p class="nurie__h">ぬりえを、窓に飾っています</p>
-        <p>もってきてくれたぬりえは、<span class="nb">12月25日まで、</span>2階の窓に外向きに飾っています。お近くに来たら、見上げてみてください。</p>
+        <p>もってきてくれたぬりえは、<span style="white-space:nowrap">12月25日</span>まで、2階の窓に外向きに飾っています。お近くに来たら、見上げてみてください。</p>
         <div class="mado" id="mado" tabindex="0" aria-label="窓に飾ったぬりえの写真（5枚。横にすべらせて見られます）">
           <img src="./img/thanks_mado1.webp?v=2" width="1000" height="1331" alt="クリスマスツリーと、3びきのねずみのぬりえを飾った窓" />
           <img src="./img/thanks_mado3.webp?v=2" width="1000" height="1331" alt="大きな黄色い星と、ねずみのぬりえを飾った窓" />
