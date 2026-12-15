@@ -38,7 +38,21 @@ body { font-size: var(--step-0); }
      切ってよい所は、句読点・かっこ・空白と、HTML に入れた <wbr> だけ。
      1行に収まらない長い語だけは、はみ出さないよう途中で切る。
    ・切れる所の中から、行の長さが揃う所を選ぶ。
-   ・本文は、最後の行に1〜2文字だけ落ちないようにする。
    （対応していないブラウザでは、ふつうに折り返すだけで崩れない） */
 h1, h2, h3, h4 { word-break: keep-all; overflow-wrap: anywhere; text-wrap: balance; }
-p, li, td, th, dd, dt, figcaption { text-wrap: pretty; }
+
+/* 本文は両端揃え（日本語の本と同じ組み方。行の右端がそろう）。2026-12-14
+   ・前は本文に「行の長さをならす」（text-wrap: pretty）を入れていた。
+     iPhone（Safari）はこれで全部の行を短くそろえ、右に平均3文字ぶん空いて
+     本文が左に寄って見えていた（8ページの3行以上の本文99か所のうち91か所）。
+     両端揃えにしても、ならす設定が残っていると文字の間が広がるので外した。
+   ・:where() は「いちばん弱い決まり」。各ページで揃え方を指定した所はそちらが勝つ。
+   ・中央揃えの枠の中の文は、両端揃えにすると左に寄る。下の一覧の枠の中は、
+     親の揃え方（中央）をそのまま受け継ぐ。中央揃えの枠を新しく作ったら、ここに足す。 */
+:where(p, li, dd, figcaption) { text-align: justify; }
+:where(.pg-hero__text, .pg-quote, .pg-cta, .pg-page-header, .section-header, .cta,
+       .ct-header, .ct-submit, .pp-header, .pp-footer-info, .rc-insta,
+       .thanks__card, .nf-main, .card) :where(p, li, dd, figcaption) { text-align: inherit; }
+/* 本文ではない短い行（見出しのような太い一文・吹き出し・時間割や見学の表）も、
+   両端揃えにすると文字の間が開きすぎるので、親の揃え方のまま。 */
+:where(.pg-intro__lead, .pg-worry-list li, .rc-visit__list li, .pg-schedule-list li) { text-align: inherit; }
