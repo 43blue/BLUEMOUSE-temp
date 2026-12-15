@@ -74,10 +74,52 @@
     img { display:block; max-width:100%; height:auto; }
     .nb { display:inline-block; }
 
-    .logo { margin-top:var(--sp-5); }
-    .logo img { height:32px; width:auto; filter:brightness(0) invert(1); }   /* 地がティールなので白に（開いていたときのページと同じ） */
+    /* ヘッダーとメニュー：HP のほかのページ（child.html など）と同じ作り・同じ幅で切り替える（2026-12-14 43さん「ハンバーガーメニューいらないの？」）。
+       違いは2つだけ。地がティールなので、ロゴは白（開いていたときのページと同じ）、ヘッダーの地はティールを少し透かす。
+       リンクの文字は、ティールの上で読めるよう HP の薄い茶色ではなく濃い茶色（--ink） */
+    :root { --coral:#f2906c; --yellow:#f5d24a; --header-h:60px; }
+    .header { position:fixed; top:0; left:0; right:0; z-index:100; display:flex; align-items:center; justify-content:space-between;
+      padding:0 32px; height:var(--header-h); background:rgba(95,193,199,.86); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+      border-bottom:1px solid rgba(0,0,0,.06); }
+    .header__logo img { height:32px; width:auto; filter:brightness(0) invert(1); }
+    .header__nav { display:flex; align-items:center; gap:var(--step-2); }
+    .header__link { font-size:var(--step--1); font-weight:500; letter-spacing:.06em; color:var(--ink); text-decoration:none; white-space:nowrap; transition:opacity .2s; }
+    .header__link:hover { opacity:.7; }
+    .header__cta { display:inline-flex; align-items:center; padding:8px 20px; background:var(--coral); color:#fff; font-size:var(--step--1); font-weight:600;
+      border-radius:100px; white-space:nowrap; cursor:pointer; text-decoration:none; transition:background .2s; }
+    .header__cta:hover { background:#e87e59; }
+    .header__cta-wrap { position:relative; }
+    .header__cta-drop { display:none; position:absolute; top:100%; right:0; padding-top:10px; min-width:210px; z-index:200; flex-direction:column; gap:2px; }
+    .header__cta-drop::before { content:''; position:absolute; top:10px; left:0; right:0; bottom:0; background:#fff; border-radius:14px; box-shadow:0 8px 32px rgba(0,0,0,.12); z-index:-1; }
+    .header__cta-wrap:hover .header__cta-drop, .header__cta-wrap:focus-within .header__cta-drop { display:flex; }
+    .header__cta-drop a { padding:10px 14px; font-size:var(--step--1); font-weight:600; border-radius:8px; color:var(--ink); white-space:nowrap; text-decoration:none; transition:background .15s; }
+    .header__cta-drop a:nth-child(1):hover { background:#e8f0ee; color:#3a6b5e; }
+    .header__cta-drop a:nth-child(2):hover { background:#fef9e7; color:#6b4f08; }
+    .header__cta-drop a:nth-child(3):hover { background:#e8f6f7; color:#2f767a; }
+    .header__cta-drop a:nth-child(4):hover { background:#f2ebe0; color:#8a6408; }
+    .header__burger { display:none; flex-direction:column; gap:5px; background:none; border:none; cursor:pointer; padding:8px; }
+    .header__burger span { display:block; width:20px; height:1.5px; background:var(--ink); border-radius:2px; transition:transform .3s, opacity .3s; }
+    .header__burger.is-open span:nth-child(1) { transform:translateY(6.5px) rotate(45deg); }
+    .header__burger.is-open span:nth-child(2) { opacity:0; }
+    .header__burger.is-open span:nth-child(3) { transform:translateY(-6.5px) rotate(-45deg); }
+    .mobile-nav { display:flex; position:fixed; top:var(--header-h); left:0; right:0; bottom:0; background:rgba(255,254,251,.98); backdrop-filter:blur(16px);
+      z-index:200; flex-direction:column; align-items:center; justify-content:center; gap:var(--step-2);
+      opacity:0; visibility:hidden; transform:translateY(-8px); pointer-events:none; transition:opacity .4s ease, transform .4s ease, visibility 0s linear .4s; }
+    .mobile-nav.is-open { opacity:1; visibility:visible; transform:translateY(0); pointer-events:auto; transition:opacity .4s ease, transform .4s ease, visibility 0s linear 0s; }
+    .mobile-nav a { font-size:var(--step-0); color:#8a7a6e; letter-spacing:.08em; text-decoration:none; }
+    .mobile-nav a.mn-link--campaign { position:relative; display:inline-flex; align-items:center; color:#33251a; font-weight:600; }
+    .mobile-nav a.mn-link--campaign .mn-badge { position:absolute; right:100%; margin-right:9px; top:50%; transform:translateY(-50%); }
+    .mn-badge { font-size:var(--step--2); font-weight:700; letter-spacing:.06em; line-height:1.5; color:#6b4f08; background:#f5d24a; padding:3px 9px; border-radius:100px; white-space:nowrap; }
+    .mn-insta { display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px; border:1.5px solid rgba(0,0,0,.15); border-radius:12px; color:var(--ink); margin-top:8px; }
+    .mn-insta:hover { border-color:var(--yellow); color:var(--yellow); }
+    body.mn-lock { overflow:hidden; }
+    @media (max-width:780px) { :root { --header-h:56px; } .header { padding:0 16px; } .header__nav { display:none; } .header__burger { display:flex; } }
+    @media (min-width:781px) and (max-width:1024px) { .header { padding:0 20px; } .header__nav { gap:var(--step-0); } }
+    @media (min-width:781px) and (max-width:959px) { .header__nav { display:none; } .header__burger { display:flex; } }
+    @media (prefers-reduced-motion: reduce) { .mobile-nav, .mobile-nav.is-open, .header__burger span { transition:none; } }
 
-    main { flex:1; width:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:var(--sp-5) 16px; }
+    main { flex:1; width:100%; display:flex; flex-direction:column; align-items:center; justify-content:center;
+      padding:calc(var(--header-h) + var(--sp-5)) 16px var(--sp-5); }
     .card { width:100%; max-width:520px; background:var(--cream); border-radius:20px; text-align:center;
       padding:var(--sp-6) clamp(20px, 6vw, 44px) var(--sp-6);
       box-shadow:0 2px 6px rgba(0,0,0,.05), 0 14px 34px rgba(0,0,0,.08); }
@@ -163,7 +205,39 @@
   </style>
 </head>
 <body>
-  <a href="/" class="logo"><img src="../logo.png" width="250" height="40" alt="BLUE MOUSE" /></a>
+  <header class="header">
+    <a href="/" class="header__logo"><img src="/logo.png" width="250" height="40" alt="BLUE MOUSE" /></a>
+    <nav class="header__nav" aria-label="サイト内">
+      <a href="/child.html" class="header__link">児童発達支援</a>
+      <a href="/afterschool.html" class="header__link">放課後等デイサービス</a>
+      <a href="/visit.html" class="header__link">保育所等訪問支援</a>
+      <a href="/recruit.html" class="header__link">採用情報</a>
+      <div class="header__cta-wrap">
+        <a href="/contact.html" class="header__cta">お問い合わせ ›</a>
+        <div class="header__cta-drop">
+          <a href="/contact.html">お問い合わせ</a>
+          <a href="/contact.html?type=child">児童発達支援 体験</a>
+          <a href="/contact.html?type=afterschool">放課後等デイサービス 体験</a>
+          <a href="/contact.html?type=visit">保育所等訪問支援 相談</a>
+        </div>
+      </div>
+    </nav>
+    <button class="header__burger" id="burger" aria-label="メニュー" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span><span></span></button>
+  </header>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="メニュー">
+    <a href="/" class="mn-link">Front</a>
+    <a href="/philosophy.html" class="mn-link">BLUE MOUSEの想い</a>
+    <a href="/child.html" class="mn-link">児童発達支援</a>
+    <a href="/afterschool.html" class="mn-link">放課後等デイサービス</a>
+    <a href="/visit.html" class="mn-link">保育所等訪問支援</a>
+    <a href="/recruit.html" class="mn-link">採用情報</a>
+    <a href="/monosashi/" class="mn-link mn-link--campaign" aria-current="page"><span class="mn-badge">ありがとう</span>ものさしマルシェ</a>
+    <a href="/contact.html" class="mn-link" style="color:var(--coral); font-weight:600;">お問い合わせ</a>
+    <!-- インスタは本物のアカウント（@bluemouse.blue）。HP のほかのページはまだ古い名前（blue_mouse_okayama）のまま＝43さんの判断待ち -->
+    <a class="mn-insta" href="https://www.instagram.com/bluemouse.blue/" target="_blank" rel="noopener" aria-label="Instagram">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg>
+    </a>
+  </nav>
 
   <main>
     <div class="bull" aria-hidden="true">
@@ -351,6 +425,16 @@
       tell(false);
     });
     window.addEventListener('resize', function () { if (dlg.open) go(idx, false); });   // 画面を回したときも、見ていた写真のまま
+  })();
+  </script>
+  <script>
+  /* メニューの開け閉め（HP のほかのページと同じ動き） */
+  (function () {
+    var burger = document.getElementById('burger'), nav = document.getElementById('mobile-nav');
+    function set(open) { burger.classList.toggle('is-open', open); nav.classList.toggle('is-open', open); burger.setAttribute('aria-expanded', open ? 'true' : 'false'); document.body.classList.toggle('mn-lock', open); }
+    burger.addEventListener('click', function () { set(!nav.classList.contains('is-open')); });
+    nav.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { set(false); }); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('is-open')) { set(false); burger.focus(); } });
   })();
   </script>
 </body>
