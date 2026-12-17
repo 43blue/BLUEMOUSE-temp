@@ -1200,11 +1200,11 @@
     var lv1Buttons = lv1Tabs.querySelectorAll('.ct-tab');
     var lv2Buttons = lv2Wrap.querySelectorAll('.ct-tab');
     var lv3Buttons = lv3Wrap.querySelectorAll('.ct-tab');
+    // 開いた時点で、選ばれている「ご利用について → 児童発達支援 → 体験」のフォームを出す（2026-12-17 43さん）。
+    // 以前はどれかを押すまで何も出さない作りで、タブが選ばれて見えるのに下が空だった
     var state = { role: 'user', facility: 'child', choice: 'trial' };
-    var revealed = false;
 
     var applyForm = function () {
-      if (!revealed) { showForm(null); showAccess(null); updateSummary('', false); return; }
       if (state.role === 'recruit') { showForm('recruit'); showAccess(null); updateSummary('採用について', false, true); return; }
       // 訪問支援は園へ出向く事業で「体験」という入口が無いため、レベル3を使わない。
       // 所在地は児発と同じ辰巳教室なのでアクセス表示は child を流用する
@@ -1246,17 +1246,16 @@
     };
 
     lv1Buttons.forEach(function (btn) {
-      btn.addEventListener('click', function () { revealed = true; state.role = btn.getAttribute('data-role'); render(); });
+      btn.addEventListener('click', function () { state.role = btn.getAttribute('data-role'); render(); });
     });
     lv2Buttons.forEach(function (btn) {
       btn.addEventListener('click', function () {
-        revealed = true;
         state.facility = btn.getAttribute('data-facility');
         render();
       });
     });
     lv3Buttons.forEach(function (btn) {
-      btn.addEventListener('click', function () { revealed = true; state.choice = btn.getAttribute('data-choice'); render(); });
+      btn.addEventListener('click', function () { state.choice = btn.getAttribute('data-choice'); render(); });
     });
 
     render();
