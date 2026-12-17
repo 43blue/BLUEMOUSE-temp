@@ -334,6 +334,10 @@
     margin-top: 3px;
   }
   .floating-cta__main { font-size: var(--step--1); font-weight: 700; letter-spacing: .03em; line-height: 1.15; }
+  /* 見学（児発だけ）を足した（2026-12-17）。中黒の左右の空きを詰めて、円の中に収める */
+  .floating-cta__dot { display: inline-block; margin: 0 -.3em; }
+  /* スマホの円（78px）では「見学・体験」の段が円の縁に触れたので、一段小さくして下の「お問い合わせ」と同じだけ縁から離す */
+  @media (max-width: 780px) { .floating-cta .floating-cta__main { font-size: 12.4px; letter-spacing: .01em; } }
   .floating-cta__sub { font-size: var(--step--2); font-weight: 600; letter-spacing: .01em; opacity: .95; line-height: 1.2; }
   .floating-cta:hover { transform: translateY(-4px) scale(1.06); box-shadow: 0 14px 34px rgba(242,144,108,.55); }
   @media (max-width: 780px) {
@@ -344,7 +348,7 @@
   }
 </style>
 <a href="./contact.html" class="floating-cta">
-  <span class="floating-cta__main">体験</span>
+  <span class="floating-cta__main">見学<span class="floating-cta__dot">・</span>体験</span>
   <span class="floating-cta__sub">お問い合わせ</span>
   <svg class="floating-cta__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
 </a>
