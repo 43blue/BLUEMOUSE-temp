@@ -178,6 +178,17 @@
     .ct-tabs-lv3-wrap .ct-tab { flex:none; font-size:var(--step--1); padding:4px 2px 6px; border-radius:0; border-bottom:2px solid transparent; color:#a89583; }
     .ct-tabs-lv3-wrap .ct-tab.is-active { background:transparent; color:var(--ink); border-bottom-color:var(--ink); font-weight:700; }
     .ct-tabs-lv3-wrap .ct-tabs { flex-wrap:wrap; row-gap:6px; }
+    /* 見学（児発だけ）：児発を選ぶとすっと開き、ほかを選ぶと畳まれる。
+       幅を0にするだけだと前後の間（gap）が二重に残るので、左の間をマイナスで打ち消す */
+    .ct-tabs-lv3-wrap .ct-tab--tour {
+      max-width:5em; overflow:hidden; white-space:nowrap;
+      transition:max-width .35s cubic-bezier(.22,1,.36,1), opacity .25s ease, margin-left .35s cubic-bezier(.22,1,.36,1), color .2s, border-color .2s;
+    }
+    .ct-tabs-lv3-wrap.is-no-tour .ct-tab--tour {
+      max-width:0; opacity:0; padding-left:0; padding-right:0;
+      margin-left:calc(-1 * var(--step-0)); pointer-events:none;
+    }
+    @media (prefers-reduced-motion: reduce) { .ct-tabs-lv3-wrap .ct-tab--tour { transition:none; } }
     /* 選択後の確認表示に付ける期間ラベル。
        イエロー＝情報ラベル（コーラルは送信ボタン＝行動色なので使わない） */
     .ct-summary-badge { display:inline-block; margin-left:8px; vertical-align:2px;
@@ -614,7 +625,7 @@
   <!-- Title -->
   <div class="ct-header fade-in">
     <p class="ct-tag">Contact</p>
-    <h1 class="ct-title">体験・お問い合わせ</h1>
+    <h1 class="ct-title">体験・見学・<wbr>お問い合わせ</h1>
     <p class="ct-sub">ご利用のご相談はもちろん、お仕事にご興味のある方からのお問い合わせもお待ちしております。</p>
   </div>
 
@@ -639,6 +650,8 @@
     <div class="ct-tabs-lv3-wrap" id="ct-tabs-lv3-wrap">
       <div class="ct-tabs" id="ct-tabs-lv3">
         <button type="button" class="ct-tab" data-choice="trial">体験</button>
+        <!-- 見学は児童発達支援だけで受け付ける（2026-12-17 43さん）。放デイを選ぶと畳まれる -->
+        <button type="button" class="ct-tab ct-tab--tour" data-choice="tour">見学</button>
         <button type="button" class="ct-tab" data-choice="general">お問い合わせ</button>
       </div>
     </div>
@@ -1075,7 +1088,9 @@
   }
 
   var FACILITY_NAME = { child: '児童発達支援', afterschool: '放課後等デイサービス', visit: '保育所等訪問支援' };
-  var CHOICE_NAME = { trial: '体験', general: 'お問い合わせ' };
+  var CHOICE_NAME = { trial: '体験', tour: '見学', general: 'お問い合わせ' };
+  // 児発の専用フォームは「体験」と「見学」で共用する。送るときの件名と種類をこれで分ける
+  var childKind = 'trial';
 
   function updateSummary(text, isChild, isRecruit, badge) {
     summaryEls.forEach(function (el) {
@@ -1175,12 +1190,6 @@
     updateSummary(FACILITY_NAME.afterschool + '・' + CHOICE_NAME.trial, false);
     lv1Wrap.style.display = 'none';
     ctSubsteps.style.display = 'none';
-  } else if (urlType === 'child') {
-    showForm('child');
-    showAccess('child');
-    updateSummary(FACILITY_NAME.child + '・' + CHOICE_NAME.trial, true);
-    lv1Wrap.style.display = 'none';
-    ctSubsteps.style.display = 'none';
   } else if (urlType === 'visit') {
     // 訪問支援ページのボタンから直接このフォームへ来る経路。
     // 段階選択を飛ばすので、レベル1〜3は隠す
@@ -1203,6 +1212,13 @@
     // 開いた時点で、選ばれている「ご利用について → 児童発達支援 → 体験」のフォームを出す（2026-12-17 43さん）。
     // 以前はどれかを押すまで何も出さない作りで、タブが選ばれて見えるのに下が空だった
     var state = { role: 'user', facility: 'child', choice: 'trial' };
+    // ?type=child（各ページの「児童発達支援 体験」から）は児発に決まっているので、
+    // 上の2段は隠し、「体験／見学／お問い合わせ」だけ選べるようにする。?choice=tour なら見学を選んだ状態で開く
+    if (urlType === 'child') {
+      lv1Wrap.style.display = 'none';
+      lv2Wrap.style.display = 'none';
+    }
+    if (urlParams.get('choice') === 'tour') state.choice = 'tour';
 
     var applyForm = function () {
       if (state.role === 'recruit') { showForm('recruit'); showAccess(null); updateSummary('採用について', false, true); return; }
@@ -1217,8 +1233,9 @@
       showAccess(state.facility);
       updateSummary(FACILITY_NAME[state.facility] + '・' + CHOICE_NAME[state.choice], state.facility === 'child',
         false, null);
-      // 児発の体験は専用フォーム（年齢・性別などを聞く）に分岐する
-      if (state.facility === 'child' && state.choice === 'trial') {
+      // 児発の体験・見学は専用フォーム（年齢・性別などを聞く）に分岐する
+      if (state.facility === 'child' && (state.choice === 'trial' || state.choice === 'tour')) {
+        childKind = state.choice;
         showForm('child');
         return;
       }
@@ -1233,6 +1250,15 @@
     };
 
     var render = function () {
+      // 見学は児発だけ。児発以外を選んだときに見学が選ばれたままなら、体験に戻す
+      var tourOK = state.facility === 'child';
+      if (!tourOK && state.choice === 'tour') state.choice = 'trial';
+      lv3Wrap.classList.toggle('is-no-tour', !tourOK);
+      var tourBtn = lv3Wrap.querySelector('.ct-tab--tour');
+      if (tourBtn) {
+        tourBtn.tabIndex = tourOK ? 0 : -1;
+        tourBtn.setAttribute('aria-hidden', tourOK ? 'false' : 'true');
+      }
       lv1Buttons.forEach(function (b) { b.classList.toggle('is-active', b.getAttribute('data-role') === state.role); });
       var showLower = state.role === 'user';
       ctSubsteps.classList.toggle('is-collapsed', !showLower);
@@ -1439,9 +1465,9 @@
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify({
-          // このフォームは児発の体験の専用窓口なので、宛先は常に児発
+          // このフォームは児発の体験・見学の専用窓口なので、宛先は常に児発
           access_key: accessKeyFor('child'),
-          subject: '【BLUE MOUSE（LITTLE）辰巳】児童発達支援 体験お申し込み',
+          subject: '【BLUE MOUSE（LITTLE）辰巳】児童発達支援 ' + (childKind === 'tour' ? '見学' : '体験') + 'お申し込み',
           from_name: 'BLUE MOUSE お問い合わせフォーム',
           child_age: ageEl.value,
           gender: genEl.value,
@@ -1449,7 +1475,7 @@
           email: emailEl.value,
           phone: telEl.value,
           facility: 'BLUE MOUSE（LITTLE）辰巳',
-          inquiry_type: '体験のご希望',
+          inquiry_type: childKind === 'tour' ? '見学のご希望' : '体験のご希望',
           traffic_source: trafficSource(),
         message: document.getElementById('c-message').value
         })
@@ -1457,7 +1483,7 @@
       .then(function(r) { return r.json(); })
       .then(function(j) {
         if (j.success) {
-          sendLead('taiken', 'BLUE MOUSE（LITTLE）辰巳');
+          sendLead(childKind === 'tour' ? 'kengaku' : 'taiken', 'BLUE MOUSE（LITTLE）辰巳');
           window.location.href = './thanks.html';
         }
         else { throw new Error(j.message || 'error'); }
