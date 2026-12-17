@@ -610,7 +610,7 @@
       <span class="header__cta">お問い合わせ ›</span>
       <div class="header__cta-drop">
         <a href="./contact.html">お問い合わせ</a>
-        <a href="./contact.html?type=child">児童発達支援 体験</a>
+        <a href="./contact.html?type=child">児童発達支援 見学・体験</a>
         <a href="./contact.html?type=afterschool">放課後等デイサービス 体験</a>
         <a href="./contact.html?type=visit">保育所等訪問支援 相談</a>
       </div>
@@ -1229,7 +1229,7 @@
     // 開いた時点で、選ばれている「ご利用について → 児童発達支援 → 体験」のフォームを出す（2026-12-17 43さん）。
     // 以前はどれかを押すまで何も出さない作りで、タブが選ばれて見えるのに下が空だった
     var state = { role: 'user', facility: 'child', choice: 'trial' };
-    // ?type=child（各ページの「児童発達支援 体験」から）は児発に決まっているので、
+    // ?type=child（各ページの「児童発達支援 見学・体験」から）は児発に決まっているので、
     // 上の2段は隠し、「体験／見学／お問い合わせ」だけ選べるようにする。?choice=tour なら見学を選んだ状態で開く
     if (urlType === 'child') {
       lv1Wrap.style.display = 'none';
