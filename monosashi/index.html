@@ -62,8 +62,11 @@
   <!-- 2026-12-14 43さん「モジュラースケールか？」→ お礼の版は HP のほかのページと同じ物差し（scale.css）で組む。開いていたときはチラシのデザインなので対象外だった -->
   <link rel="stylesheet" href="/scale.css?v=2" />
   <style>
+  /* 色：2026-12-18 に、すべてブルの「ものさしの色」（ロゴのティール #5FC1C7 から、明るさ・あざやかさ・色みを黄金比で刻んだ段）に置き換えた。
+     字の濃さの段は2つ＝見出し・強調は黒へ2（#372718）、本文・補助は黒へ1（#685646）。黄の地の上の字は黒へ2の黄（#362902）。
+     色を足すときも段の色から選ぶ。下の説明書きに残っている色番号と比の数字は、置き換え前の値。 */
     /* 色は開いていたときのページと同じ（地のティール・クリームの札・見出しの赤） */
-    :root { --teal:#5fc1c7; --red:#9c2d1e; --cream:#fef7e7; --ink:#33251a; }
+    :root { --teal:#5fc1c7; --red:#9c2d1e; --cream:#fef7e7; --ink:#372718; }
     /* 余白の段（HP のほかのページと同じ。1・2 は細かな部品用の 4px・8px） */
     :root { --sp-1:4px; --sp-2:8px; --sp-3:var(--step--2); --sp-4:var(--step-0); --sp-5:var(--step-2); --sp-6:var(--step-3); --sp-7:var(--step-5); --sp-8:var(--step-6); }
     *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
@@ -77,7 +80,7 @@
     /* ヘッダーとメニュー：HP のほかのページ（child.html など）と同じ作り・同じ幅で切り替える（2026-12-14 43さん「ハンバーガーメニューいらないの？」）。
        違いは2つだけ。地がティールなので、ロゴは白（開いていたときのページと同じ）、ヘッダーの地はティールを少し透かす。
        リンクの文字は、ティールの上で読めるよう HP の薄い茶色ではなく濃い茶色（--ink） */
-    :root { --coral:#f2906c; --yellow:#f5d24a; --header-h:60px; }
+    :root { --coral:#fe8a68; --yellow:#f4c847; --header-h:60px; }
     .header { position:fixed; top:0; left:0; right:0; z-index:100; display:flex; align-items:center; justify-content:space-between;
       padding:0 32px; height:var(--header-h); background:rgba(95,193,199,.86); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
       border-bottom:1px solid rgba(0,0,0,.06); }
@@ -87,29 +90,29 @@
     .header__link:hover { opacity:.7; }
     .header__cta { display:inline-flex; align-items:center; padding:8px 20px; background:var(--coral); color:#fff; font-size:var(--step--1); font-weight:600;
       border-radius:100px; white-space:nowrap; cursor:pointer; text-decoration:none; transition:background .2s; }
-    .header__cta:hover { background:#e87e59; }
+    .header__cta:hover { background:#fb8f56; }
     .header__cta-wrap { position:relative; }
     .header__cta-drop { display:none; position:absolute; top:100%; right:0; padding-top:10px; min-width:210px; z-index:200; flex-direction:column; gap:2px; }
     .header__cta-drop::before { content:''; position:absolute; top:10px; left:0; right:0; bottom:0; background:#fff; border-radius:14px; box-shadow:0 8px 32px rgba(0,0,0,.12); z-index:-1; }
     .header__cta-wrap:hover .header__cta-drop, .header__cta-wrap:focus-within .header__cta-drop { display:flex; }
     .header__cta-drop a { padding:10px 14px; font-size:var(--step--1); font-weight:600; border-radius:8px; color:var(--ink); white-space:nowrap; text-decoration:none; transition:background .15s; }
-    .header__cta-drop a:nth-child(1):hover { background:#e8f0ee; color:#3a6b5e; }
-    .header__cta-drop a:nth-child(2):hover { background:#fef9e7; color:#6b4f08; }
-    .header__cta-drop a:nth-child(3):hover { background:#e8f6f7; color:#2f767a; }
-    .header__cta-drop a:nth-child(4):hover { background:#f2ebe0; color:#8a6408; }
+    .header__cta-drop a:nth-child(1):hover { background:#e6eeed; color:#356457; }
+    .header__cta-drop a:nth-child(2):hover { background:#fef7e7; color:#6e5607; }
+    .header__cta-drop a:nth-child(3):hover { background:#e9f6f7; color:#2e6366; }
+    .header__cta-drop a:nth-child(4):hover { background:#efece2; color:#6e5607; }
     .header__burger { display:none; flex-direction:column; gap:5px; background:none; border:none; cursor:pointer; padding:8px; }
     .header__burger span { display:block; width:20px; height:1.5px; background:var(--ink); border-radius:2px; transition:transform .3s, opacity .3s; }
     .header__burger.is-open span:nth-child(1) { transform:translateY(6.5px) rotate(45deg); }
     .header__burger.is-open span:nth-child(2) { opacity:0; }
     .header__burger.is-open span:nth-child(3) { transform:translateY(-6.5px) rotate(-45deg); }
-    .mobile-nav { display:flex; position:fixed; top:var(--header-h); left:0; right:0; bottom:0; background:rgba(255,254,251,.98); backdrop-filter:blur(16px);
+    .mobile-nav { display:flex; position:fixed; top:var(--header-h); left:0; right:0; bottom:0; background:rgba(255,254,252,.98); backdrop-filter:blur(16px);
       z-index:200; flex-direction:column; align-items:center; justify-content:center; gap:var(--step-2);
       opacity:0; visibility:hidden; transform:translateY(-8px); pointer-events:none; transition:opacity .4s ease, transform .4s ease, visibility 0s linear .4s; }
     .mobile-nav.is-open { opacity:1; visibility:visible; transform:translateY(0); pointer-events:auto; transition:opacity .4s ease, transform .4s ease, visibility 0s linear 0s; }
-    .mobile-nav a { font-size:var(--step-0); color:#8a7a6e; letter-spacing:.08em; text-decoration:none; }
-    .mobile-nav a.mn-link--campaign { position:relative; display:inline-flex; align-items:center; color:#33251a; font-weight:600; }
+    .mobile-nav a { font-size:var(--step-0); color:#685646; letter-spacing:.08em; text-decoration:none; }
+    .mobile-nav a.mn-link--campaign { position:relative; display:inline-flex; align-items:center; color:#372718; font-weight:600; }
     .mobile-nav a.mn-link--campaign .mn-badge { position:absolute; right:100%; margin-right:9px; top:50%; transform:translateY(-50%); }
-    .mn-badge { font-size:var(--step--2); font-weight:700; letter-spacing:.06em; line-height:1.5; color:#6b4f08; background:#f5d24a; padding:3px 9px; border-radius:100px; white-space:nowrap; }
+    .mn-badge { font-size:var(--step--2); font-weight:700; letter-spacing:.06em; line-height:1.5; color:#362902; background:#f4c847; padding:3px 9px; border-radius:100px; white-space:nowrap; }
     .mn-insta { display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px; border:1.5px solid rgba(0,0,0,.15); border-radius:12px; color:var(--ink); margin-top:8px; }
     .mn-insta:hover { border-color:var(--yellow); color:var(--yellow); }
     body.mn-lock { overflow:hidden; }
@@ -192,7 +195,7 @@
     /* ふだんの教室のブル（HP のキャラ・版14）。幅は物差しの8段（スマホ69px → PC 123px） */
     .card__bull { display:block; width:var(--step-8); height:auto; margin:0 auto var(--sp-3); }
     .card__h2 { font-family:"Zen Maru Gothic","Zen Kaku Gothic New",sans-serif; font-weight:700; font-size:var(--step-2); line-height:1.45; text-align:center; margin-top:var(--sp-3); }
-    .card__age { font-size:var(--step--1); margin-top:var(--sp-3); color:rgba(51,37,26,.8); }
+    .card__age { font-size:var(--step--1); margin-top:var(--sp-3); color:rgba(55,39,24,.8); }
     .card__actions { display:flex; flex-direction:column; align-items:center; gap:var(--sp-4); margin-top:var(--sp-5); }
     .card__actions .card__btn { margin-top:0; }
     .card__btn > span { text-align:center; line-height:1.5; }
@@ -206,7 +209,7 @@
 </head>
 <body>
   <header class="header">
-    <a href="/" class="header__logo"><img src="/logo.png" width="250" height="40" alt="BLUE MOUSE" /></a>
+    <a href="/" class="header__logo" style="color:inherit"><img src="/logo.png" width="250" height="40" alt="BLUE MOUSE" /></a>
     <nav class="header__nav" aria-label="サイト内">
       <a href="/child.html" class="header__link">児童発達支援</a>
       <a href="/afterschool.html" class="header__link">放課後等デイサービス</a>

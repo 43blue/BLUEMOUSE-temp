@@ -58,7 +58,7 @@
     });
   </script>
   <meta name="description" content="BLUE MOUSEの体験・見学・お問い合わせ。児童発達支援（岡山市北区辰巳）と放課後等デイサービス（中区徳吉町）の2事業所。受給者証の取得からご相談いただけます。" />
-  <meta name="theme-color" content="#FFFEFB" />
+  <meta name="theme-color" content="#FFFEFC" />
   <!-- Favicon（BLUE MOUSE ロゴキット 04_favicon。ファイルはサイトのルートに置く）
        theme-color はキット側が #5FC1C7 だが、ページの地色が生成りのため既存の #FFFEFB を維持する -->
   <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -83,56 +83,59 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@300;400;500;700&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/scale.css?v=2" />
   <style>
+  /* 色：2026-12-18 に、すべてブルの「ものさしの色」（ロゴのティール #5FC1C7 から、明るさ・あざやかさ・色みを黄金比で刻んだ段）に置き換えた。
+     字の濃さの段は2つ＝見出し・強調は黒へ2（#372718）、本文・補助は黒へ1（#685646）。黄の地の上の字は黒へ2の黄（#362902）。
+     色を足すときも段の色から選ぶ。下の説明書きに残っている色番号と比の数字は、置き換え前の値。 */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
-    body { font-family: "Zen Maru Gothic", sans-serif; background: #FFFEFB; color: #33251a; line-height: 1.75; -webkit-font-smoothing: antialiased; }
+    body { font-family: "Zen Maru Gothic", sans-serif; background: #FFFEFC; color: #372718; line-height: 1.75; -webkit-font-smoothing: antialiased; }
     a { text-decoration: none; color: inherit; }
     img { display: block; max-width: 100%; }
-    :root { --coral:#f2906c; --coral-light:#fdf0eb; --coral-deep:#b85233; --teal:#5fc1c7; --teal-dark:#3a9095; --teal-light:#e8f6f7; --yellow:#f5d24a; --yellow-light:#fef9e7; --ink:#33251a; --green:#3a6b5e; --bg:#faf8f5; }
+    :root { --coral:#fe8a68; --coral-light:#fcf0ed; --coral-deep:#9c2d1e; --teal:#5fc1c7; --teal-dark:#2e6366; --teal-light:#e9f6f7; --yellow:#f4c847; --yellow-light:#fef7e7; --ink:#372718; --green:#356457; --bg:#f9f8f4; }
 
     /* Header */
     .header { position:fixed; top:0; left:0; right:0; z-index:100; display:flex; align-items:center; justify-content:space-between; padding:0 32px; height:60px; background: transparent; backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border-bottom:1px solid rgba(0,0,0,.05); }
     .header__logo img { height:32px; width:auto; }
     .header__nav { display:flex; align-items:center; gap:var(--step-2); }
-    .header__link { font-size:var(--step--1); font-weight:500; letter-spacing:.06em; color:#7d6d60; transition:color .2s; }
+    .header__link { font-size:var(--step--1); font-weight:500; letter-spacing:.06em; color:#685646; transition:color .2s; }
     .header__link:hover { color:var(--teal); }
     .header__cta { display:inline-flex; align-items:center; padding:8px 20px; background:var(--coral); color:#fff; font-size:var(--step--1); font-weight:600; border-radius:100px; transition:background .2s; cursor:pointer; }
-    .header__cta:hover { background:#e87e59; }
+    .header__cta:hover { background:#fb8f56; }
     .header__cta-wrap { position:relative; }
     .header__cta-drop { display:none; position:absolute; top:100%; right:0; background:transparent; padding-top:10px; min-width:210px; z-index:200; flex-direction:column; gap:2px; }
     .header__cta-drop::before { content:''; position:absolute; top:10px; left:0; right:0; bottom:0; background:#fff; border-radius:14px; box-shadow:0 8px 32px rgba(0,0,0,.12); z-index:-1; }
     .header__cta-wrap:hover .header__cta-drop { display:flex; }
     .header__cta-drop a { padding:10px 14px; font-size:var(--step--1); font-weight:600; border-radius:8px; color:var(--ink); white-space:nowrap; transition:background .15s; }
-    .header__cta-drop a:nth-child(1):hover { background:#e8f0ee; color:#3a6b5e; }
-    .header__cta-drop a:nth-child(2):hover { background:#fef9e7; color:#6b4f08; }
-    .header__cta-drop a:nth-child(3):hover { background:#e8f6f7; color:#2f767a; }
+    .header__cta-drop a:nth-child(1):hover { background:#e6eeed; color:#356457; }
+    .header__cta-drop a:nth-child(2):hover { background:#fef7e7; color:#6e5607; }
+    .header__cta-drop a:nth-child(3):hover { background:#e9f6f7; color:#2e6366; }
     /* 4つ目＝保育所等訪問支援。--yellow を持たないページがあるので直値で指定する */
-    .header__cta-drop a:nth-child(4):hover { background:#f2ebe0; color:#8a6408; }
+    .header__cta-drop a:nth-child(4):hover { background:#efece2; color:#6e5607; }
     .header__burger { display:none; flex-direction:column; gap:5px; background:none; border:none; cursor:pointer; padding:8px; }
     .header__burger span { display:block; width:20px; height:1.5px; background:var(--ink); border-radius:2px; transition:transform .3s, opacity .3s; }
     .header__burger.is-open span:nth-child(1) { transform:translateY(6.5px) rotate(45deg); }
     .header__burger.is-open span:nth-child(2) { opacity:0; }
     .header__burger.is-open span:nth-child(3) { transform:translateY(-6.5px) rotate(-45deg); }
-    .mobile-nav { display:flex; position:fixed; top:60px; left:0; right:0; bottom:0; background:rgba(255,254,251,.98); backdrop-filter:blur(16px); z-index:200; flex-direction:column; align-items:center; justify-content:center; gap:var(--step-2); opacity:0; visibility:hidden; transform:translateY(-8px); pointer-events:none; transition:opacity .4s ease, transform .4s ease, visibility 0s linear .4s; }
+    .mobile-nav { display:flex; position:fixed; top:60px; left:0; right:0; bottom:0; background:rgba(255,254,252,.98); backdrop-filter:blur(16px); z-index:200; flex-direction:column; align-items:center; justify-content:center; gap:var(--step-2); opacity:0; visibility:hidden; transform:translateY(-8px); pointer-events:none; transition:opacity .4s ease, transform .4s ease, visibility 0s linear .4s; }
     .mobile-nav.is-open { opacity:1; visibility:visible; transform:translateY(0); pointer-events:auto; transition:opacity .4s ease, transform .4s ease, visibility 0s linear 0s; }
-    .mobile-nav a { font-size:var(--step-0); color:#8a7a6e; letter-spacing:.08em; }
+    .mobile-nav a { font-size:var(--step-0); color:#685646; letter-spacing:.08em; }
     /* 期間限定の相談会LP。イエロー＝情報ラベル（コーラルはお問い合わせ＝行動色なので使わない）。
        放デイ・プライバシーのページには --yellow を持たせていないため、ここは直値で指定する */
-    .mobile-nav a.mn-link--campaign { position:relative; display:inline-flex; align-items:center; color:#33251a; font-weight:600; }
+    .mobile-nav a.mn-link--campaign { position:relative; display:inline-flex; align-items:center; color:#372718; font-weight:600; }
     /* バッジは絶対配置で流れから外す。インラインだとバッジ幅ぶんラベルが右へ38.6pxずれ、
        他のメニュー項目（中心187.5px）と縦のラインが揃わないため */
     .mobile-nav a.mn-link--campaign .mn-badge {
       position:absolute; right:100%; margin-right:9px; top:50%; transform:translateY(-50%); }
     .mn-badge { font-size:var(--step--2); font-weight:700; letter-spacing:.06em; line-height:1.5;
-      color:#6b4f08; background:#f5d24a; padding:3px 9px; border-radius:100px; white-space:nowrap; }
+      color:#362902; background:#f4c847; padding:3px 9px; border-radius:100px; white-space:nowrap; }
     .mn-accordion { width: 100%; text-align: center; }
-    .mn-accordion__toggle { background: none; border: none; cursor: pointer; font-family: inherit; font-size: var(--step-0); color: #8a7a6e; letter-spacing: .08em; display: inline-flex; align-items: center; gap: 8px; padding: 0; }
+    .mn-accordion__toggle { background: none; border: none; cursor: pointer; font-family: inherit; font-size: var(--step-0); color: #685646; letter-spacing: .08em; display: inline-flex; align-items: center; gap: 8px; padding: 0; }
     .mn-accordion__toggle:hover { color: var(--teal); }
     .mn-caret { font-size: var(--step--2); display: inline-block; transition: transform .25s ease; }
     .mn-accordion.is-open .mn-caret { transform: rotate(90deg); }
     .mn-accordion__panel { max-height: 0; overflow: hidden; transition: max-height .3s ease; display: flex; flex-direction: column; gap: var(--step--1); align-items: center; }
     .mn-accordion.is-open .mn-accordion__panel { max-height: 160px; margin-top: var(--step--1); }
-    .mobile-nav a.mn-sublink { font-size: var(--step--1); color: #a89583; }
+    .mobile-nav a.mn-sublink { font-size: var(--step--1); color: #685646; }
     .mn-insta { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1.5px solid rgba(0,0,0,.15); border-radius: 12px; color: var(--ink); margin-top: 8px; }
     .mn-insta:hover { border-color: var(--teal); color: var(--teal); }
 
@@ -143,22 +146,22 @@
     .ct-header { text-align:center; margin-bottom:var(--step-4); }
     .ct-tag { font-family:"Inter",sans-serif; font-size:var(--step--2); font-weight:600; letter-spacing:.3em; text-transform:uppercase; color:var(--teal); margin-bottom:8px; }
     .ct-title { font-family:"Zen Maru Gothic",sans-serif; font-size:var(--step-3); font-weight:700; color:var(--ink); margin-bottom:8px; }
-    .ct-sub { font-size:var(--step-0); color:#8a7a6e; }
+    .ct-sub { font-size:var(--step-0); color:#685646; }
 
     /* Choice tabs: レベル1（ご利用について/採用について）→ レベル2（児童発達支援/放課後等デイサービス）→ レベル3（体験/お問い合わせ）
        コーラル/ティールは使わず、濃淡（ink→ブラウン）と形状（塗り→塗り→下線）で階層を表現 */
-    .ct-tabs { display:flex; background:#f1ede7; border-radius:100px; padding:4px; gap:4px; }
-    .ct-tab { flex:1; border:none; background:transparent; font-family:inherit; font-size:var(--step--1); font-weight:600; color:#8a7a6e; padding:var(--step--2) 16px; border-radius:100px; cursor:pointer; transition:background .2s, color .2s, border-color .2s; display:inline-flex; align-items:center; justify-content:center; gap:6px; }
+    .ct-tabs { display:flex; background:#eeece6; border-radius:100px; padding:4px; gap:4px; }
+    .ct-tab { flex:1; border:none; background:transparent; font-family:inherit; font-size:var(--step--1); font-weight:600; color:#685646; padding:var(--step--2) 16px; border-radius:100px; cursor:pointer; transition:background .2s, color .2s, border-color .2s; display:inline-flex; align-items:center; justify-content:center; gap:6px; }
     .ct-tab:hover:not(.is-active) { color:var(--ink); }
 
     #ct-tabs-lv1-wrap { margin-bottom:10px; }
-    #ct-tabs-lv1 .ct-tab.is-active { background:#6b5a4c; color:#fff; }
+    #ct-tabs-lv1 .ct-tab.is-active { background:#685646; color:#fff; }
 
-    .ct-substeps { background:#f7f4ee; border:1px solid #ece7df; border-radius:16px; padding:var(--step--1) 16px; margin-bottom:var(--step-2); max-height:220px; opacity:1; overflow:hidden; transition:max-height .25s ease, opacity .2s ease, margin-bottom .25s ease, padding .25s ease, border-color .25s ease; }
+    .ct-substeps { background:#f5f3ed; border:1px solid #efece2; border-radius:16px; padding:var(--step--1) 16px; margin-bottom:var(--step-2); max-height:220px; opacity:1; overflow:hidden; transition:max-height .25s ease, opacity .2s ease, margin-bottom .25s ease, padding .25s ease, border-color .25s ease; }
     .ct-substeps.is-collapsed { max-height:0; opacity:0; margin-bottom:0; padding-top:0; padding-bottom:0; border-color:transparent; }
 
     .ct-tabs-lv2-wrap { margin:0 0 10px; }
-    .ct-tabs-lv2-wrap .ct-tabs { padding:3px; border:1.5px solid #ece7df; background:#fff; }
+    .ct-tabs-lv2-wrap .ct-tabs { padding:3px; border:1.5px solid #efece2; background:#fff; }
     /* レベル2は3つ（児発・放デイ・訪問支援）で、いちばん長い「保育所等訪問支援」が
        12px・左右10pxだと402pxでも10px入りきらず折り返していた。
        3つとも正式名のまま1行に収めるため、この帯だけ文字と余白を詰める。
@@ -171,11 +174,11 @@
     .ct-tabs-lv2-wrap .ct-tab[data-facility="child"].is-active { background:var(--yellow); color:#fff; }
     .ct-tabs-lv2-wrap .ct-tab[data-facility="afterschool"].is-active { background:var(--teal-dark); color:#fff; }
     /* 保育所等訪問支援は visit.html の見出し色。新色を増やさず、イエロー系＝児発側だと分かるようにする */
-    .ct-tabs-lv2-wrap .ct-tab[data-facility="visit"].is-active { background:#8a6408; color:#fff; }
+    .ct-tabs-lv2-wrap .ct-tab[data-facility="visit"].is-active { background:#6e5607; color:#fff; }
 
     .ct-tabs-lv3-wrap { margin:0 0 0 16px; }
     .ct-tabs-lv3-wrap .ct-tabs { padding:0; background:transparent; gap:var(--step-0); }
-    .ct-tabs-lv3-wrap .ct-tab { flex:none; font-size:var(--step--1); padding:4px 2px 6px; border-radius:0; border-bottom:2px solid transparent; color:#a89583; }
+    .ct-tabs-lv3-wrap .ct-tab { flex:none; font-size:var(--step--1); padding:4px 2px 6px; border-radius:0; border-bottom:2px solid transparent; color:#685646; }
     .ct-tabs-lv3-wrap .ct-tab.is-active { background:transparent; color:var(--ink); border-bottom-color:var(--ink); font-weight:700; }
     .ct-tabs-lv3-wrap .ct-tabs { flex-wrap:wrap; row-gap:6px; }
     /* 見学（児発だけ）：児発を選ぶとすっと開き、ほかを選ぶと畳まれる。
@@ -193,50 +196,50 @@
        イエロー＝情報ラベル（コーラルは送信ボタン＝行動色なので使わない） */
     .ct-summary-badge { display:inline-block; margin-left:8px; vertical-align:2px;
       font-size:var(--step--2); font-weight:700; letter-spacing:.02em; line-height:1.5;
-      color:#6b4f08; background:var(--yellow); padding:2px 8px; border-radius:100px; white-space:nowrap; }
+      color:#362902; background:var(--yellow); padding:2px 8px; border-radius:100px; white-space:nowrap; }
 
     /* Form */
     .ct-form { background:#fff; border:1px solid rgba(0,0,0,.06); border-radius:20px; padding:var(--step-3) 32px; transition:background .3s ease; }
     body.bg-child .ct-form {
       background:
-        radial-gradient(circle at 8% 8%, rgba(250,231,160,.28) 0%, rgba(250,231,160,0) 55%),
-        radial-gradient(circle at 92% 22%, rgba(254,249,231,.32) 0%, rgba(254,249,231,0) 50%),
-        radial-gradient(circle at 78% 96%, rgba(250,231,160,.25) 0%, rgba(250,231,160,0) 60%),
-        radial-gradient(circle at 15% 85%, rgba(254,249,231,.28) 0%, rgba(254,249,231,0) 45%),
+        radial-gradient(circle at 8% 8%, rgba(248,222,153,.28) 0%, rgba(248,222,153,0) 55%),
+        radial-gradient(circle at 92% 22%, rgba(254,247,231,.32) 0%, rgba(254,247,231,0) 50%),
+        radial-gradient(circle at 78% 96%, rgba(248,222,153,.25) 0%, rgba(248,222,153,0) 60%),
+        radial-gradient(circle at 15% 85%, rgba(254,247,231,.28) 0%, rgba(254,247,231,0) 45%),
         #fff;
     }
     body.bg-afterschool .ct-form {
       background:
-        radial-gradient(circle at 8% 8%, rgba(170,222,225,.28) 0%, rgba(170,222,225,0) 55%),
-        radial-gradient(circle at 92% 22%, rgba(232,246,247,.32) 0%, rgba(232,246,247,0) 50%),
-        radial-gradient(circle at 78% 96%, rgba(170,222,225,.25) 0%, rgba(170,222,225,0) 60%),
-        radial-gradient(circle at 15% 85%, rgba(232,246,247,.28) 0%, rgba(232,246,247,0) 45%),
+        radial-gradient(circle at 8% 8%, rgba(161,217,220,.28) 0%, rgba(161,217,220,0) 55%),
+        radial-gradient(circle at 92% 22%, rgba(233,246,247,.32) 0%, rgba(233,246,247,0) 50%),
+        radial-gradient(circle at 78% 96%, rgba(161,217,220,.25) 0%, rgba(161,217,220,0) 60%),
+        radial-gradient(circle at 15% 85%, rgba(233,246,247,.28) 0%, rgba(233,246,247,0) 45%),
         #fff;
     }
     #form-recruit.ct-form {
       background:
-        radial-gradient(circle at 8% 8%, rgba(216,211,206,.25) 0%, rgba(216,211,206,0) 55%),
-        radial-gradient(circle at 92% 22%, rgba(236,233,229,.32) 0%, rgba(236,233,229,0) 50%),
-        radial-gradient(circle at 78% 96%, rgba(216,211,206,.22) 0%, rgba(216,211,206,0) 60%),
-        radial-gradient(circle at 15% 85%, rgba(236,233,229,.25) 0%, rgba(236,233,229,0) 45%),
+        radial-gradient(circle at 8% 8%, rgba(210,204,201,.25) 0%, rgba(210,204,201,0) 55%),
+        radial-gradient(circle at 92% 22%, rgba(238,235,232,.32) 0%, rgba(238,235,232,0) 50%),
+        radial-gradient(circle at 78% 96%, rgba(210,204,201,.22) 0%, rgba(210,204,201,0) 60%),
+        radial-gradient(circle at 15% 85%, rgba(238,235,232,.25) 0%, rgba(238,235,232,0) 45%),
         #fff;
     }
     /* 試用中：保育所等訪問支援だけマーブルを一段濃い金系にする（2026-10-06）。
        気に入らなければ、このブロックを丸ごと削除すれば bg-child のイエローに戻る */
     #form-visit.ct-form {
       background:
-        radial-gradient(circle at 8% 8%, rgba(226,196,110,.34) 0%, rgba(226,196,110,0) 55%),
-        radial-gradient(circle at 92% 22%, rgba(248,238,205,.36) 0%, rgba(248,238,205,0) 50%),
-        radial-gradient(circle at 78% 96%, rgba(226,196,110,.30) 0%, rgba(226,196,110,0) 60%),
-        radial-gradient(circle at 15% 85%, rgba(248,238,205,.34) 0%, rgba(248,238,205,0) 45%),
+        radial-gradient(circle at 8% 8%, rgba(229,203,134,.34) 0%, rgba(229,203,134,0) 55%),
+        radial-gradient(circle at 92% 22%, rgba(245,235,210,.36) 0%, rgba(245,235,210,0) 50%),
+        radial-gradient(circle at 78% 96%, rgba(229,203,134,.30) 0%, rgba(229,203,134,0) 60%),
+        radial-gradient(circle at 15% 85%, rgba(245,235,210,.34) 0%, rgba(245,235,210,0) 45%),
         #fff;
     }
     /* 放デイの「見学はお受けしていません」。放デイの色（ティール）をごく薄く敷き、点で目印をつける */
     .ct-facility-note {
       display:flex; align-items:baseline; gap:10px;
       margin:calc(-1 * var(--step--1)) 0 var(--step-1); padding:12px 16px;
-      border-radius:12px; background:rgba(58,144,149,.08);
-      color:#36585a; font-size:var(--step--2); line-height:1.75; text-align:left;
+      border-radius:12px; background:rgba(46,99,102,.08);
+      color:#426062; font-size:var(--step--2); line-height:1.75; text-align:left;
     }
     .ct-facility-note[hidden] { display:none; }
     /* 言葉の途中（「おりま／せん」）で折れないよう、意味の切れ目でだけ折る */
@@ -245,18 +248,18 @@
       content:''; flex:none; width:6px; height:6px; border-radius:50%;
       background:var(--teal-dark); transform:translateY(-.1em);
     }
-    .ct-selection-summary { margin:0 0 var(--step-1); padding-bottom:var(--step--1); border-bottom:1px solid #ece7df; }
+    .ct-selection-summary { margin:0 0 var(--step-1); padding-bottom:var(--step--1); border-bottom:1px solid #efece2; }
     .ct-summary-tag { display:block; font-family:"Inter",sans-serif; font-size:var(--step--2); font-weight:600; letter-spacing:.25em; text-transform:uppercase; color:var(--teal-dark); margin-bottom:5px; }
     /* #d9a520 は白地に2.3:1で読めないため、焦がした金 #8a6408（5.3:1）にする */
-    .ct-summary-tag.is-child { color:#8a6408; }
-    .ct-summary-tag.is-recruit { color:#8a7a6e; }
+    .ct-summary-tag.is-child { color:#6e5607; }
+    .ct-summary-tag.is-recruit { color:#685646; }
     .ct-summary-value { font-size:var(--step-0); color:var(--ink); font-weight:700; }
     .ct-form__grid { display:grid; grid-template-columns:1fr 1fr; gap:var(--step-0); margin-bottom:var(--step-0); }
     .ct-field { display:flex; flex-direction:column; gap:5px; min-width:0; }
     .ct-field--full { grid-column:1 / -1; }
     .ct-section-label { grid-column:1 / -1; font-family:"Inter",sans-serif; font-size:var(--step--2); font-weight:600; letter-spacing:.2em; text-transform:uppercase; color:var(--teal); }
-    .ct-section-label.is-divider { padding-top:10px; margin-top:4px; border-top:1px solid #ece7df; }
-    .ct-label { font-size:var(--step--1); font-weight:500; color:#6b5a4c; }
+    .ct-section-label.is-divider { padding-top:10px; margin-top:4px; border-top:1px solid #efece2; }
+    .ct-label { font-size:var(--step--1); font-weight:500; color:#685646; }
     /* --coral(#f2906c) は白地に2.34:1で読めなかった。コーラルはアクションボタン専用色でもあるため、
        押せない印には使わない。flyer260805 の .pg-req と同じ --coral-deep に揃える（白地4.89:1） */
     .ct-req { color:var(--coral-deep); margin-left:2px; font-size:var(--step--2); }
@@ -268,7 +271,7 @@
       padding:10px 14px;
       font-size:var(--step-0);
       font-family:inherit;
-      background:#faf8f5;
+      background:#f9f8f4;
       color:var(--ink);
       outline:none;
       transition:border-color .2s, background .2s;
@@ -278,11 +281,11 @@
       background:#fff;
     }
     .ct-textarea { resize:vertical; min-height:120px; }
-    .ct-error { display:none; font-size:var(--step--1); color:#d94f4f; margin-top:2px; }
+    .ct-error { display:none; font-size:var(--step--1); color:#9c2d1e; margin-top:2px; }
     /* 選択肢に無い理由を伝えるための補足。#a89583等では白地4:1未満なので #7d6d60（4.9:1）を使う */
-    .ct-note { font-size:var(--step--1); color:#7d6d60; line-height:1.7; margin-top:2px; }
+    .ct-note { font-size:var(--step--1); color:#685646; line-height:1.7; margin-top:2px; }
     .ct-error.is-show { display:block; }
-    .ct-input.is-error, .ct-select.is-error, .ct-textarea.is-error { border-color:#d94f4f; background:#fff8f8; }
+    .ct-input.is-error, .ct-select.is-error, .ct-textarea.is-error { border-color:#9c2d1e; background:#fef9f9; }
 
     .ct-submit { margin-top:var(--step-2); text-align:center; }
     .ct-btn {
@@ -300,13 +303,13 @@
       transition:background .2s, transform .2s, box-shadow .2s;
       font-family:inherit;
     }
-    .ct-btn:hover { background:#e87e59; transform:translateY(-2px); box-shadow:0 8px 24px rgba(242,144,108,.3); }
+    .ct-btn:hover { background:#fb8f56; transform:translateY(-2px); box-shadow:0 8px 24px rgba(254,138,104,.3); }
     .ct-btn:disabled { opacity:.6; cursor:not-allowed; transform:none; box-shadow:none; }
     /* #aaa は白地に2.32:1、--teal は2.11:1 で、11pxでは読めなかった。
        ティールを文字色に使わないのはサイト共通の方針（child/visit の :root コメント参照）。
        リンクは色だけで示さず下線を付ける */
-    .ct-privacy { margin-top:var(--step--1); font-size:var(--step--2); color:#7d6d60; line-height:1.8; }
-    .ct-privacy a { color:#6b5a4c; text-decoration:underline; text-underline-offset:2px; }
+    .ct-privacy { margin-top:var(--step--1); font-size:var(--step--2); color:#685646; line-height:1.8; }
+    .ct-privacy a { color:#685646; text-decoration:underline; text-underline-offset:2px; }
 
     /* Access section */
     .ct-access { margin-top:var(--step-6); }
@@ -319,31 +322,31 @@
     /* 値は #8a7a6e(4.09:1)で基準未達だったため、本文と同じ #6b5a4c(6.58:1)に。
        ラベルの #bbb(1.9:1)は #7d6d60(4.97:1)にしたが、そのままだと値より濃くなり主従が逆転するため
        値側も一段濃くして「ラベルは淡く・値は濃く」の関係を保つ */
-    .ct-acc__row { display:flex; gap:8px; font-size:var(--step--1); color:#6b5a4c; line-height:1.7; margin-bottom:3px; }
-    .ct-acc__row-label { color:#7d6d60; flex-shrink:0; width:2.5em; font-weight:500; }
+    .ct-acc__row { display:flex; gap:8px; font-size:var(--step--1); color:#685646; line-height:1.7; margin-bottom:3px; }
+    .ct-acc__row-label { color:#685646; flex-shrink:0; width:2.5em; font-weight:500; }
     /* 電話番号のタップ領域を44pxへ。負のマージンで引き戻すため行間は変わらない */
     .ct-acc__row a { display:inline-block; padding:11px 8px; margin:-11px -8px; }
     .ct-acc__map { margin:var(--step--2) -20px 0 -20px; width:calc(100% + 40px); border-radius:10px; overflow:hidden; height:220px; }
     .ct-acc__map iframe { width:100%; height:100%; border:0; display:block; }
 
-    .footer { background: #1e2a2c; color: #aaa; padding: var(--step-4) 32px var(--step-1); margin-top: var(--step-6); }
+    .footer { background: #1e2e2f; color: #afafaf; padding: var(--step-4) 32px var(--step-1); margin-top: var(--step-6); }
     .footer__inner { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: 1.5fr 1fr 1.2fr; gap: var(--step-3); padding-bottom: var(--step-2); border-bottom: 1px solid rgba(255,255,255,.08); }
     .footer__logo img { width: 120px; margin-bottom: var(--step--2); }
-    .footer__tagline { font-size: var(--step--1); color: #9ba7a9; line-height: 1.9; }
-    .footer__insta { display: inline-flex; align-items: center; gap: 6px; margin-top: var(--step--1); font-size: var(--step--1); color: #9ba7a9; transition: color .2s; }
+    .footer__tagline { font-size: var(--step--1); color: #a6b2b3; line-height: 1.9; }
+    .footer__insta { display: inline-flex; align-items: center; gap: 6px; margin-top: var(--step--1); font-size: var(--step--1); color: #a6b2b3; transition: color .2s; }
     .footer__insta:hover { color: var(--teal); }
     .footer__col-title { font-family: "Inter", sans-serif; font-size: var(--step--2); letter-spacing: .2em; text-transform: uppercase; color: var(--teal); margin-bottom: var(--step--1); font-weight: 600; }
     .footer__nav { list-style: none; display: flex; flex-direction: column; gap: 10px; }
-    .footer__nav a { font-size: var(--step--1); color: #9ba7a9; transition: color .15s; }
+    .footer__nav a { font-size: var(--step--1); color: #a6b2b3; transition: color .15s; }
     .footer__nav a:hover { color: var(--teal); }
-    .footer__fac-name { font-size: var(--step--1); font-weight: 500; color: #ccc; margin-bottom: 2px; }
-    .footer__fac-info { font-size: var(--step--1); color: #8d9c9e; line-height: 1.8; }
+    .footer__fac-name { font-size: var(--step--1); font-weight: 500; color: #cdcdcd; margin-bottom: 2px; }
+    .footer__fac-info { font-size: var(--step--1); color: #a6b2b3; line-height: 1.8; }
     /* 番号をタップ領域44pxぶんのinline-blockにしつつ、同量の負のマージンで引き戻す。
        こうすると当たり判定だけが広がり、フッターの行間・高さは1pxも動かない。
        周囲に他のリンクがないので、はみ出した判定が競合することもない */
     .footer__fac-info a { display:inline-block; padding:var(--step--2) 8px; margin:-12px -8px; }
     .footer__fac + .footer__fac { margin-top: var(--step-0); padding-top: var(--step-0); border-top: 1px solid rgba(255,255,255,.06); }
-    .footer__bottom { max-width: 1000px; margin: 0 auto; text-align: center; padding-top: var(--step-0); font-family: "Inter", sans-serif; font-size: var(--step--2); color: #809396; }
+    .footer__bottom { max-width: 1000px; margin: 0 auto; text-align: center; padding-top: var(--step-0); font-family: "Inter", sans-serif; font-size: var(--step--2); color: #a6b2b3; }
 
     .js-ready .fade-in { opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s cubic-bezier(.22,1,.36,1); }
     .fade-in.is-visible { opacity:1; transform:none; }
@@ -430,7 +433,7 @@
      大きさと位置は黄金比（1 : 1.618）で決めている。数字を変えるときは下の3か所をそろえること */
   .bm-loader {
     position: fixed; inset: 0; z-index: 9999;
-    background: #FFFEFB;
+    background: #FFFEFC;
     transition: opacity .8s cubic-bezier(.22,1,.36,1), visibility .8s;
     /* 三輪車の幅＝画面の幅×0.382（黄金比の小さいほう）。
        パソコンでは、スマホの最大機種（430px幅）と同じ164pxで止める。
@@ -476,7 +479,7 @@
      流れる速さは前輪の回る速さに合わせた（前輪の直径＝元の絵で約230px・1秒で1回転 → 1.7秒で1巡） */
   .bm-loader__road::after {
     content: ''; position: absolute; top: 0; bottom: 0; left: -100%; width: 200%;
-    background: linear-gradient(90deg, #f5d24a 0%, #f2906c 12.5%, #5fc1c7 25%, #f2906c 37.5%, #f5d24a 50%, #f2906c 62.5%, #5fc1c7 75%, #f2906c 87.5%, #f5d24a 100%);
+    background: linear-gradient(90deg, #f4c847 0%, #fe8a68 12.5%, #5fc1c7 25%, #fe8a68 37.5%, #f4c847 50%, #fe8a68 62.5%, #5fc1c7 75%, #fe8a68 87.5%, #f4c847 100%);
     animation: bmRoadFlow 1.7s linear infinite;
   }
   @keyframes bmRide { to { transform: translateY(-100%); } }
@@ -492,14 +495,14 @@
     position: absolute; left: 0; right: 0; top: calc(61.8% + var(--bm-w) * .236);
     margin: 0; padding: 0 16px; text-align: center;
     font-family: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Hiragino Sans", sans-serif;
-    color: #33251a; line-height: 1.6;
+    color: #372718; line-height: 1.6;
     opacity: 0; transform: translateY(6px);
     transition: opacity .6s ease-out .15s, transform .7s cubic-bezier(.22,1,.36,1) .15s;
   }
   .bm-loader.is-in .bm-loader__ad { opacity: 1; transform: none; }
   .bm-loader__ad-badge { display: inline-block; vertical-align: middle; margin-right: .55em;
     font-size: var(--step--1); font-weight: 700; letter-spacing: .06em; line-height: 1.5;
-    color: #6b4f08; background: #f5d24a; padding: 2px 10px; border-radius: 100px; white-space: nowrap; font-feature-settings: "palt"; }
+    color: #362902; background: #f4c847; padding: 2px 10px; border-radius: 100px; white-space: nowrap; font-feature-settings: "palt"; }
   .bm-loader__ad-name { vertical-align: middle; font-size: var(--step-0); font-weight: 700; letter-spacing: .06em; white-space: nowrap; }
   .bm-loader__ad-hook { display: block; margin-top: 2px; font-size: var(--step--1); font-weight: 700; letter-spacing: .08em; color: #9c2d1e; white-space: nowrap; }
 </style>
@@ -742,7 +745,7 @@
         <div class="ct-field ct-field--full" id="field-diagnosis" style="display:none;">
           <label class="ct-label" for="f-diagnosis">診断名<span class="ct-req">*</span></label>
           <input class="ct-input" id="f-diagnosis" name="diagnosis" type="text" placeholder="例：自閉スペクトラム症、ADHD等" />
-          <p style="font-size:var(--step--2);color:#a89583;margin-top:2px;">未診断・相談中の場合は、その旨をご記入ください。</p>
+          <p style="font-size:var(--step--2);color:#685646;margin-top:2px;">未診断・相談中の場合は、その旨をご記入ください。</p>
           <span class="ct-error" id="err-diagnosis">診断名を入力してください。</span>
         </div>
         <div class="ct-section-label is-divider" id="section-institutional" style="display:none;">ご利用にあたって</div>
@@ -925,7 +928,7 @@
           <span class="ct-error" id="rerr-email">有効なメールアドレスを入力してください。</span>
         </div>
         <div class="ct-field">
-          <label class="ct-label" for="r-tel">電話番号<span style="font-size:var(--step--2);color:#aaa;margin-left:4px;">任意</span></label>
+          <label class="ct-label" for="r-tel">電話番号<span style="font-size:var(--step--2);color:#685646;margin-left:4px;">任意</span></label>
           <input class="ct-input" id="r-tel" name="phone" type="tel" placeholder="000-0000-0000" autocomplete="tel" />
         </div>
         <div class="ct-field ct-field--full">
