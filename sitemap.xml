@@ -40,4 +40,19 @@
     <lastmod>2026-12-12</lastmod>
     <priority>0.2</priority>
   </url>
+  <url>
+    <loc>https://bluemouse.blue/blog/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bluemouse.blue/blog/start-april/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bluemouse.blue/blog/tatsumi-65fun/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.7</priority>
+  </url>
 </urlset>
