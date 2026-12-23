@@ -623,6 +623,11 @@
       .header { padding: 0 20px; }
       .header__nav { gap: 18px; }
     }
+    /* 781〜959pxは、ほかのページと同じくメニューをボタンの中にしまう（「ブログ」を足してロゴが縮んだため。2026-12-23） */
+    @media (min-width: 781px) and (max-width: 959px) {
+      .header__nav { display: none; }
+      .header__burger { display: flex; }
+    }
   </style>
 </head>
 <body>
@@ -716,6 +721,7 @@
     <a href="../child.html" class="header__link">児童発達支援</a>
     <a href="../afterschool.html" class="header__link">放課後等デイサービス</a>
     <a href="../visit.html" class="header__link">保育所等訪問支援</a>
+    <a href="../blog/" class="header__link">ブログ</a>
     <a href="../recruit.html" class="header__link">採用情報</a>
     <div class="header__cta-wrap">
       <span class="header__cta">お問い合わせ ›</span>
@@ -735,6 +741,7 @@
   <a href="../child.html" class="mn-link">児童発達支援</a>
   <a href="../afterschool.html" class="mn-link">放課後等デイサービス</a>
   <a href="../visit.html" class="mn-link">保育所等訪問支援</a>
+  <a href="../blog/" class="mn-link">ブログ</a>
   <a href="../recruit.html" class="mn-link">採用情報</a>
   <a href="../contact.html" class="mn-link" style="color:var(--coral); font-weight:600;">お問い合わせ</a>
   <a class="mn-insta" href="https://www.instagram.com/bluemouse.blue/" target="_blank" rel="noopener" aria-label="Instagram">
@@ -969,6 +976,7 @@
       <ul class="footer__nav">
         <li><a href="../child.html">児童発達支援事業</a></li>
         <li><a href="../afterschool.html">放課後等デイサービス</a></li>
+        <li><a href="../blog/">ブログ</a></li>
         <li><a href="../recruit.html">採用情報</a></li>
         <li><a href="../contact.html">お問い合わせ</a></li>
         <li><a href="../privacy.html">プライバシーポリシー</a></li>
