@@ -46,6 +46,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://bluemouse.blue/blog/kengaku/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://bluemouse.blue/blog/start-april/</loc>
     <lastmod>2026-12-23</lastmod>
     <priority>0.8</priority>
