@@ -595,7 +595,7 @@
       </div>
       <div class="pg-feat__text">
         <p class="pg-feat__tag">Recruit</p>
-        <h3 class="pg-feat__title">岡山で一番働きやすい職場を、<br>目指しています。</h3>
+        <h3 class="pg-feat__title">岡山で<wbr>一番<wbr>働きやすい<wbr>職場を、<br>目指しています。</h3>
         <p class="pg-feat__desc">「一番働きやすい」には、まだ届いていません。働き方も、職場のかたちも、作っている途中です。募集を再開したときは、整った環境で働きたい方よりも、一緒に作ることを面白がれる方と働きたいと思っています。</p>
       </div>
     </div>
@@ -857,11 +857,11 @@
   // 2026-12-10：12月の見学は延期（43さん）。10-08 に置いた「1月下旬」は43さんが決めた日程ではないので外した。
   // 延期のお知らせは 2027-03-31 まで。その後は「次回の職場見学は〜」に替わる（「12月の〜」が古い話になるため）
   var plan = [
-    { until: '2027-03-31', title: '12月に予定していた職場見学は、延期となりました。', when: '未定です',
+    { until: '2027-03-31', title: '12月に<wbr>予定していた<wbr>職場見学は、<wbr>延期と<wbr>なりました。', when: '未定です',
       note: '楽しみにしてくださっていた方には、申し訳ありません。日程があらためて決まりましたら、Instagramでお知らせします。' }
   ];
   var fallback = {
-    title: '次回の職場見学は、日程が決まり次第お知らせします。',
+    title: '次回の<wbr>職場見学は、<wbr>日程が<wbr>決まり次第<wbr>お知らせします。',
     when: '次回の日程は未定です',
     note: '日程が決まりましたら、Instagramでお知らせします。'
   };
@@ -876,7 +876,7 @@
   for (var i = 0; i < plan.length; i++) {
     if (today <= plan[i].until) { current = plan[i]; break; }
   }
-  title.textContent = current.title;
+  title.innerHTML = current.title; // <wbr>＝ここで折ってよい印。無いと「、」が行の頭に来る（2026-12-26）
   when.textContent = current.when;
   var note = document.getElementById('rcVisitNote');
   if (note) note.textContent = current.note;
