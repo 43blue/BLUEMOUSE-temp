@@ -11,7 +11,7 @@
      9 はいちばん下の「© BLUE MOUSE All Rights Reserved.」だけ（12-26 43さん「一番下が9pxで」。参考のたんぽぽ園と同じ）
    字間：0／.021／.034／.056／.09／.146em　　行間：1 か 1.618
    書体：チラシ（ものさしカフェ）と同じ
-     題＝小橋さんの手書き（線はチラシと同じ太さまで太らせる。無い字は Zen角ゴシックで補う）
+     題＝小橋さんの手書き。気持ち・考え方を伝える題だけ（class="te"）。案内・情報の題と、手書きに無い字がある題は Zen角ゴシック（線はチラシと同じ太さまで太らせる。無い字は Zen角ゴシックで補う）
      説明＝Zen角ゴシック New　　数字＝Inter
    単位は rem。文字を大きく設定している人の画面では、字も余白も一緒に大きくなる。
    --step-* は余白だけに使う（字の大きさには --p0〜・--f-h1・--f-h2 を使う）
@@ -77,3 +77,5 @@ h1, h2, h3, h4 { word-break: keep-all; overflow-wrap: anywhere; text-wrap: balan
 /* いちばん下の英字だけ 9px（段の出発点）。読ませる文には使わない。
    ページごとに名前が違うので、ここで1か所にまとめる（404・送信後・マルシェのページも同じ） */
 .footer__bottom.footer__bottom, .nf-foot.nf-foot, .pg-footer.pg-footer, body footer:not([class]) { font-size: var(--m1); line-height: 1.618; letter-spacing: .056em; }
+/* パソコンの中くらいの幅（960〜1199px）：写真の横の題が細切れに折れるので1段下げる */
+@media (min-width: 960px) and (max-width: 1199px) { .pg-hero__title.pg-hero__title { font-size: var(--p2); } .pg-hero__title.pg-hero__title--bun { font-size: var(--p1h); } }
