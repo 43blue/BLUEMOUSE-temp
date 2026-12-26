@@ -8,7 +8,7 @@
      ページの題（名前だけの短い題） スマホ38.1・PC61.7　トップの題 38.1
      30.0 だけは 1.272 の段（23.6 だと小見出しと区別がつかないため）
      11.4 も 1.272 の段。右下の丸ボタンの中だけ（14.6 だと「お問い合わせ」が丸に入らず折れる）。1.272 はこの2つまで
-     9 は字に使わない（スマホで読めない）。余白だけに使う
+     9 はいちばん下の「© BLUE MOUSE All Rights Reserved.」だけ（12-26 43さん「一番下が9pxで」。参考のたんぽぽ園と同じ）
    字間：0／.021／.034／.056／.09／.146em　　行間：1 か 1.618
    書体：チラシ（ものさしカフェ）と同じ
      題＝小橋さんの手書き（線はチラシと同じ太さまで太らせる。無い字は Zen角ゴシックで補う）
@@ -74,3 +74,6 @@ h1, h2, h3, h4 { word-break: keep-all; overflow-wrap: anywhere; text-wrap: balan
 :where(h1, h2, h3, h4, .bl-t) { letter-spacing: .034em; }
 .floating-cta.floating-cta :is(.floating-cta__main, .floating-cta__sub) { font-size: var(--p0h); letter-spacing: .021em; line-height: 1.618; white-space: nowrap; }
 @media (min-width: 781px) { .floating-cta.floating-cta .floating-cta__main { font-size: var(--p0); line-height: 1; } }
+/* いちばん下の英字だけ 9px（段の出発点）。読ませる文には使わない。
+   ページごとに名前が違うので、ここで1か所にまとめる（404・送信後・マルシェのページも同じ） */
+.footer__bottom.footer__bottom, .nf-foot.nf-foot, .pg-footer.pg-footer, body footer:not([class]) { font-size: var(--m1); line-height: 1.618; letter-spacing: .056em; }
