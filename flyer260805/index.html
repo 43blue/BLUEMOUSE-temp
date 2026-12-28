@@ -153,7 +153,8 @@
       position:absolute; right:100%; margin-right:var(--m1); top:50%; transform:translateY(-50%); }
     .mn-badge { font-size:var(--p0); font-weight:700; letter-spacing:.056em; line-height:1.618;
       color:#362902; background:#f4c847; padding:var(--m3) var(--m1); border-radius:100px; white-space:nowrap; }
-    .mn-insta { display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px; border:1.5px solid rgba(0,0,0,.15); border-radius:12px; color:var(--ink); margin-top:var(--m1); }
+    .mn-insta { position: relative; display:inline-flex; align-items:center; justify-content:center; width: var(--p2); height: var(--p2); border:1.5px solid rgba(0,0,0,.15); border-radius:12px; color:var(--ink); margin-top:var(--m1); }
+    .mn-insta::after { content: ""; position: absolute; inset: calc(var(--m1) * -1); }   /* 指で押せる範囲（見えない） */
     .mn-insta:hover { border-color:var(--yellow-dark); color:var(--yellow-dark); }
 
     /* ===== Hero =====
@@ -395,7 +396,7 @@
       padding:var(--m1) var(--p0); font-size:var(--p1); font-family:inherit; background:var(--bg); color:var(--ink);
       outline:none; transition:border-color .2s, background .2s; }
     .pg-input:focus, .pg-select:focus, .pg-textarea:focus { border-color:var(--yellow-dark); background:#fff; }
-    .pg-textarea { resize:vertical; min-height:110px; line-height:1.618; }
+    .pg-textarea { resize:vertical; min-height:var(--p5); line-height:1.618; }
     .pg-error { display:none; font-size:var(--p0); color:#9c2d1e; }
     .pg-error.is-show { display:block; }
     .pg-input.is-error, .pg-select.is-error, .pg-textarea.is-error { border-color:#9c2d1e; background:#fef9f9; }
@@ -416,7 +417,7 @@
        イエロー（＝このLPの情報色）のゴーストボタンにする。旧13pxテキストリンクは
        タップ領域21.5px・コントラスト4.09:1で、いずれも最低基準に届いていなかった */
     .pg-bottom a { display:inline-flex; align-items:center; justify-content:center; gap:var(--m1);
-      min-height:52px; padding:var(--p0) var(--p1); font-size:var(--p0); font-weight:700;
+      padding:var(--p0) var(--p1); line-height:1.618; font-size:var(--p0); font-weight:700;
       color:#6e5607; background:var(--yellow-light);
       border:1.5px solid var(--yellow-dark); border-radius:100px;
       transition:background .2s, border-color .2s; }
@@ -616,7 +617,7 @@
       .pg-worry-bubble { padding:var(--p0) var(--p1); font-size:var(--p0); }
       .pg-flow-item { padding:var(--sp-5) var(--sp-4); }
       .pg-flow-item + .pg-flow-item { margin-top:var(--p2); }
-      .pg-flow-item + .pg-flow-item::before { top:-48px; height:32px; }
+      .pg-flow-item + .pg-flow-item::before { top:calc(var(--p2)*-1); height:var(--p1); }
       .pg-flow-item + .pg-flow-item::after { top:-20px; }
       .pg-form { padding:var(--sp-5) var(--sp-4); }
       .pg-form__grid { grid-template-columns:1fr; }
@@ -655,7 +656,7 @@
   .bm-loader.is-done { opacity: 0; visibility: hidden; }
   .bm-loader__inner { display: flex; flex-direction: column; align-items: center; gap: var(--p1); }
   .bm-loader__logo {
-    width: min(220px, 54vw); height: auto;
+    width: var(--p5); height: auto;
     opacity: 0; transform: translateY(8px) scale(.97); filter: blur(7px);
     animation: bmLogoIn 1.15s cubic-bezier(.22,1,.36,1) .08s forwards;
   }

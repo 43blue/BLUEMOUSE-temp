@@ -37,7 +37,6 @@ html { -webkit-text-size-adjust: 100%; }
 body { font-family: var(--t); font-size: var(--p0); line-height: 1.618; letter-spacing: .056em; line-break: strict; }
 button, input, select, textarea { letter-spacing: inherit; line-height: 1.618; }
 /* 小さな絵の印（アイコン）も段の大きさに。2026-12-28 */
-/* （押すボタンの大きさは、指で押せる 44px 以上を優先して段の外に残す） */
 :where(svg[width="13"], svg[width="15"], svg[width="16"], svg[width="18"]) { width: var(--p0); height: var(--p0); }
 :where(svg[width="20"], svg[width="22"]) { width: var(--p1); height: var(--p1); }
 /* 手書きの題。線はチラシと同じ太さ（字の大きさの5.6%を足す）。無い字の Zen角は細字(300)に同じ分を足して、太さをそろえる */
@@ -84,3 +83,7 @@ h1, h2, h3, h4 { word-break: keep-all; overflow-wrap: anywhere; text-wrap: balan
 .footer__bottom.footer__bottom, .nf-foot.nf-foot, .pg-footer.pg-footer, body footer:not([class]) { font-size: var(--m1); line-height: 1.618; letter-spacing: .056em; }
 /* パソコンの中くらいの幅（960〜1199px）：写真の横の題が細切れに折れるので1段下げる */
 @media (min-width: 960px) and (max-width: 1199px) { .pg-hero__title.pg-hero__title { font-size: var(--p2); } .pg-hero__title.pg-hero__title--bun { font-size: var(--p1h); } }
+/* 選ぶ欄（select）：ブラウザまかせの形だと行間を決められないので、形を自分で作る。矢印も段の大きさ。2026-12-28 */
+select.ct-select.ct-select, select.pg-select.pg-select { -webkit-appearance: none; appearance: none; line-height: 1.618; padding-right: var(--p2);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23685646' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 9l7 7 7-7'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right var(--p0) center; background-size: var(--p0) var(--p0); }

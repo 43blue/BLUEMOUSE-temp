@@ -113,7 +113,8 @@
     .mobile-nav a.mn-link--campaign { position:relative; display:inline-flex; align-items:center; color:#372718; font-weight:700; }
     .mobile-nav a.mn-link--campaign .mn-badge { position:absolute; right:100%; margin-right:var(--m1); top:50%; transform:translateY(-50%); }
     .mn-badge { font-size:var(--p0); font-weight:700; letter-spacing:.056em; line-height:1.618; color:#362902; background:#f4c847; padding:var(--m3) var(--m1); border-radius:100px; white-space:nowrap; }
-    .mn-insta { display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px; border:1.5px solid rgba(0,0,0,.15); border-radius:12px; color:var(--ink); margin-top:var(--m1); }
+    .mn-insta { position: relative; display:inline-flex; align-items:center; justify-content:center; width: var(--p2); height: var(--p2); border:1.5px solid rgba(0,0,0,.15); border-radius:12px; color:var(--ink); margin-top:var(--m1); }
+    .mn-insta::after { content: ""; position: absolute; inset: calc(var(--m1) * -1); }   /* 指で押せる範囲（見えない） */
     .mn-insta:hover { border-color:var(--yellow); color:var(--yellow); }
     body.mn-lock { overflow:hidden; }
     @media (max-width:780px) { :root { --header-h:var(--p3); } .header { padding:0 var(--p0); } .header__nav { display:none; } .header__burger { display:flex; } }
@@ -133,12 +134,13 @@
     /* ブル：開いていたときと同じく、水を抜いたブルの上に、チラシの水の絵（止め絵）を重ねる。
        ブルの毛と水は地のティールが透ける描き方なので、札（クリーム）の上ではなく、地の上に置く。
        水はブルの左に 15% はみ出すので、ブルを 7.5% 右へずらして、ブル＋水のまとまりを真ん中に置く */
-    .bull { position:relative; width:min(var(--p6), 61.8vw); margin:0 auto var(--sp-4); transform:translateX(7.5%); }
-    .bull__water { position:absolute; left:-15%; top:5.2486%; width:60%; pointer-events:none; }
+    .bull { position:relative; width:var(--p6); height:var(--p6); margin:0 auto var(--sp-4); transform:translateX(7.5%); }
+    .bull > img:first-child { width:100%; height:100%; object-fit:contain; object-position:center bottom; }   /* 枠は段、絵はゆがめず切らずに中へ */
+    .bull__water { position:absolute; left:-16.69%; top:.88%; width:var(--p5); height:var(--p6); object-fit:contain; object-position:center bottom; pointer-events:none; }
 
     .card__thanks { font-size:var(--p0); font-weight:500; margin-top:var(--sp-4); }
     .card__btn { display:inline-flex; align-items:center; justify-content:center; gap:var(--m1); margin-top:var(--sp-5);
-      min-height:48px; padding:var(--step--2) var(--p1); border-radius:999px;   /* 上下は HP のボタンと同じ -2段 */ background:var(--teal); color:var(--ink);
+      padding:var(--p0) var(--p1); border-radius:999px;   /* 上下は HP のボタンと同じ -2段 */ background:var(--teal); color:var(--ink);
       font-size:var(--p0); font-weight:700; letter-spacing:.034em; text-decoration:none; transition:transform .2s, box-shadow .2s; }
     .card__btn:hover { transform:translateY(-2px); box-shadow:0 6px 16px rgba(0,0,0,.12); }
     .card__btn:focus-visible { outline:3px solid var(--ink); outline-offset:3px; }
@@ -157,7 +159,7 @@
     .photos { display:grid; gap:var(--sp-4); margin-top:var(--sp-5); text-align:left; }
     .photos figure { margin:0; }
     .photos img { width:100%; height:auto; aspect-ratio:var(--ogon); object-fit:cover; border-radius:12px; }
-    .photos img.is-sakuhin { aspect-ratio:auto; }   /* こどもの作品は切らない（写真の形の例外） */
+    .photos img.is-sakuhin { object-position:center 82%; }   /* こどもの絵は全部入る位置。外すのは上の屋根と空だけ */
     .photos figcaption { font-size:var(--p0); font-weight:700; margin-top:var(--sp-2); letter-spacing:.034em; }
     .nurie { margin-top:var(--sp-5); padding:var(--sp-4) var(--p0); border-radius:14px; background:#fff; text-align:left; }
     .nurie__h { font-weight:700; font-size:var(--p1); letter-spacing:.034em; line-height:1.618; }
@@ -183,8 +185,8 @@
     .md__strip::-webkit-scrollbar { display:none; }
     .md__slide { flex:0 0 100%; height:100%; display:flex; align-items:center; justify-content:center; padding:var(--p3) var(--p0) var(--p3); scroll-snap-align:center; scroll-snap-stop:always; }
     .md__slide img { display:block; max-width:100%; max-height:100%; width:auto; height:auto; border-radius:10px; }
-    .md__close { position:fixed; top:8px; right:8px; width:48px; height:48px; border:0; border-radius:50%; background:rgba(255,255,255,.92); color:#000; font:inherit; font-size:var(--p1); letter-spacing:.034em; line-height:1; cursor:pointer; }
-    .md__nav { position:fixed; top:50%; width:48px; height:48px; margin-top:calc(var(--p1)*-1); border:0; border-radius:50%; background:rgba(255,255,255,.92); color:#000; font:inherit; font-size:var(--p1); letter-spacing:.034em; line-height:1; cursor:pointer; display:none; }
+    .md__close { position:fixed; top:8px; right:8px; width:var(--p3); height:var(--p3); border:0; border-radius:50%; background:rgba(255,255,255,.92); color:#000; font:inherit; font-size:var(--p1); letter-spacing:.034em; line-height:1; cursor:pointer; }
+    .md__nav { position:fixed; top:50%; width:var(--p3); height:var(--p3); margin-top:calc(var(--p3)*-.5); border:0; border-radius:50%; background:rgba(255,255,255,.92); color:#000; font:inherit; font-size:var(--p1); letter-spacing:.034em; line-height:1; cursor:pointer; display:none; }
     .md__nav--prev { left:12px; } .md__nav--next { right:12px; }
     .md__nav:disabled { opacity:.3; cursor:default; }
     @media (hover: hover) and (pointer: fine) { .md__nav { display:block; } }
@@ -194,7 +196,7 @@
     .card--class { text-align:left; }
     .card--class .card__kicker { text-align:center; }
     /* ふだんの教室のブル（HP のキャラ・版14）。幅は物差しの8段（スマホ69px → PC 123px） */
-    .card__bull { display:block; width:var(--step-8); height:auto; margin:0 auto var(--sp-3); }
+    .card__bull { display:block; width:var(--p4); height:var(--p5); object-fit:contain; object-position:center bottom; margin:0 auto var(--sp-3); }
     .card__h2 { font-family: var(--t); font-weight:700; font-size:var(--f-h2); line-height:1.618; text-align:center; margin-top:var(--sp-3); }
     .card__age { font-size:var(--p0); margin-top:var(--sp-3); color:rgba(55,39,24,.8); }
     .card__actions { display:flex; flex-direction:column; align-items:center; gap:var(--sp-4); margin-top:var(--sp-5); }

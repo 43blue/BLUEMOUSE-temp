@@ -113,9 +113,10 @@
     /* 三輪車の幅＝画面の幅×0.382（黄金比の小さいほう）。
        パソコンでは、スマホの最大機種（430px幅）と同じ164pxで止める。
        横向きのスマホでは、三輪車の高さが画面の高さ×0.382を超えないよう、高さの側で止める */
-    --bm-w: min(38.2vw, 164px, 28.4vh);
+    --bm-w: var(--p5);   /* 2026-12-28 段の大きさに（161.5px）。道の長さは1段上の 261.3px */
   }
   .bm-loader.is-done { opacity: 0; visibility: hidden; }
+  @media (max-height: 568px) { .bm-loader { --bm-w: var(--p4); } }
   /* 道（地面の線）を画面の上から61.8%＝黄金分割の高さに引き、三輪車をその上に乗せる */
   .bm-loader__inner {
     position: absolute; left: 50%; top: 61.8%;
@@ -123,13 +124,14 @@
     display: flex; flex-direction: column; align-items: center;
   }
   .bm-loader__mouse {
-    width: var(--bm-w); height: calc(var(--bm-w) * 1.3439); /* 絵の縦横比 410:551 */
+    /* 枠は 1:1.618。絵（410:551）は枠の下にそろえ、上の余りは透明のふちで埋める。車輪の下を .0065 だけ隠して、道にちょうど乗せる */
+    box-sizing: border-box; width: var(--bm-w); height: calc(var(--bm-w) * 1.618); border-top: calc(var(--bm-w) * .2806) solid transparent;
     overflow: hidden;
     opacity: 0; transform: translateX(calc(var(--bm-w) * .2));
     transition: opacity .6s ease-out, transform .7s cubic-bezier(.22,1,.36,1);
   }
   .bm-loader__mouse i {
-    display: block; height: 800%;
+    display: block; height: calc(var(--bm-w) * 10.7512);
     background: url(/chara/sanrinsha_loader.png) 0 0 / 100% 100% no-repeat;
   }
   /* 絵が届いたら、右から少しこいで来て止まる（三輪車は左向き＝左へ進む） */
@@ -146,7 +148,6 @@
     position: relative; overflow: hidden; border-radius: 99px;
     width: calc(var(--bm-w) * 1.618);
     height: max(1px, calc(var(--bm-w) * .0098));
-    margin-top: calc(var(--bm-w) * -.0065); /* 車輪がいちばん下がったとき、ちょうど線に乗る */
     transform: scaleX(0);
     animation: bmRoadIn .9s cubic-bezier(.65,0,.35,1) .1s forwards;
   }

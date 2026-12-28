@@ -42,12 +42,12 @@
   .nf-main { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
     padding: var(--step-3) var(--p1) var(--step-5); }
   /* 三輪車：読み込み画面（全ページの幕）と同じ絵・同じこぎ方。幅は幕より一段小さく、黄金比の小さいほうをもう一度かけた大きさ */
-  .nf-ride { --w: min(30vw, 128px); display: flex; flex-direction: column; align-items: center; margin-bottom: var(--step-2); }
-  .nf-ride__mouse { width: var(--w); height: calc(var(--w) * 1.3439); overflow: hidden; } /* 絵の縦横比 410:551 */
-  .nf-ride__mouse i { display: block; height: 800%; background: url(/chara/sanrinsha_loader.png) 0 0 / 100% 100% no-repeat;
+  .nf-ride { --w: var(--p4); display: flex; flex-direction: column; align-items: center; margin-bottom: var(--step-2); }
+  .nf-ride__mouse { box-sizing: border-box; width: var(--w); height: calc(var(--w) * 1.618); border-top: calc(var(--w) * .2806) solid transparent; overflow: hidden; } /* 絵の縦横比 410:551 */
+  .nf-ride__mouse i { display: block; height: calc(var(--w) * 10.7512); background: url(/chara/sanrinsha_loader.png) 0 0 / 100% 100% no-repeat;
     animation: nfRide 1s steps(8) infinite; }
   .nf-ride__road { position: relative; overflow: hidden; border-radius: 99px; width: calc(var(--w) * 1.618);
-    height: max(1px, calc(var(--w) * .0098)); margin-top: calc(var(--w) * -.0065); }
+    height: max(1px, calc(var(--w) * .0098)); }
   .nf-ride__road::after { content: ''; position: absolute; top: 0; bottom: 0; left: -100%; width: 200%;
     background: linear-gradient(90deg, #f4c847 0%, #fe8a68 12.5%, #5fc1c7 25%, #fe8a68 37.5%, #f4c847 50%, #fe8a68 62.5%, #5fc1c7 75%, #fe8a68 87.5%, #f4c847 100%);
     animation: nfRoad 1.7s linear infinite; }
@@ -60,7 +60,7 @@
   .nb { display: inline-block; }
   .nf-event { margin-top: var(--step--1); font-size: var(--p0); color: #685646; }
   .nf-event a { display: inline-block; color: #2e6366; text-decoration: underline; text-underline-offset: 3px; font-weight: 700; }
-  .nf-top { display: inline-flex; align-items: center; justify-content: center; margin-top: var(--step-2); min-height: 48px; padding: var(--m1) var(--p2);
+  .nf-top { display: inline-flex; align-items: center; justify-content: center; margin-top: var(--step-2); padding: var(--p0) var(--p2);
     background: #fe8a68; color: #fff; font-size: var(--p0); font-weight: 700; letter-spacing: .056em; border-radius: 100px; transition: background .2s; }
   .nf-top:hover { background: #fb8f56; }
   .nf-links { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--step--2) var(--step-1); margin-top: var(--step-1); list-style: none; }
