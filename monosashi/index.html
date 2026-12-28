@@ -60,7 +60,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@300;400;500;700&display=swap" rel="stylesheet" />
   <!-- 2026-12-14 43さん「モジュラースケールか？」→ お礼の版は HP のほかのページと同じ物差し（scale.css）で組む。開いていたときはチラシのデザインなので対象外だった -->
-  <link rel="stylesheet" href="/scale.css?v=6" />
+  <link rel="stylesheet" href="/scale.css?v=7" />
   <style>
   /* 色：2026-12-18 に、すべてブルの「ものさしの色」（ロゴのティール #5FC1C7 から、明るさ・あざやかさ・色みを黄金比で刻んだ段）に置き換えた。
      字の濃さの段は2つ＝見出し・強調は黒へ2（#372718）、本文・補助は黒へ1（#685646）。黄の地の上の字は黒へ2の黄（#362902）。
@@ -68,7 +68,7 @@
     /* 色は開いていたときのページと同じ（地のティール・クリームの札・見出しの赤） */
     :root { --teal:#5fc1c7; --red:#9c2d1e; --cream:#fef7e7; --ink:#372718; }
     /* 余白の段（HP のほかのページと同じ。1・2 は細かな部品用の 4px・8px） */
-    :root { --sp-1:4px; --sp-2:8px; --sp-3:var(--step--2); --sp-4:var(--step-0); --sp-5:var(--step-2); --sp-6:var(--step-3); --sp-7:var(--step-5); --sp-8:var(--step-6); }
+    :root { --sp-1:var(--m3); --sp-2:var(--m1); --sp-3:var(--step--2); --sp-4:var(--step-0); --sp-5:var(--step-2); --sp-6:var(--step-3); --sp-7:var(--step-5); --sp-8:var(--step-6); }
     *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
     html { -webkit-text-size-adjust:100%; }
     body { min-height:100vh; min-height:100svh; display:flex; flex-direction:column; align-items:center;
@@ -80,11 +80,11 @@
     /* ヘッダーとメニュー：HP のほかのページ（child.html など）と同じ作り・同じ幅で切り替える（2026-12-14 43さん「ハンバーガーメニューいらないの？」）。
        違いは2つだけ。地がティールなので、ロゴは白（開いていたときのページと同じ）、ヘッダーの地はティールを少し透かす。
        リンクの文字は、ティールの上で読めるよう HP の薄い茶色ではなく濃い茶色（--ink） */
-    :root { --coral:#fe8a68; --yellow:#f4c847; --header-h:60px; }
+    :root { --coral:#fe8a68; --yellow:#f4c847; --header-h:var(--p3); }
     .header { position:fixed; top:0; left:0; right:0; z-index:100; display:flex; align-items:center; justify-content:space-between;
       padding:0 var(--p2); height:var(--header-h); background:rgba(95,193,199,.86); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
       border-bottom:1px solid rgba(0,0,0,.06); }
-    .header__logo img { height:32px; width:auto; filter:brightness(0) invert(1); }
+    .header__logo img { width:var(--p5); height:auto; filter:brightness(0) invert(1); }
     .header__nav { display:flex; align-items:center; gap:var(--step-2); }
     .header__link { font-size:var(--p0); font-weight:500; letter-spacing:.056em; color:var(--ink); text-decoration:none; white-space:nowrap; transition:opacity .2s; }
     .header__link:hover { opacity:.7; }
@@ -116,15 +116,15 @@
     .mn-insta { display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px; border:1.5px solid rgba(0,0,0,.15); border-radius:12px; color:var(--ink); margin-top:var(--m1); }
     .mn-insta:hover { border-color:var(--yellow); color:var(--yellow); }
     body.mn-lock { overflow:hidden; }
-    @media (max-width:780px) { :root { --header-h:56px; } .header { padding:0 var(--p0); } .header__nav { display:none; } .header__burger { display:flex; } }
+    @media (max-width:780px) { :root { --header-h:var(--p3); } .header { padding:0 var(--p0); } .header__nav { display:none; } .header__burger { display:flex; } }
     @media (min-width:781px) and (max-width:1024px) { .header { padding:0 var(--p1); } .header__nav { gap:var(--step-0); } }
     @media (min-width:781px) and (max-width:959px) { .header__nav { display:none; } .header__burger { display:flex; } }
     @media (prefers-reduced-motion: reduce) { .mobile-nav, .mobile-nav.is-open, .header__burger span { transition:none; } }
 
     main { flex:1; width:100%; display:flex; flex-direction:column; align-items:center; justify-content:center;
-      padding:calc(var(--header-h) + var(--sp-5)) 16px var(--sp-5); }
+      padding:calc(var(--header-h) + var(--sp-5)) var(--p0) var(--sp-5); }
     .card { width:100%; max-width:520px; background:var(--cream); border-radius:20px; text-align:center;
-      padding:var(--sp-6) clamp(20px, 6vw, 44px) var(--sp-6);
+      padding:var(--sp-6) var(--p1) var(--sp-6);
       box-shadow:0 2px 6px rgba(0,0,0,.05), 0 14px 34px rgba(0,0,0,.08); }
     .card__kicker { font-size:var(--p0); font-weight:700; letter-spacing:.146em; color:var(--red); }
     .card__title { font-family: var(--t); font-weight:700;
@@ -133,7 +133,7 @@
     /* ブル：開いていたときと同じく、水を抜いたブルの上に、チラシの水の絵（止め絵）を重ねる。
        ブルの毛と水は地のティールが透ける描き方なので、札（クリーム）の上ではなく、地の上に置く。
        水はブルの左に 15% はみ出すので、ブルを 7.5% 右へずらして、ブル＋水のまとまりを真ん中に置く */
-    .bull { position:relative; width:min(260px, 62vw); margin:0 auto var(--sp-4); transform:translateX(7.5%); }
+    .bull { position:relative; width:min(var(--p6), 61.8vw); margin:0 auto var(--sp-4); transform:translateX(7.5%); }
     .bull__water { position:absolute; left:-15%; top:5.2486%; width:60%; pointer-events:none; }
 
     .card__thanks { font-size:var(--p0); font-weight:500; margin-top:var(--sp-4); }
@@ -142,7 +142,7 @@
       font-size:var(--p0); font-weight:700; letter-spacing:.034em; text-decoration:none; transition:transform .2s, box-shadow .2s; }
     .card__btn:hover { transform:translateY(-2px); box-shadow:0 6px 16px rgba(0,0,0,.12); }
     .card__btn:focus-visible { outline:3px solid var(--ink); outline-offset:3px; }
-    .card__btn svg { width:16px; height:16px; flex-shrink:0; }
+    .card__btn svg { width:var(--p0); height:var(--p0); flex-shrink:0; }
 
 
     /* 2026-12-14 お礼の版：写真とぬりえ、教室の札 */
@@ -156,7 +156,8 @@
     .card__lead, .nurie p:not(.nurie__h):not(.nurie__cap):not(.md__count) { text-align:justify; text-wrap:wrap; word-break:normal; line-break:strict; }
     .photos { display:grid; gap:var(--sp-4); margin-top:var(--sp-5); text-align:left; }
     .photos figure { margin:0; }
-    .photos img { width:100%; border-radius:12px; }
+    .photos img { width:100%; height:auto; aspect-ratio:var(--ogon); object-fit:cover; border-radius:12px; }
+    .photos img.is-sakuhin { aspect-ratio:auto; }   /* こどもの作品は切らない（写真の形の例外） */
     .photos figcaption { font-size:var(--p0); font-weight:700; margin-top:var(--sp-2); letter-spacing:.034em; }
     .nurie { margin-top:var(--sp-5); padding:var(--sp-4) var(--p0); border-radius:14px; background:#fff; text-align:left; }
     .nurie__h { font-weight:700; font-size:var(--p1); letter-spacing:.034em; line-height:1.618; }
@@ -201,7 +202,7 @@
     .card__btn > span { text-align:center; line-height:1.618; }
     .card__tel { font-size:var(--p0); font-weight:700; color:var(--ink); text-decoration:underline; text-underline-offset:3px; }
     .card__sub { font-size:var(--p0); color:var(--ink); text-decoration:underline; text-underline-offset:3px; }
-    @media (min-width: 720px) { .card { max-width:640px; } }
+    @media (min-width: 720px) { .card { max-width:640px; padding-inline:var(--p2); } }
 
     footer { padding:0 var(--p0) var(--sp-5); font-family:"Inter",sans-serif; font-size:var(--p0); color:var(--ink); letter-spacing:.034em; }
     @media (prefers-reduced-motion: reduce) { .card__btn { transition:none; } .card__btn:hover { transform:none; } }
@@ -260,7 +261,7 @@
           <figcaption>当日の会場</figcaption>
         </figure>
         <figure>
-          <img src="./img/thanks_oekaki.webp?v=7" width="1120" height="940" alt="透明なテントいっぱいに、こどもたちが絵の具で描いた絵" loading="lazy" />
+          <img class="is-sakuhin" src="./img/thanks_oekaki.webp?v=7" width="1120" height="940" alt="透明なテントいっぱいに、こどもたちが絵の具で描いた絵" loading="lazy" />
           <figcaption>みんなで描いた、透明テントのお絵描き</figcaption>
         </figure>
         <figure>

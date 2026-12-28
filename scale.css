@@ -20,7 +20,8 @@
 @font-face { font-family: "BM Suji"; src: url(/fonts/bm-suji.woff2?v=1) format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+30-39, U+3A, U+2E, U+2D, U+2013; }
 :root {
   --m4: .13125rem; --m3: .2125rem; --m2: .35rem; --m1: .5625rem; --p0: .9125rem; --p1: 1.475rem;
-  --p1l: 1.15625rem; --p1h: 1.875rem; --p0h: .7125rem; --p2: 2.38125rem; --p3: 3.85625rem; --p4: 6.2375rem; --p5: 10.09375rem;
+  --p1l: 1.15625rem; --p1h: 1.875rem; --p0h: .7125rem; --p2: 2.38125rem; --p3: 3.85625rem; --p4: 6.2375rem; --p5: 10.09375rem; --p6: 16.33125rem;
+  --ogon: 1.618;   /* 写真の形（横：縦）。2026-12-28 から写真は全部この形。小さな丸・四角の印と、こどもの作品の写真は別 */
   --f-h1: var(--p2); --f-h2: var(--p1h);
   --step--2: var(--m1); --step--1: var(--p0); --step-0: var(--p0); --step-1: var(--p1); --step-2: var(--p1);
   --step-3: var(--p1); --step-4: var(--p2); --step-5: var(--p2); --step-6: var(--p3); --step-7: var(--p3); --step-8: var(--p4);
@@ -31,10 +32,14 @@
   :root { --f-h1: var(--p3); --f-h2: var(--p2); --step-3: var(--p2); --step-5: var(--p3); --step-7: var(--p4); }
 }
 /* 細いスマホ（374px以下）：題が1文字だけ折れるので、1段ずつ下げる */
-@media (max-width: 374px) { :root { --f-h1: var(--p1h); --f-h2: var(--p1); } }
+@media (max-width: 374px) { :root { --f-h1: var(--p1h); --f-h2: var(--p1); } :root:root { --gutter: var(--p0); } }
 html { -webkit-text-size-adjust: 100%; }
 body { font-family: var(--t); font-size: var(--p0); line-height: 1.618; letter-spacing: .056em; line-break: strict; }
-button, input, select, textarea { letter-spacing: inherit; }
+button, input, select, textarea { letter-spacing: inherit; line-height: 1.618; }
+/* 小さな絵の印（アイコン）も段の大きさに。2026-12-28 */
+/* （押すボタンの大きさは、指で押せる 44px 以上を優先して段の外に残す） */
+:where(svg[width="13"], svg[width="15"], svg[width="16"], svg[width="18"]) { width: var(--p0); height: var(--p0); }
+:where(svg[width="20"], svg[width="22"]) { width: var(--p1); height: var(--p1); }
 /* 手書きの題。線はチラシと同じ太さ（字の大きさの5.6%を足す）。無い字の Zen角は細字(300)に同じ分を足して、太さをそろえる */
 .te.te { font-family: var(--te); font-weight: 300; -webkit-text-stroke: .056em currentColor; paint-order: stroke fill; line-height: 1.618; letter-spacing: .056em; }
 

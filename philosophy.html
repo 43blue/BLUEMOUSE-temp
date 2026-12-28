@@ -81,7 +81,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@300;400;500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/scale.css?v=6" />
+  <link rel="stylesheet" href="/scale.css?v=7" />
   <style>
   /* 色：2026-12-18 に、すべてブルの「ものさしの色」（ロゴのティール #5FC1C7 から、明るさ・あざやかさ・色みを黄金比で刻んだ段）に置き換えた。
      字の濃さの段は2つ＝見出し・強調は黒へ2（#372718）、本文・補助は黒へ1（#685646）。黄の地の上の字は黒へ2の黄（#362902）。
@@ -98,15 +98,15 @@
       --yellow:#f4c847; --yellow-dark:#d5a918; --yellow-light:#fef7e7; --yellow-ink:#362902;
       --ink:#372718; --green:#356457; --bg:#f9f8f4;
       /* 余白の物差し。3〜8 は scale.css の段（モジュラースケール）を指す。1・2（4px・8px）は細かな部品用にそのまま。セクション間とカード内側はこの2つが唯一の基準値 */
-      --sp-1:4px; --sp-2:8px; --sp-3:var(--step--2); --sp-4:var(--step-0); --sp-5:var(--step-2); --sp-6:var(--step-3); --sp-7:var(--step-5); --sp-8:var(--step-6);
-      --gutter:32px;
+      --sp-1:var(--m3); --sp-2:var(--m1); --sp-3:var(--step--2); --sp-4:var(--step-0); --sp-5:var(--step-2); --sp-6:var(--step-3); --sp-7:var(--step-5); --sp-8:var(--step-6);
+      --gutter:var(--p2);
       /* イージングはこの2種類だけを使い回す */
       --ease-out:cubic-bezier(.22,1,.36,1); --ease-io:cubic-bezier(.65,0,.35,1);
       --section-gap:var(--sp-8); --card-pad:var(--sp-6); }
 
     /* Header */
-    .header { position: fixed; top:0; left:0; right:0; z-index:100; display:flex; align-items:center; justify-content:space-between; padding:0 var(--p2); height:60px; background: transparent; backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border-bottom:1px solid rgba(0,0,0,.05); }
-    .header__logo img { height:32px; width:auto; }
+    .header { position: fixed; top:0; left:0; right:0; z-index:100; display:flex; align-items:center; justify-content:space-between; padding:0 var(--p2); height:var(--p3); background: transparent; backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border-bottom:1px solid rgba(0,0,0,.05); }
+    .header__logo img { width:var(--p5); height:auto; }
     .header__nav { display:flex; align-items:center; gap:var(--step-2); }
     .header__link { font-size:var(--p0); font-weight:500; letter-spacing:.056em; color:#685646; transition:color .2s; }
     .header__link:hover { color:var(--teal); }
@@ -127,7 +127,7 @@
     .header__burger.is-open span:nth-child(1) { transform:translateY(6.5px) rotate(45deg); }
     .header__burger.is-open span:nth-child(2) { opacity:0; }
     .header__burger.is-open span:nth-child(3) { transform:translateY(-6.5px) rotate(-45deg); }
-    .mobile-nav { display:flex; position:fixed; top:60px; left:0; right:0; bottom:0; background:rgba(255,254,252,.98); backdrop-filter:blur(16px); z-index:200; flex-direction:column; align-items:center; justify-content:center; gap:var(--step-2); opacity:0; visibility:hidden; transform:translateY(-8px); pointer-events:none; transition:opacity .4s ease, transform .4s ease, visibility 0s linear .4s; }
+    .mobile-nav { display:flex; position:fixed; top:var(--p3); left:0; right:0; bottom:0; background:rgba(255,254,252,.98); backdrop-filter:blur(16px); z-index:200; flex-direction:column; align-items:center; justify-content:center; gap:var(--step-2); opacity:0; visibility:hidden; transform:translateY(-8px); pointer-events:none; transition:opacity .4s ease, transform .4s ease, visibility 0s linear .4s; }
     .mobile-nav.is-open { opacity:1; visibility:visible; transform:translateY(0); pointer-events:auto; transition:opacity .4s ease, transform .4s ease, visibility 0s linear 0s; }
     .mobile-nav a { font-size:var(--p0); color:#685646; letter-spacing:.09em; }
     /* 期間限定の相談会LP。イエロー＝情報ラベル（コーラルはお問い合わせ＝行動色なので使わない）。
@@ -159,7 +159,7 @@
     /* 「土台」=主体性療育のイエロー、「武器」=IT療育のティール。
        トップのヒーローと同じマーカー帯で、サイト全体の対応関係をここでも揃える */
     .pg-hero__title .hl-y, .pg-hero__title .hl-t { background-repeat:no-repeat; background-position:0 100%;
-      -webkit-box-decoration-break:clone; box-decoration-break:clone; padding:0 .05em; }
+      -webkit-box-decoration-break:clone; box-decoration-break:clone; padding:0 .056em; }
     .pg-hero__title .hl-y { background-image:linear-gradient(rgba(244,200,71,.62), rgba(244,200,71,.62)); }
     /* 「武器」=IT療育=放デイなので、色は濃いティール #3a9095（ロードマップのピル・接続線と同じ）。
        ただし .62 のままだと帯の重さが紙比2.14となり、イエローの1.27に対して1.7倍で釣り合わない。
@@ -167,7 +167,7 @@
     .pg-hero__title .hl-t { background-image:linear-gradient(rgba(46,99,102,.384), rgba(46,99,102,.384)); }
     .pg-hero__sub { font-size:var(--p0); color:#685646; line-height:1.618; }
     .pg-hero__visual { order:2; position:relative; }
-    .pg-hero__img-wrap { position:relative; border-radius:24px; overflow:hidden; aspect-ratio:16/11; box-shadow:0 12px 40px rgba(0,0,0,.08); }
+    .pg-hero__img-wrap { position:relative; border-radius:24px; overflow:hidden; aspect-ratio:var(--ogon); box-shadow:0 12px 40px rgba(0,0,0,.08); }
     .pg-hero__img-wrap img { width:100%; height:100%; object-fit:cover; }
 
     /* Content */
@@ -215,7 +215,7 @@
     .pg-flow-item { position:relative; background:#fff; border-radius:18px;
       border:1px solid rgba(213,169,24,.25);
       box-shadow:0 2px 4px rgba(55,39,24,.04), 0 12px 28px rgba(55,39,24,.07); }
-    .pg-flow-item__photo { aspect-ratio:16/8; overflow:hidden; border-radius:17px 17px 0 0; }
+    .pg-flow-item__photo { aspect-ratio:var(--ogon); overflow:hidden; border-radius:17px 17px 0 0; }
     .pg-flow-item__photo img { width:100%; height:100%; object-fit:cover; }
     .pg-flow-item__inner { padding:var(--sp-5); }
     .pg-flow-item__head { display:flex; align-items:center; gap:var(--sp-3); margin-bottom:var(--sp-2); flex-wrap:wrap; }
@@ -235,7 +235,7 @@
     /* 次の段階へ下りる導線。カード間に56pxの間を作り、そこへ線と矢じりを置く。
        線の色も「イエローからティールへ」段階に合わせて変えていく */
     .pg-flow-item + .pg-flow-item { margin-top:var(--step-6); }
-    .pg-flow-item + .pg-flow-item::before { content:''; position:absolute; left:50%; top:-56px; width:2px; height:38px;
+    .pg-flow-item + .pg-flow-item::before { content:''; position:absolute; left:50%; top:calc(var(--p3)*-1); width:2px; height:var(--p2);
       border-radius:2px; transform:translateX(-50%) scaleY(1); transform-origin:top center; }
     .pg-flow-item + .pg-flow-item::after { content:''; position:absolute; left:50%; top:-22px; width:11px; height:11px;
       border-right:2.5px solid; border-bottom:2.5px solid; border-radius:1px;
@@ -286,7 +286,7 @@
     /* Footer */
     .footer { background: #1e2e2f; color: #afafaf; padding: var(--step-4) var(--p2) var(--step-1); }
     .footer__inner { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: 1.5fr 1fr 1.2fr; gap: var(--step-3); padding-bottom: var(--step-2); border-bottom: 1px solid rgba(255,255,255,.08); }
-    .footer__logo img { width: 120px; margin-bottom: var(--step--2); }
+    .footer__logo img { width: var(--p4); margin-bottom: var(--step--2); }
     .footer__tagline { font-size: var(--p0); color: #a6b2b3; line-height: 1.618; }
     .footer__insta { display: inline-flex; align-items: center; gap: var(--m2); margin-top: var(--step--1); font-size: var(--p0); color: #a6b2b3; transition: color .2s; }
     .footer__insta:hover { color: var(--teal); }
@@ -452,11 +452,11 @@
     }
 
     @media (max-width:780px) {
-      .header { padding:0 var(--p0); height:56px; }
+      .header { padding:0 var(--p0); height:var(--p3); }
       .header__nav { display:none; }
       .header__burger { display:flex; }
-      .mobile-nav { top:56px; }
-      :root { --section-gap:var(--step-6); --card-pad:var(--sp-5); --gutter:20px; }
+      .mobile-nav { top:var(--p3); }
+      :root { --section-gap:var(--step-6); --card-pad:var(--sp-5); --gutter:var(--p1); }
       .pg-hero { grid-template-columns:1fr; padding:var(--p4) var(--p1) var(--section-gap); gap:var(--sp-5); }
       .pg-hero__text { order:2; text-align:center; }
       .pg-hero__tag { justify-content:center; }
@@ -483,9 +483,9 @@
       .pg-flow-item--yellow, .pg-flow-item--teal {
         display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: stretch; }
       .pg-flow-item--yellow .pg-flow-item__photo, .pg-flow-item--teal .pg-flow-item__photo {
-        aspect-ratio: auto; height: 100%; min-height: 320px; border-radius: 17px 0 0 17px; }
+        align-self: center; margin: var(--p1) 0 var(--p1) var(--p1); border-radius: 12px; }
       .pg-flow-item--teal { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
-      .pg-flow-item--teal .pg-flow-item__photo { order: 2; border-radius: 0 17px 17px 0; }
+      .pg-flow-item--teal .pg-flow-item__photo { order: 2; margin: var(--p1) var(--p1) var(--p1) 0; }
       .pg-flow-item--yellow .pg-flow-item__inner, .pg-flow-item--teal .pg-flow-item__inner {
         align-self: center; padding: var(--sp-6); }
       /* 結びのCTA：2施設の電話番号を縦積みから左右対称へ。間は細い罫1本で仕切る */
@@ -622,7 +622,7 @@
     transition: opacity .6s ease-out .15s, transform .7s cubic-bezier(.22,1,.36,1) .15s;
   }
   .bm-loader.is-in .bm-loader__ad { opacity: 1; transform: none; }
-  .bm-loader__ad-badge { display: inline-block; vertical-align: middle; margin-right: .55em;
+  .bm-loader__ad-badge { display: inline-block; vertical-align: middle; margin-right: .618em;
     font-size: var(--p0); font-weight: 700; letter-spacing: .056em; line-height: 1.618;
     color: #362902; background: #f4c847; padding: var(--m4) var(--m1); border-radius: 100px; white-space: nowrap; font-feature-settings: "palt"; }
   .bm-loader__ad-name { vertical-align: middle; font-size: var(--p0); font-weight: 700; letter-spacing: .056em; white-space: nowrap; }
@@ -872,7 +872,7 @@
       </div>
 
       <div class="pg-flow-item pg-flow-item--teal fade-in">
-        <div class="pg-flow-item__photo"><img src="./photos/hero_afterschool.jpg" alt="ノートパソコンとテキストでタイピングを学ぶこども｜岡山市中区徳吉町の放課後等デイサービス ブルーマウス（ジュニア）徳吉" style="object-position:center 70%;" /></div>
+        <div class="pg-flow-item__photo"><img src="./photos/hero_afterschool.jpg" alt="ノートパソコンとテキストでタイピングを学ぶこども｜岡山市中区徳吉町の放課後等デイサービス ブルーマウス（ジュニア）徳吉" style="object-position:center 62%;" /></div>
         <div class="pg-flow-item__inner">
           <div class="pg-flow-item__head">
             <span class="pg-flow-item__num">放課後等デイサービス</span>
@@ -1108,19 +1108,19 @@
     pointer-events: none;
   }
   .floating-cta__icon {
-    width: 16px; height: 16px;
+    width: var(--p0); height: var(--p0);
     margin-top: var(--m3);
   }
   .floating-cta__main { font-size: var(--p0); font-weight: 700; letter-spacing: .034em; line-height: 1; }
   /* 見学（児発だけ）を足した（2026-12-17）。中黒の左右の空きを詰めて、円の中に収める */
-  .floating-cta__dot { display: inline-block; margin: 0 -.3em; }
+  .floating-cta__dot { display: inline-block; margin: 0 -.236em; }
   /* スマホの円（78px）では「見学・体験」の段が円の縁に触れたので、一段小さくして下の「お問い合わせ」と同じだけ縁から離す */
   @media (max-width: 780px) { .floating-cta .floating-cta__main { font-size: var(--p0); letter-spacing: .021em; } }
   .floating-cta__sub { font-size: var(--p0); font-weight: 700; letter-spacing: .021em; opacity: .95; line-height: 1; }
   .floating-cta:hover { transform: translateY(-4px) scale(1.06); box-shadow: 0 14px 34px rgba(254,138,104,.55); }
   @media (max-width: 780px) {
     .floating-cta { bottom: 16px; right: 16px; width: 78px; height: 78px; }
-    .floating-cta__icon { width: 13px; height: 13px; }
+    .floating-cta__icon { width: var(--p0); height:var(--p0); }
     .floating-cta__main { font-size: var(--p0); }
     .floating-cta__sub { font-size: var(--p0); }
     .cta-dock { min-height: 78px; }

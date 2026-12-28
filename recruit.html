@@ -101,7 +101,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@300;400;500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/scale.css?v=6" />
+  <link rel="stylesheet" href="/scale.css?v=7" />
   <style>
   /* 色：2026-12-18 に、すべてブルの「ものさしの色」（ロゴのティール #5FC1C7 から、明るさ・あざやかさ・色みを黄金比で刻んだ段）に置き換えた。
      字の濃さの段は2つ＝見出し・強調は黒へ2（#372718）、本文・補助は黒へ1（#685646）。黄の地の上の字は黒へ2の黄（#362902）。
@@ -114,8 +114,8 @@
     :root { --coral:#fe8a68; --coral-light:#fcf0ed; --teal:#5fc1c7; --teal-dark:#2e6366; --teal-light:#e9f6f7; --yellow:#f4c847; --yellow-light:#fef7e7; --ink:#372718; --green:#356457; --bg:#f9f8f4; }
 
     /* Header */
-    .header { position: fixed; top:0; left:0; right:0; z-index:100; display:flex; align-items:center; justify-content:space-between; padding:0 var(--p2); height:60px; background: transparent; backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border-bottom:1px solid rgba(0,0,0,.05); }
-    .header__logo img { height:32px; width:auto; }
+    .header { position: fixed; top:0; left:0; right:0; z-index:100; display:flex; align-items:center; justify-content:space-between; padding:0 var(--p2); height:var(--p3); background: transparent; backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border-bottom:1px solid rgba(0,0,0,.05); }
+    .header__logo img { width:var(--p5); height:auto; }
     .header__nav { display:flex; align-items:center; gap:var(--step-2); }
     .header__link { font-size:var(--p0); font-weight:500; letter-spacing:.056em; color:#685646; transition:color .2s; }
     .header__link:hover { color:var(--teal); }
@@ -136,7 +136,7 @@
     .header__burger.is-open span:nth-child(1) { transform:translateY(6.5px) rotate(45deg); }
     .header__burger.is-open span:nth-child(2) { opacity:0; }
     .header__burger.is-open span:nth-child(3) { transform:translateY(-6.5px) rotate(-45deg); }
-    .mobile-nav { display:flex; position:fixed; top:60px; left:0; right:0; bottom:0; background:rgba(255,254,252,.98); backdrop-filter:blur(16px); z-index:200; flex-direction:column; align-items:center; justify-content:center; gap:var(--step-2); opacity:0; visibility:hidden; transform:translateY(-8px); pointer-events:none; transition:opacity .4s ease, transform .4s ease, visibility 0s linear .4s; }
+    .mobile-nav { display:flex; position:fixed; top:var(--p3); left:0; right:0; bottom:0; background:rgba(255,254,252,.98); backdrop-filter:blur(16px); z-index:200; flex-direction:column; align-items:center; justify-content:center; gap:var(--step-2); opacity:0; visibility:hidden; transform:translateY(-8px); pointer-events:none; transition:opacity .4s ease, transform .4s ease, visibility 0s linear .4s; }
     .mobile-nav.is-open { opacity:1; visibility:visible; transform:translateY(0); pointer-events:auto; transition:opacity .4s ease, transform .4s ease, visibility 0s linear 0s; }
     .mobile-nav a { font-size:var(--p0); color:#685646; letter-spacing:.09em; }
     /* 期間限定の相談会LP。イエロー＝情報ラベル（コーラルはお問い合わせ＝行動色なので使わない）。
@@ -203,7 +203,7 @@
       background:var(--coral); color:#fff; font-size:var(--p0); font-weight:700; border-radius:100px;
       box-shadow:0 6px 20px rgba(254,138,104,.3); transition:transform .2s, box-shadow .2s; }
     .rc-insta__btn:hover { transform:translateY(-2px); box-shadow:0 10px 28px rgba(254,138,104,.4); }
-    .rc-insta__btn svg { width:19px; height:19px; flex-shrink:0; }
+    .rc-insta__btn svg { width:var(--p1); height:var(--p1); flex-shrink:0; }
     /* 改行位置を <br> で固定すると、端末幅によって自然な折り返しと二重になり
        「で、」だけが1行に残る。幅は端末任せにして、行の長さを揃えるのは
        text-wrap:balance に任せる（未対応ブラウザでは通常の折り返しになるだけ） */
@@ -216,7 +216,7 @@
     /* Feature blocks */
     .pg-features { display:flex; flex-direction:column; gap:var(--step-4); margin-bottom:var(--step-6); }
     .pg-feat { display:grid; grid-template-columns:1fr 1fr; gap:var(--step-2); align-items:center; }
-    .pg-feat__img { border-radius:16px; overflow:hidden; aspect-ratio:16/10; }
+    .pg-feat__img { border-radius:16px; overflow:hidden; aspect-ratio:var(--ogon); }
     .pg-feat__img img { width:100%; height:100%; object-fit:cover; object-position:center 30%; }
     /* トップページの採用カードと同じ2枚重ね。同じ場所・同じ構図の「立っている」「跳んでいる」を
        揃えて重ねるので、全員がふわりと跳ぶように見える。
@@ -253,7 +253,7 @@
     /* Footer */
     .footer { background: #1e2e2f; color: #afafaf; padding: var(--step-4) var(--p2) var(--step-1); }
     .footer__inner { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: 1.5fr 1fr 1.2fr; gap: var(--step-3); padding-bottom: var(--step-2); border-bottom: 1px solid rgba(255,255,255,.08); }
-    .footer__logo img { width: 120px; margin-bottom: var(--step--2); }
+    .footer__logo img { width: var(--p4); margin-bottom: var(--step--2); }
     .footer__tagline { font-size: var(--p0); color: #a6b2b3; line-height: 1.618; }
     .footer__insta { display: inline-flex; align-items: center; gap: var(--m2); margin-top: var(--step--1); font-size: var(--p0); color: #a6b2b3; transition: color .2s; }
     .footer__insta:hover { color: var(--teal); }
@@ -275,10 +275,10 @@
     .fade-in.is-visible { opacity:1; transform:none; }
 
     @media (max-width:780px) {
-      .header { padding:0 var(--p0); height:56px; }
+      .header { padding:0 var(--p0); height:var(--p3); }
       .header__nav { display:none; }
       .header__burger { display:flex; }
-      .mobile-nav { top:56px; }
+      .mobile-nav { top:var(--p3); }
       .pg-page-header { padding:var(--p4) var(--p1) var(--step-3); }
       .pg-content { padding:var(--step-3) var(--p1) var(--step-6); }
       .pg-feat { grid-template-columns:1fr; }
@@ -294,7 +294,7 @@
     @media (max-width:374px) {
       .rc-insta__btn { display:flex; width:100%; justify-content:center;
         padding:var(--step--1) var(--p0); font-size:var(--p0); gap:var(--m2); }
-      .rc-insta__btn svg { width:17px; height:17px; }
+      .rc-insta__btn svg { width:var(--p0); height:var(--p0); }
       .rc-insta__note { font-size:var(--p0); }
     }
 
@@ -399,7 +399,7 @@
     transition: opacity .6s ease-out .15s, transform .7s cubic-bezier(.22,1,.36,1) .15s;
   }
   .bm-loader.is-in .bm-loader__ad { opacity: 1; transform: none; }
-  .bm-loader__ad-badge { display: inline-block; vertical-align: middle; margin-right: .55em;
+  .bm-loader__ad-badge { display: inline-block; vertical-align: middle; margin-right: .618em;
     font-size: var(--p0); font-weight: 700; letter-spacing: .056em; line-height: 1.618;
     color: #362902; background: #f4c847; padding: var(--m4) var(--m1); border-radius: 100px; white-space: nowrap; font-feature-settings: "palt"; }
   .bm-loader__ad-name { vertical-align: middle; font-size: var(--p0); font-weight: 700; letter-spacing: .056em; white-space: nowrap; }
@@ -753,7 +753,7 @@
     pointer-events: none;
   }
   .floating-cta__icon {
-    width: 16px; height: 16px;
+    width: var(--p0); height: var(--p0);
     margin-top: var(--m3);
   }
   .floating-cta__main { font-size: var(--p0); font-weight: 700; letter-spacing: .034em; line-height: 1; }
@@ -761,7 +761,7 @@
   .floating-cta:hover { transform: translateY(-4px) scale(1.06); box-shadow: 0 14px 34px rgba(254,138,104,.55); }
   @media (max-width: 780px) {
     .floating-cta { bottom: 16px; right: 16px; width: 78px; height: 78px; }
-    .floating-cta__icon { width: 13px; height: 13px; }
+    .floating-cta__icon { width: var(--p0); height:var(--p0); }
     .floating-cta__main { font-size: var(--p0); }
     .floating-cta__sub { font-size: var(--p0); }
     .cta-dock { min-height: 78px; }
